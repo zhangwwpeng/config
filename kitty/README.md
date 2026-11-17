@@ -10,7 +10,7 @@
 | `themes/bamboo.conf` | 当前配色主题（在 `kitty.conf` 末尾 `include`） |
 | `current-theme.conf` | 备用默认主题（当前未被 `include`） |
 | `quick-access-terminal.conf` | 快速唤醒终端（`kitten quick_access_terminal`）独立配置 |
-| `tab_bar.py` | `tab_bar_style custom` 时的自定义标签栏绘制脚本 |
+| `tab_bar.py` | `tab_bar_style custom` 时的标签栏绘制脚本（只画圆角帽，不改标题文字） |
 | `tab_border_watcher.py` | 监听标签变化，仅在标签数 > 1 时显示分屏边框（`#6c6180`） |
 | `tabbar-left.conf` | 左侧垂直标签栏覆盖配置（`kitty_mod+u` 加载） |
 | `tabbar-bottom.conf` | 底部水平标签栏覆盖配置（`kitty_mod+y` 加载） |
@@ -18,7 +18,7 @@
 ## 生效中的基础设置
 
 ```conf
-font_family                     Iosevka    # -calt -liga -dlig +NWID；中文 LXGW WenKai Mono；星标 Menlo
+font_family                     Iosevka    # -calt -liga -dlig；中文 LXGW WenKai Mono；星标 Menlo
 font_size                       26.0
 enable_audio_bell               no
 bell_on_tab                     ""
