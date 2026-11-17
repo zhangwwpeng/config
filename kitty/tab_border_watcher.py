@@ -22,22 +22,29 @@ BORDER_OFF = "#232922"
 
 
 _applied: dict[int, str] = {}
+_applying = False
 
 
 def _apply(boss: Boss, window: Window, tab_manager: Any) -> None:
+    global _applying
     color = BORDER_ON if len(tab_manager.tabs) > 1 else BORDER_OFF
     key = id(tab_manager)
-    if _applied.get(key) == color:
+    if _applying or _applied.get(key) == color:
         return
     _applied[key] = color
+    _applying = True
     try:
         boss.call_remote_control(
             window,
             ("set-colors", "--all", f"active_border_color={color}", f"inactive_border_color={color}"),
         )
     except Exception:
-        # A failed color change must never take the tab bar down with it.
-        _applied.pop(key, None)
+        # Keep the cached colour: retrying from inside the same dirty cycle is
+        # what turns a single failure into a hot loop. The next tab count
+        # change retries naturally.
+        pass
+    finally:
+        _applying = False
 
 
 def on_tab_bar_dirty(boss: Boss, window: Window, data: dict[str, Any]) -> None:
