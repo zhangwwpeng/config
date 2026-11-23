@@ -1,6 +1,8 @@
 modelRoles:
-  default: magpie/group/smart-split
+  default: magpie/mistral/deepseek-v4-1-flash-1017
   web: web/kimi
+tui:
+  colorfulMarkdown: false
 symbolPreset: unicode
 composer:
   shape: user.kitty-band
@@ -48,8 +50,10 @@ advisor:
   enabled: false
   reviewMode: turn
 display:
-  hideToolActivity: true
+  hideToolActivity: false
 extensionRenderers:
   assistantText: true
 extensions:
   - /Users/wpzhang/.local/lib/node_modules/billion-context/dist/agent/omp-native.js
+dev:
+  autoqaConsent: granted

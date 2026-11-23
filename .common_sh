@@ -130,4 +130,41 @@ rm() {
   done
   command rm "${opts[@]}" -- "${files[@]}"
 }
+# === AI session manager ===
+agy() {
+  ai-session start agy "$@"
+}
+
+omp() {
+  ai-session start omp "$@"
+}
+
+ais() {
+  ai-session select
+}
+
 export PATH="/Users/wpzhang/.local/bin:$PATH"
+
+# === fzf ssh picker ===
+# 用法: 敲 sshf，fzf 里打字过滤，回车直连。加机器: 往 heredoc 主机表里加一行「名字|ssh 参数」。
+sshf() {
+  local sel args
+  sel=$(cat <<EOF | fzf --prompt='ssh> ' --height=~45% \
+      --header='打字过滤 · C-c 取消'
+Rocky(局域网)|zhangwwpeng@192.168.3.25
+ubuntu(局域网)|gtr@192.168.3.27
+VPS(阿里云)|admin@139.224.48.162
+Rocky(公网隧道7002)|-p 7002 zhangwwpeng@139.224.48.162
+ubuntu(公网隧道7003)|-p 7003 gtr@139.224.48.162
+Gitea界面(本地3000隧道)|-p 7003 -N -L 3000:127.0.0.1:3000 gtr@139.224.48.162
+Rocky共享(打开)|open /Users/wpzhang/rocky-share
+EOF
+  ) || return 1
+  args="${sel#*|}"
+  case "$args" in
+    mount_smbfs*|open*) eval "$args" ;;
+    *)            echo "→ ssh $args"
+                   [[ "$args" == *"-N -L"* ]] && echo "   浏览器开 http://localhost:3000 · Ctrl-C 断隧道"
+                   eval "ssh $args" ;;
+  esac
+}

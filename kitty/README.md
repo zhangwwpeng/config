@@ -12,6 +12,7 @@
 | `quick-access-terminal.conf` | 快速唤醒终端（`kitten quick_access_terminal`）独立配置 |
 | `tab_bar.py` | `tab_bar_style custom` 时的标签栏绘制脚本（只画圆角帽，不改标题文字） |
 | `tab_border_watcher.py` | 监听标签变化，仅在标签数 > 1 时显示分屏边框（`#6c6180`） |
+| `hang_watchdog.py` | 主线程超过 2 秒未响应时记录 Python 调用栈 |
 | `tabbar-left.conf` | 左侧垂直标签栏覆盖配置（`kitty_mod+u` 加载） |
 | `tabbar-bottom.conf` | 底部水平标签栏覆盖配置（`kitty_mod+y` 加载） |
 
@@ -32,8 +33,15 @@ draw_window_borders_for_single_window yes
 active_border_color             #232922
 inactive_border_color           #232922
 watcher                         ~/.config/kitty/tab_border_watcher.py
+watcher                         ~/.config/kitty/hang_watchdog.py
 include                         themes/bamboo.conf
 ```
+
+## 标签栏卡顿诊断
+
+按 `Caps+F5` 重载后，`~/Library/Logs/kitty-hang.log` 会记录诊断启动的时间和 PID。主线程超过 2 秒未响应时，每次卡顿记录一份 Python 调用栈，仅含文件名、行号和函数名。排查时可用 `tail -n 40 ~/Library/Logs/kitty-hang.log` 查看最近记录。
+
+如果持续卡住且没有新栈，从 macOS「活动监视器」选中对应 PID 的 Kitty 进程并取样，捕获原生调用栈。排查结束后可注释 `hang_watchdog.py` 的 `watcher` 行，重新启动 Kitty 以停止诊断。
 
 ## 关于 `kitty_mod` 与 Karabiner
 

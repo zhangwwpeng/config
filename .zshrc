@@ -28,3 +28,7 @@ fi
 # Added by Antigravity CLI installer
 export PATH="/Users/wpzhang/.local/bin:$PATH"
 
+# zsh completion (incl. solouvm: solouvm completion zsh)
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+autoload -Uz compinit
+compinit

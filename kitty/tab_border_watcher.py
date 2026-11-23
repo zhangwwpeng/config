@@ -8,40 +8,47 @@ single tab is open and back to the accent color once a second tab appears.
 `on_tab_bar_dirty` fires for far more than tab creation: every tab title
 change counts too. And `set-colors` itself marks the tab bar dirty
 (kitty/colors.py: patch_colors -> mark_tab_bar_dirty -> watcher), so calling it
-unconditionally turns each title update into a full color patch plus a deep
-recursion. Only call it when the colour actually has to change.
+unconditionally means a hot loop. Skip by comparing against the configured
+border colour, not by memoising: a memo survives `load_config_file` (the
+kitty_mod+u/y tabbar-position hotkeys reload all of kitty.conf), but the
+reload resets active_border_color/inactive_border_color back to kitty.conf
+values, so a memo-based watcher never re-applies after switching the tab bar
+position - the border disappears and stays gone.
+
+kitty >= 0.51 additionally needs `--configured`: without it, set-colors
+silently ignores border colors.
+
 """
 
 from typing import Any
 
 from kitty.boss import Boss
+from kitty.fast_data_types import get_options
 from kitty.window import Window
 
 BORDER_ON = "#6c6180"
 BORDER_OFF = "#232922"
 
 
-_applied: dict[int, str] = {}
 _applying = False
 
 
 def _apply(boss: Boss, window: Window, tab_manager: Any) -> None:
     global _applying
     color = BORDER_ON if len(tab_manager.tabs) > 1 else BORDER_OFF
-    key = id(tab_manager)
-    if _applying or _applied.get(key) == color:
+    current = get_options().active_border_color
+    current = current.as_sharp.lower() if current else ""
+    if _applying or current == color.lower():
         return
-    _applied[key] = color
     _applying = True
     try:
         boss.call_remote_control(
             window,
-            ("set-colors", "--all", f"active_border_color={color}", f"inactive_border_color={color}"),
+            ("set-colors", "--all", "--configured", f"active_border_color={color}", f"inactive_border_color={color}"),
         )
     except Exception:
-        # Keep the cached colour: retrying from inside the same dirty cycle is
-        # what turns a single failure into a hot loop. The next tab count
-        # change retries naturally.
+        # Retry naturally on the next tab-bar event: retrying from inside the
+        # same dirty cycle turns a single failure into a hot loop.
         pass
     finally:
         _applying = False

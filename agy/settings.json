@@ -1,6 +1,6 @@
 {
   "allowNonWorkspaceAccess": true,
-  "model": "Orchestrator (Carbon)",
+  "model": "Gemini 4 Neon (Medium)",
   "notifications": true,
   "permissions": {
     "allow": [
@@ -65,7 +65,35 @@
       "command(find src examples tests out docs README.md pyproject.toml -maxdepth 4 -not -path '*/.*')",
       "command(uv run python)",
       "command(uv run pytest)",
-      "command(gh)"
+      "command(gh)",
+      "command(find . -maxdepth 4 -not -path '*/.*' -not -path './dist*' -not -path '*__pycache__*')",
+      "command(wc -l $(find solouvm -name '*.py' -o -name '*.sh' | grep -v '_vendor' | sort) \u0026\u0026 git diff --stat)",
+      "command(.venv/bin/python -m pytest -q -p no:cacheprovider)",
+      "command(.venv/bin/ruff)",
+      "command(python3 -c 'import signal; print([s for s in signal.Signals if 128 + s.value == 120 or 256 - s.value == 120 or s.value == 120])')",
+      "command(verilator)",
+      "command(for cmd in xezim slang vcs xrun vsim iverilog; do printf \"%-10s: %s\\n\" \"$cmd\" \"$(command -v \"$cmd\" || echo 'not found')\"; done)",
+      "command(slang)",
+      "command(rm -f solouvm/backends/__pycache__/iverilog*.pyc)",
+      "command(.venv/bin/python -m pytest tests/test_pipeline.py -k test_pty_live_build_and_regress_with_rich -vv)",
+      "command(rm -rf smoke_test/.solouvm)",
+      "command(git add)",
+      "command(ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new zhangwwpeng@192.168.3.25 \"uname -m; which Xvnc Xvfb x11vnc 2\u003e\u00261 || true\")",
+      "command(scp /Users/wpzhang/workspace/browse_view/bin/browse-view-linux-amd64 zhangwwpeng@192.168.3.25:/tmp/browse-view-new)",
+      "command(ssh -o BatchMode=yes zhangwwpeng@192.168.3.25 \"mkdir -p ~/.local/bin \u0026\u0026 mv /tmp/browse-view-new ~/.local/bin/browse-view \u0026\u0026 chmod +x ~/.local/bin/browse-view \u0026\u0026 which browse-view \u0026\u0026 browse-view version \u0026\u0026 ls -ld ~/.ssh ~/.ssh/authorized_keys \u0026\u0026 which xclock xterm xeyes gtkwave gedit firefox 2\u003e/dev/null || true\")",
+      "command(ssh -o BatchMode=yes zhangwwpeng@192.168.3.25 \"browse-view list || true; browse-view stop || true; browse-view version\")",
+      "command(ssh -o BatchMode=yes zhangwwpeng@192.168.3.25 \"if sudo -n true 2\u003e/dev/null; then echo SUDO_OK; sudo firewall-cmd --add-port=7681/tcp --permanent \u0026\u0026 sudo firewall-cmd --reload \u0026\u0026 sudo firewall-cmd --list-ports; else echo SUDO_NEEDS_PASSWORD; which firewall-cmd ufw iptables 2\u003e/dev/null || true; fi\")",
+      "command(scp /Users/wpzhang/workspace/browse_view/bin/browse-view-linux-amd64 gtr@192.168.3.27:/tmp/browse-view-new)",
+      "command(ssh -o BatchMode=yes 192.168.3.27 \"echo 1 | sudo -S mv /tmp/browse-view-new /usr/local/bin/browse-view \u0026\u0026 echo 1 | sudo -S chmod +x /usr/local/bin/browse-view \u0026\u0026 which browse-view \u0026\u0026 browse-view version \u0026\u0026 browse-view xclock \u0026\u0026 browse-view xeyes \u0026\u0026 browse-view list \u0026\u0026 DISPLAY=:100 xwininfo -root -tree | grep -i xclock \u0026\u0026 browse-view kill 2 \u0026\u0026 browse-view list \u0026\u0026 browse-view stop\")",
+      "command(ssh -o BatchMode=yes gtr@192.168.3.27 \"echo 1 | sudo -S mv /tmp/browse-view-new /usr/local/bin/browse-view \u0026\u0026 echo 1 | sudo -S chmod +x /usr/local/bin/browse-view \u0026\u0026 browse-view xclock \u0026\u0026 DISPLAY=:100 xwininfo -root -tree | grep -i xclock \u0026\u0026 browse-view stop\")",
+      "command(ssh -o BatchMode=yes -o ClearAllForwardings=yes gtr@192.168.3.27 \"echo 1 | sudo -S mkdir -p /usr/share/keyrings \u0026\u0026 curl -fsSL https://xpra.org/xpra.asc | sudo tee /usr/share/keyrings/xpra.asc \u003e/dev/null \u0026\u0026 curl -fsSL https://xpra.org/repos/noble/xpra.sources | sudo tee /etc/apt/sources.list.d/xpra.sources \u003e/dev/null \u0026\u0026 echo 1 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get update -qq \u0026\u0026 echo 1 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xpra xpra-html5 \u0026\u0026 xpra --version\")",
+      "command(ssh -o BatchMode=yes -o ClearAllForwardings=yes gtr@192.168.3.27 \"echo 1 | sudo -S wget -qO /usr/share/keyrings/xpra.asc https://xpra.org/xpra.asc \u0026\u0026 echo 1 | sudo -S wget -qO /etc/apt/sources.list.d/xpra.sources https://xpra.org/repos/noble/xpra.sources \u0026\u0026 echo 1 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get update -qq \u0026\u0026 echo 1 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xpra xpra-html5 \u0026\u0026 xpra --version\")",
+      "command(ssh -o BatchMode=yes -o ClearAllForwardings=yes gtr@192.168.3.27 \"echo 1 | sudo -S wget -qO /usr/share/keyrings/xpra.asc https://xpra.org/xpra.asc \u0026\u0026 echo 1 | sudo -S wget -qO /etc/apt/sources.list.d/xpra.sources https://raw.githubusercontent.com/Xpra-org/xpra/master/packaging/repos/noble/xpra.sources \u0026\u0026 echo 1 | sudo -S chmod 644 /usr/share/keyrings/xpra.asc /etc/apt/sources.list.d/xpra.sources \u0026\u0026 echo 1 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get update -qq \u0026\u0026 echo 1 | sudo -S DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xpra xpra-html5 \u0026\u0026 xpra --version\")",
+      "command(ssh -o BatchMode=yes -o ClearAllForwardings=yes gtr@192.168.3.27 \"xpra start :200 --bind-tcp=0.0.0.0:14501 --html=on --start=xterm --start=xclock \u0026\u0026 sleep 2 \u0026\u0026 xpra list\")",
+      "command(ssh -o BatchMode=yes -o ConnectTimeout=5 192.168.3.27 'bash -ic \"command -v vsim vlog vopt vcover wlf2vcd; env | grep -iE \\\"(questa|mentor|modelsim|lm_license|salt|mgls|uvm)\\\" || true\" 2\u003e/dev/null; grep -iE \"(vsim|questa|mentor|modelsim|eda|license)\" ~/.bashrc ~/.profile ~/.zshrc 2\u003e/dev/null || true')",
+      "command(ssh 192.168.3.27 bash \u003c\u003c'REMOTE_EOF')",
+      "command(.venv/bin/python - \u003c\u003c'PY')",
+      "command(ssh -o ConnectTimeout=5 192.168.3.27 'echo ok')"
     ]
   },
   "statusLine": {
@@ -84,6 +112,7 @@
     "/Users/wpzhang/workspace/svfmt",
     "/Users/wpzhang/workspace/doc",
     "/Users/wpzhang/workspace/waveview",
-    "/Users/wpzhang/workspace/tmp"
+    "/Users/wpzhang/workspace/tmp",
+    "/Users/wpzhang/workspace/browse_view"
   ]
 }

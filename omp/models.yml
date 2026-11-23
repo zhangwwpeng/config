@@ -9,23 +9,27 @@ providers:
     headers:
       User-Agent: omp
     models:
-      - contextWindow: 1048576
+      - api: openai-responses
+        contextWindow: 500000
         cost:
-          cacheRead: 0.007
-          cacheWrite: 0
-          input: 0.3
-          output: 1.2
-        id: group/smart-split
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: group/codex
         input:
           - text
           - image
-        maxTokens: 1048576
-        name: smart_group
+        maxTokens: 128000
+        name: codex
         reasoning: true
         thinking:
           efforts:
             - low
+            - medium
             - high
+            - xhigh
+            - max
           mode: effort
       - contextWindow: 1048576
         cost:
@@ -67,25 +71,6 @@ providers:
           mode: effort
       - contextWindow: 1048576
         cost:
-          cacheRead: 0.14
-          cacheWrite: 0
-          input: 1.4
-          output: 4.4
-        id: mistral/zai-glm-5-3
-        input:
-          - text
-          - image
-        maxTokens: 131072
-        name: GLM-5.3
-        reasoning: true
-        thinking:
-          efforts:
-            - low
-            - high
-            - max
-          mode: effort
-      - contextWindow: 1048576
-        cost:
           cacheRead: 0.075
           cacheWrite: 0
           input: 1.5
@@ -104,24 +89,27 @@ providers:
             - high
             - xhigh
           mode: effort
-      - contextWindow: 1048576
+      - api: openai-responses
+        contextWindow: 500000
         cost:
           cacheRead: 0.1
-          cacheWrite: 0
+          cacheWrite: 2.5
           input: 2
           output: 10
-        id: 300and100/gemini-4-argon
+        id: codex/gpt-6.2-sol
         input:
           - text
           - image
-        maxTokens: 1048576
-        name: Gemini 4 Argon
+        maxTokens: 128000
+        name: GPT-6.2-Sol
         reasoning: true
         thinking:
           efforts:
             - low
             - medium
             - high
+            - xhigh
+            - max
           mode: effort
       - id: copilot/auto
         input:
