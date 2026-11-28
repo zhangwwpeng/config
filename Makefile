@@ -1,5 +1,5 @@
 # 用本仓库覆盖 ~/.config 与 ~/ 下的 dotfiles（以仓库为准，目标端多余文件会被删除）。
-CONFIG_DIRS := bettercmdtab karabiner kitty neovide nvim sketchybar
+CONFIG_DIRS := bettercmdtab git karabiner kitty neovide nvim sketchybar
 DOTFILES    := .common_sh .zshrc .bashrc
 AGY_FILES    := settings.json
 OMP_FILES    := config.yml models.yml

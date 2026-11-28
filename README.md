@@ -13,6 +13,7 @@
 | `karabiner/` | `~/.config/karabiner` | 全局按键重映射和应用快捷键 |
 | `sketchybar/` | `~/.config/sketchybar` | Space、前台应用、时间、电池和消息角标 |
 | `bettercmdtab/` | `~/.config/bettercmdtab` | Cmd+Tab 应用切换器 |
+| `git/` | `~/.config/git` | 全局 git 忽略规则（`.ai-work/`、本地私有 md） |
 | `agy/` | `~/.gemini/antigravity-cli/`、`~/.gemini/config/` | Antigravity CLI 设置、终端标题脚本、Stop 通知 hook 与 MCP 配置 |
 | `omp/` | `~/.omp/agent/` | omp 模型/provider、MCP 配置、主题与扩展 |
 
@@ -25,7 +26,7 @@
 ```bash
 brew install rsync neovim
 make            # 等同 make install：同步所有配置目录和 dotfiles
-make nvim       # 只同步单个目录（bettercmdtab/karabiner/kitty/neovide/nvim/sketchybar）
+make nvim       # 只同步单个目录（bettercmdtab/git/karabiner/kitty/neovide/nvim/sketchybar）
 make dotfiles   # 只同步 .common_sh/.zshrc/.bashrc
 make agy        # 只同步 Antigravity CLI 设置、标题脚本和 Stop hook
 make omp        # 只同步 omp 模型/provider、主题和扩展

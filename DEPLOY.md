@@ -26,6 +26,7 @@ make              # 等同 make install
 | 仓库路径 | 目标路径 | 部署方式 |
 |---|---|---|
 | `bettercmdtab/` | `~/.config/bettercmdtab` | `rsync --delete` |
+| `git/` | `~/.config/git` | `rsync --delete` |
 | `karabiner/` | `~/.config/karabiner` | `rsync --delete` |
 | `kitty/` | `~/.config/kitty` | `rsync --delete` |
 | `neovide/` | `~/.config/neovide` | `rsync --delete` |
@@ -55,7 +56,7 @@ make agy         # Antigravity CLI 设置、标题脚本、Stop hook、MCP 配�
 make omp         # omp 模型/provider、MCP、主题、扩展
 ```
 
-`make nvim` 中的目录名可替换为 `bettercmdtab`、`karabiner`、`kitty`、`neovide`、`sketchybar`。
+`make nvim` 中的目录名可替换为 `bettercmdtab`、`git`、`karabiner`、`kitty`、`neovide`、`sketchybar`。
 
 ## 覆盖语义
 
@@ -112,6 +113,7 @@ diff -q agy/settings.json ~/.gemini/antigravity-cli/settings.json
 diff -q agy/mcp_config.json ~/.gemini/config/mcp_config.json
 diff -q omp/config.yml ~/.omp/agent/config.yml
 diff -q omp/mcp.json ~/.omp/agent/mcp.json
+diff -q git/ignore ~/.config/git/ignore
 nvim --version                                   # 确认 >= 0.12
 bash -n sketchybar/sketchybarrc
 python3 -c 'compile(open("kitty/tab_bar.py").read(), "kitty/tab_bar.py", "exec")'
