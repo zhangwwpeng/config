@@ -34,13 +34,12 @@ patch:
   # 必须与 wanxiang_phrase.custom.yaml 里的 translator/dictionary 保持一致。
   custom_phrase/dictionary: wanxiang_phrase_my
 
-  # Rime 内置的拼写纠错（上游默认注释掉）。打错一两个键也能给出正确候选，
-  # 双拼方案下偶尔会纠得过头，嫌烦就把这行改成 false 再 make rime-deploy。
-  translator/enable_correction: true
+  # Rime 内置的拼写纠错：先关掉（上游默认也关）。为排查"退格删文档"问题，
+  # 这是最近才打开的开关之一，怀疑它会改写输入段导致退格行为异常。
+  translator/enable_correction: false
 
-  # 打开基于 octagram 语法模型的上下文调频（用上已安装的 wanxiang-lts-zh-hans.gram）。
-  # 上游默认 false；开启后连续输入时模型参与候选排序。
-  translator/contextual_suggestions: true
+  # 上下文调频（octagram 语法模型）也一并关掉，把配置退回万象上游默认状态再复测。
+  translator/contextual_suggestions: false
 
   # 退回 librime 的「标准」编辑键语义（= rime-ice 那时的行为）：
   #   BackSpace：万象默认 revert —— 会先「撤销上次上屏/分段」再退字符，
