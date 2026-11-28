@@ -33,6 +33,7 @@ make agy        # 只同步 Antigravity CLI 设置、标题脚本和 Stop hook
 make omp        # 只同步 omp 模型/provider、主题和扩展
 make rime       # 安装/重装 万象拼音（联网下载，旧 ~/Library/Rime 整体备份）
 make rime-update # 升级万象拼音，保留用户词库与自造词
+make rime-model # 只补万象的语法模型（约 390 MB）
 make -n install # 预览命令
 ```
 

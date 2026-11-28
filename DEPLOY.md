@@ -78,6 +78,7 @@ make rime-update # 升级万象拼音，保留用户词库与自造词
 - `make rime` 会把现有 `~/Library/Rime` **整体改名备份**（`~/Library/Rime.bak-<时间戳>`）后重装；`make rime-update` 只替换上游文件并保留 `*.userdb`、`sync/`、`installation.yaml`、`user.yaml`。
 - 个人改动只写在 `rime/*.custom.yaml`、`rime/squirrel.yaml`、`rime/wanxiang_phrase_my.dict.yaml` 里，升级后会被重新覆盖进去，不会被冲掉。
 - 部署需要鼠鬚管：`brew install --cask squirrel`，脚本用它的 `rime_deployer --build` 重新部署并重启 Squirrel。
+- 语法模型 `wanxiang-lts-zh-hans.gram`（约 390 MB，来自 `amzxyz/rime-wanxiang-data` 的 `LTS` 发布）由 `make rime` / `make rime-update` 一并下载；`RIME_SKIP_MODEL=1` 可跳过，之后 `make rime-model` 补。
 - 细则（双拼键位怎么换、候选数为什么 ≤ 6、如何回滚）见 [rime/README.md](rime/README.md)。
 
 ## 密钥与隐私

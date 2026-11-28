@@ -9,7 +9,7 @@ RSYNC := rsync -a --delete \
 	--exclude .venv/ --exclude .ruff_cache/ --exclude .rumdl_cache/ \
 	--exclude __pycache__/ --exclude '*.pyc' --exclude node_modules/
 
-.PHONY: install config dotfiles agy omp rime rime-update $(CONFIG_DIRS)
+.PHONY: install config dotfiles agy omp rime rime-update rime-model $(CONFIG_DIRS)
 
 install: config dotfiles agy omp
 
@@ -45,3 +45,7 @@ rime:
 
 rime-update:
 	./scripts/rime-update.sh
+
+# 只补语法模型（约 390 MB），不动词库与用户数据
+rime-model:
+	./scripts/rime-model.sh

@@ -10,7 +10,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `lock.json` | 万象版本、安装包名、SHA-256、字节数 |
+| `lock.json` | 万象版本、安装包名、SHA-256、字节数，以及语法模型 `models` 列表 |
 | `wanxiang.custom.yaml` | 主方案补丁：双拼键位（微软双拼）、26 键、候选数 6、置顶词库指向 |
 | `wanxiang_phrase.custom.yaml` | 自定义词库转换方案补丁，与上面成对修改 |
 | `wanxiang_phrase_my.dict.yaml` | 本机置顶自定义词（`张万鹏`、`Go`、`Amazon` 等） |
@@ -22,6 +22,7 @@
 ```bash
 make rime          # 全新安装或重装（旧 ~/Library/Rime 整体改名备份）
 make rime-update   # 升到最新正式版，保留 *.userdb / sync 等用户数据
+make rime-model    # 只补语法模型（约 390 MB），不动词库与用户数据
 ```
 
 也可以直接调用脚本：
@@ -29,9 +30,16 @@ make rime-update   # 升到最新正式版，保留 *.userdb / sync 等用户数
 ```bash
 scripts/rime-install.sh
 scripts/rime-update.sh v18.2.1   # 指定版本（也能用来回退）
+scripts/rime-model.sh --check    # 只检查语法模型是否已装
 ```
 
-两个脚本都会用鼠鬚管的 `rime_deployer --build` 重新部署并重启 Squirrel。
+两个安装脚本都会用鼠鬚管的 `rime_deployer --build` 重新部署并重启 Squirrel。
+
+## 语法模型
+
+- `wanxiang-lts-zh-hans.gram` 是万象的 Grammar 模型（约 390 MB），来自同作者的 `amzxyz/rime-wanxiang-data` 仓库 `LTS` 发布，和词库包**不是同一个 release**，地址和大小写在 `lock.json` 的 `models` 里。
+- 它参与整句的组合与排序；缺了它输入照样能用，但长句预测、上下文排序明显变弱，Squirrel 日志会刷 `attempt to open non-existent file '...wanxiang-lts-zh-hans.gram'`。
+- 不想占这 390 MB：`RIME_SKIP_MODEL=1 make rime`（或 `make rime-update`）跳过下载，之后随时 `make rime-model` 补上。
 
 ## 约束
 

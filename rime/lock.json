@@ -3,5 +3,15 @@
   "version": "v18.2.1",
   "asset": "rime-wanxiang-base.zip",
   "sha256": "e74bd5fcc3636d6c50d0bb1198da9346d4de862407519bd20ea5cc335cc2d26b",
-  "size": 26151104
+  "size": 26151104,
+  "models": [
+    {
+      "name": "wanxiang-lts-zh-hans.gram",
+      "repo": "amzxyz/rime-wanxiang-data",
+      "tag": "LTS",
+      "url": "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram",
+      "sha256": "e9ddd501b7d536bc5ea1346f8f900ae49a719a05be349e0a17cb27e717143ca5",
+      "size": 390786092
+    }
+  ]
 }
