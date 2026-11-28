@@ -25,9 +25,8 @@ patch:
   menu/page_size: 6
 
   # 编码显示：0=原编码（按下的双拼键），1=带调全拼，2=无声调全拼。
-  # 改成 2（全拼）后屏幕上的编码长度和真实输入长度不一致，删除键会让前端与应用里的
-  # marked text 对不齐，出现"删到文档正文"。先退回 0。
-  switches/@6/reset: 0
+  # 这里保持 2（全拼显示）。已实测排除它和"退格删文档"的因果关系。
+  switches/@6/reset: 2
 
   # 置顶自定义词库换成自己的，避免升级时被上游 custom_phrase.dict.yaml 覆盖。
   # 必须与 wanxiang_phrase.custom.yaml 里的 translator/dictionary 保持一致。
