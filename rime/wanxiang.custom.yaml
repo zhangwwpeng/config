@@ -39,7 +39,8 @@ patch:
   # 上下文调频（octagram 语法模型）也一并关掉，把配置退回万象上游默认状态再复测。
   translator/contextual_suggestions: false
 
-  # 编辑键：BackSpace 保持万象默认 revert（实测改成 back 结果一样，它只在组字时才生效）；
-  # Return 改成 commit_composition —— 万象默认 commit_raw_input 会把原始拼音字母塞进文档。
+  # 编辑键：BackSpace 保持万象默认 revert。
+  # Return 保持万象默认 commit_raw_input：中文模式下打 hello 时，
+  # 空格上屏中文候选，Enter 上屏原始字母（英文），两条路各管一边。
   editor/bindings/BackSpace: revert
-  editor/bindings/Return: commit_composition
+  editor/bindings/Return: commit_raw_input

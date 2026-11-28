@@ -111,7 +111,7 @@ flowchart LR
 | `Caps + r` | `set_tab_title` | **覆盖**默认 `start_resizing_window` |
 | `Caps + u` / `Caps + y` | `load_config_file …tabbar-left.conf` / `…tabbar-bottom.conf` | `u` **覆盖**默认 `unicode_input`；`y` 为新增 |
 | `Caps + o` | `launch --type=background kitten quick-access-terminal`：**下拉终端**（quake 式），再按一次隐藏 | **覆盖**默认 `pass_selection_to_program` |
-| `Ctrl + Enter` | `new_tab` | 新增 |
+| `Caps + a` | `new_tab` | 新增（`Ctrl+Enter` 已取消绑定，交回应用） |
 
 ### 4.2 仍生效的内置默认（未改，常被误以为已关）
 
@@ -132,7 +132,7 @@ flowchart LR
 | `Caps + g` | 显示上一条命令的输出 |
 | `Caps + e` | `open_url_with_hints` |
 | `Caps + p>…`（前缀键） | `kitten hints` 系列（路径 / 文件 / 行号 / 哈希 / 链接） |
-| `Caps + a>m` / `Caps + a>l` | 背景不透明度 +0.1 / -0.1 |
+| `Caps + a>m` / `Caps + a>l` | 背景不透明度 +0.1 / -0.1（**已被 `Caps+a = new_tab` 遮蔽**，按不出来） |
 | `Caps + f2` / `Caps + f5` / `Caps + f6` | 编辑配置 / 重载配置 / 调试配置 |
 | `Caps + F11` / `Ctrl + Cmd + F` | `toggle_fullscreen`：**铺满当前桌面**（`macos_traditional_fullscreen yes`，不新建 Space；再按还原） |
 | `Caps + c` / `Caps + v` / `Caps + s` | 复制 / 粘贴 / 粘贴选区 |

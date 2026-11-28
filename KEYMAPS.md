@@ -311,7 +311,7 @@ flowchart LR
 | 键 | 作用 | 来源 |
 | --- | --- | --- |
 | `Space` | 上屏当前候选 | 万象默认 |
-| `Return` | 上屏当前候选 | **【本机】** 改为 `commit_composition`；万象默认 `commit_raw_input`（会把原始拼音字母写进文档） |
+| `Return` | 上屏**原始编码**（英文/字母，如打 `hello` 回车得到 `hello`） | 万象默认 `commit_raw_input`，保持不改 |
 | `Ctrl + Return` | 上屏经 preedit 转换后的文本 | 万象默认 |
 | `Shift + Return` | 临时显示声调并回车 | 万象默认 |
 | `Ctrl + Shift + Return` | 上屏候选的注释 | 万象默认 |
