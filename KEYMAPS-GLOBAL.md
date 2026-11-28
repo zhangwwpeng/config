@@ -47,7 +47,7 @@ flowchart LR
 | `Caps + m` | `Cmd + Tab`（交给 BetterCmdTab） | use cmd tab to switch windows |
 | `Caps + p` | `Ctrl + Shift + Tab`（上一个标签；Kitty/浏览器通用） | 同上 |
 | `Caps + n` | `Ctrl + Tab`（下一个标签） | 同上 |
-| `Caps + h` / `Caps + l` | `Ctrl + Shift + ←` / `Ctrl + Shift + →`（切换桌面/Space） | Caps+h/l switch desktop |
+| `Caps + h` / `Caps + l` | `Ctrl + ←` / `Ctrl + →`（切换桌面/Space） | Caps+h/l switch desktop |
 | `Caps Lock` | `Left Shift + Left Option` | Caps Lock -> Shift+Option |
 | `Ctrl + k` | `Return` | Map ctrl + k to enter |
 | `Ctrl + h` | `BackSpace` | Map ctrl + h to backspace |
@@ -72,6 +72,7 @@ flowchart LR
 | `Ctrl + Option + Space` | 选择下一个输入法 | 61（启用） |
 | `Cmd + Space` | Spotlight 搜索 | 64（启用） |
 | `Cmd + Option + Space` | Finder 搜索窗口 | 65（启用） |
+| `Ctrl + ←` / `Ctrl + →` | 上一个 / 下一个桌面（Space） | 79 / 81（**本次手动启用**，原来关闭） |
 
 其余系统快捷键保持 macOS 默认。
 

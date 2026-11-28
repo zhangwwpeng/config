@@ -99,7 +99,7 @@
                                 "to": [
                                     {
                                         "key_code": "left_arrow",
-                                        "modifiers": ["left_control", "left_shift"]
+                                        "modifiers": ["left_control"]
                                     }
                                 ],
                                 "type": "basic"
@@ -115,7 +115,7 @@
                                 "to": [
                                     {
                                         "key_code": "right_arrow",
-                                        "modifiers": ["left_control", "left_shift"]
+                                        "modifiers": ["left_control"]
                                     }
                                 ],
                                 "type": "basic"
