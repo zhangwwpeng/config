@@ -33,5 +33,7 @@
       "target" : "switchApps"
     }
   ],
-  "showMinimizedWindows" : true
+  "showMinimizedWindows" : true,
+  "stayOpenOnQuickTap" : true,
+  "stayOpenOnRelease" : true
 }
