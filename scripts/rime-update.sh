@@ -100,6 +100,9 @@ info "lock.json 已更新：$old_version → $version"
 if [ -x "$DEPLOYER" ]; then
     info "重新部署 …"
     "$DEPLOYER" --build "$RIME_DIR"
+    # 同 install：外观必须落到 build/squirrel.yaml，否则候选窗退回内置主题
+    mkdir -p "$RIME_DIR/build"
+    install -m 0644 "$RIME_DIR/squirrel.yaml" "$RIME_DIR/build/squirrel.yaml"
     killall Squirrel 2>/dev/null || true
     info "升级完成，记得把 rime/lock.json 的改动提交进仓库"
 else

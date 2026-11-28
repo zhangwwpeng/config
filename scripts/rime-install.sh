@@ -66,6 +66,10 @@ info "已放入本仓库补丁：wanxiang.custom.yaml、wanxiang_phrase.custom.y
 if [ -x "$DEPLOYER" ]; then
     info "重新部署 …"
     "$DEPLOYER" --build "$RIME_DIR"
+    # Squirrel 只从 build/squirrel.yaml 读外观配置，部署器不会自动编译它；
+    # 缺这个文件时候选窗会退回内置主题（颜色、字体、边框宽度全变）。
+    mkdir -p "$RIME_DIR/build"
+    install -m 0644 "$RIME_DIR/squirrel.yaml" "$RIME_DIR/build/squirrel.yaml"
     killall Squirrel 2>/dev/null || true
     info "部署完成（鼠鬚管已重启，切到中文输入法即可试用）"
 else

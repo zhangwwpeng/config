@@ -38,5 +38,6 @@ scripts/rime-update.sh v18.2.1   # 指定版本（也能用来回退）
 - **候选数 ≤ 6**：万象的声调方案把 `7 8 9 0` 用作声调键，`page_size` 超过 6 会抢键。
 - **双拼键位**改在 `wanxiang.custom.yaml` 的 `wanxiang_algebra:/base/<名称>`，可选名称见上游 `wanxiang_algebra.yaml` 的 `base:` 分组（全拼、微软双拼、小鹤双拼、自然码、搜狗双拼、智能ABC、紫光双拼、国标双拼、拼音加加、乱序17、蓝天双拼、大牛双拼、首道双拼、自然龙、汉心龙、万象双拼）。
 - **升级会覆盖** `~/Library/Rime` 下由上游提供的文件；个人改动只写在上面这几份 `.custom.yaml` / `.dict.yaml` 里，才不会被冲掉。
+- **外观文件要复制一份到 `build/`**：Squirrel 只读 `~/Library/Rime/build/squirrel.yaml`，`rime_deployer` 不会编译它。少了这份，候选窗会退回内置主题（颜色、字体、边框宽度都会变）。两个脚本都已在部署后自动 `install squirrel.yaml build/squirrel.yaml`。
 - `~/Library/Rime` 里不要再 `git init`：Rime 目录只由本仓库管理，历史在本仓库里。
 - 回滚：`rime-install.sh` 会把旧目录改名成 `~/Library/Rime.bak-<时间戳>`，反向 `mv` 回去再部署即可。
