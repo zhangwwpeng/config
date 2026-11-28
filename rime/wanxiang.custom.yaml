@@ -24,6 +24,12 @@ patch:
   # 万象的声调方案用 7 8 9 0 作声调键，候选数必须 ≤ 6
   menu/page_size: 6
 
+  # 打双拼时把编码显示成全拼（默认显示的是按下的双拼键）。
+  # schema 里这一组是 switches 的第 7 项：options: [raw_input, tone_display, full_pinyin]，
+  # states: [原编码, 有声调, 无声调]，reset 从 0 数起，2 = full_pinyin（无声调全拼）。
+  # 运行时也能用万象状态面板切；这里设的是每次启动的默认值。
+  switches/@6/reset: 2
+
   # 置顶自定义词库换成自己的，避免升级时被上游 custom_phrase.dict.yaml 覆盖。
   # 必须与 wanxiang_phrase.custom.yaml 里的 translator/dictionary 保持一致。
   custom_phrase/dictionary: wanxiang_phrase_my
