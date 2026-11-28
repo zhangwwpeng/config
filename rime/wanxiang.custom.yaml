@@ -41,3 +41,11 @@ patch:
   # 打开基于 octagram 语法模型的上下文调频（用上已安装的 wanxiang-lts-zh-hans.gram）。
   # 上游默认 false；开启后连续输入时模型参与候选排序。
   translator/contextual_suggestions: true
+
+  # 退回 librime 的「标准」编辑键语义（= rime-ice 那时的行为）：
+  #   BackSpace：万象默认 revert —— 会先「撤销上次上屏/分段」再退字符，
+  #              表现为删掉文档里已有的字、甚至把上屏的词收回输入区。back 就是逐字符退。
+  #   Return：万象默认 commit_raw_input —— 回车把「原始拼音字母」直接塞进文档，
+  #           这就是"插入我打的拼音"的来源。commit_composition 才是上屏当前候选。
+  editor/bindings/BackSpace: back
+  editor/bindings/Return: commit_composition
