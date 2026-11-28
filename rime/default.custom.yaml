@@ -8,11 +8,16 @@ patch:
   # 只有单方案时也用不上。需要临时切换时用「万象状态面板」的 set_option 即可。
   switcher/hotkeys: []
 
+  # 不记忆开关：和旧 rime-ice 配置一致。切过的中标/简繁/emoji/全角在重启后回到方案默认。
+  switcher/save_options: []
+
   # 候选数在 wanxiang.custom.yaml 里设置（受声调键限制只能 ≤ 6）
 
-  # emacs 风格组合编辑键（沿用旧 rime-ice 设置）。
-  # Control+k 不在这里：万象把它用作候选调序，且明确绑了 toggle 释放它。
-  key_binder/bindings/+:
+  # 按键绑定整份重写（不是追加）：要删掉万象默认的 `-` / `=` 翻页和 Control+k 调序，
+  # 而 patch 没法从继承的列表里删单项，所以这里给全量列表。
+  # 代价：上游以后新增的 key_binder 绑定不会自动继承，升级万象时需要来这里对一眼。
+  key_binder/bindings:
+    # emacs 风格组合编辑键（沿用旧 rime-ice 设置）
     - { when: composing, accept: Control+p, send: Up }
     - { when: composing, accept: Control+n, send: Down }
     - { when: composing, accept: Control+b, send: Left }
@@ -21,3 +26,22 @@ patch:
     - { when: composing, accept: Control+e, send: End }
     - { when: composing, accept: Control+d, send: Delete }
     - { when: composing, accept: Control+h, send: BackSpace }
+    # 旧配置里 Control+k = 删到行尾；万象默认拿它做候选调序，这里改回删除
+    - { when: composing, accept: Control+k, send: Shift+Delete }
+    # 小键盘数字映射到主键盘（万象默认行为，保留）
+    - { accept: KP_0, send: 0, when: composing }
+    - { accept: KP_1, send: 1, when: composing }
+    - { accept: KP_2, send: 2, when: composing }
+    - { accept: KP_3, send: 3, when: composing }
+    - { accept: KP_4, send: 4, when: composing }
+    - { accept: KP_5, send: 5, when: composing }
+    - { accept: KP_6, send: 6, when: composing }
+    - { accept: KP_7, send: 7, when: composing }
+    - { accept: KP_8, send: 8, when: composing }
+    - { accept: KP_9, send: 9, when: composing }
+    - { accept: KP_Decimal, send: period, when: composing }
+    - { accept: KP_Multiply, send: asterisk, when: composing }
+    - { accept: KP_Add, send: plus, when: composing }
+    - { accept: KP_Subtract, send: minus, when: composing }
+    - { accept: KP_Divide, send: slash, when: composing }
+    - { accept: KP_Enter, send: Return, when: composing }
