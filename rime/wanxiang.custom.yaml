@@ -33,3 +33,11 @@ patch:
   # 置顶自定义词库换成自己的，避免升级时被上游 custom_phrase.dict.yaml 覆盖。
   # 必须与 wanxiang_phrase.custom.yaml 里的 translator/dictionary 保持一致。
   custom_phrase/dictionary: wanxiang_phrase_my
+
+  # Rime 内置的拼写纠错（上游默认注释掉）。打错一两个键也能给出正确候选，
+  # 双拼方案下偶尔会纠得过头，嫌烦就把这行改成 false 再 make rime-deploy。
+  translator/enable_correction: true
+
+  # 打开基于 octagram 语法模型的上下文调频（用上已安装的 wanxiang-lts-zh-hans.gram）。
+  # 上游默认 false；开启后连续输入时模型参与候选排序。
+  translator/contextual_suggestions: true
