@@ -9,7 +9,7 @@ RSYNC := rsync -a --delete \
 	--exclude .venv/ --exclude .ruff_cache/ --exclude .rumdl_cache/ \
 	--exclude __pycache__/ --exclude '*.pyc' --exclude node_modules/
 
-.PHONY: install config dotfiles agy omp rime rime-update rime-deploy rime-model rime-check $(CONFIG_DIRS)
+.PHONY: install config dotfiles agy omp rime rime-update rime-deploy rime-model rime-check launchers $(CONFIG_DIRS)
 
 install: config dotfiles agy omp
 
@@ -57,3 +57,7 @@ rime-check:
 # 只补语法模型（约 390 MB），不动词库与用户数据
 rime-model:
 	./scripts/rime-model.sh
+
+# 生成 ~/Applications/New Kitty.app、New Neovide.app：Spotlight 里直接新开实例而不是调旧窗口
+launchers:
+	./scripts/macos-launchers.sh
