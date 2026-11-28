@@ -44,8 +44,7 @@ flowchart LR
 |---|---|---|
 | `Caps + [` | shell：切英文输入法 → `kitten quick-access-terminal` | Open quick-access-terminal with Caps+[ |
 | `Left Option`（单独按） | 透传 `Left Option` | option setting |
-| `Caps + m` | `Cmd + Tab`（交给 BetterCmdTab） | use cmd tab to switch windows |
-| `Caps + p` | `Ctrl + Shift + Tab`（上一个标签；Kitty/浏览器通用） | 同上 |
+| `Caps + p` | `Ctrl + Shift + Tab`（上一个标签；Kitty/浏览器通用） | Caps+p/n switch tabs |
 | `Caps + n` | `Ctrl + Tab`（下一个标签） | 同上 |
 | `Caps + h` / `Caps + l` | `Ctrl + ←` / `Ctrl + →`（切换桌面/Space） | Caps+h/l switch desktop |
 | `Caps Lock` | `Left Shift + Left Option` | Caps Lock -> Shift+Option |
@@ -86,7 +85,7 @@ flowchart LR
 
 | 项 | 值 | 来源 |
 |---|---|---|
-| 主切换键 | `Cmd + Tab`（可经 Karabiner 的 `Caps + m` 触发） | `config.json` `shortcutOverrides` |
+| 主切换键 | **`Caps + m`**（= `Shift+Option+M`，BetterCmdTab 自己注册的热键，不经过 Karabiner） | 应用偏好 `BetterShortcuts_switchApps` |
 | 直接激活槽位 | 第 1–3 位：Chrome、Neovide、Kitty，其余空 | `directActivationBindings` |
 | 作用域快捷切换 | 1 个：`allAppsCurrentSpace`（当前 Space 内全部应用） | `scopedShortcutList` |
 | 菜单栏图标 | 隐藏 | `hideMenuBarIcon: true` |

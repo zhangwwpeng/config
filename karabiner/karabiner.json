@@ -33,24 +33,8 @@
                         ]
                     },
                     {
-                        "description": "use cmd tab to switch windows",
+                        "description": "Caps+p/n switch tabs",
                         "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "m",
-                                    "modifiers": {
-                                        "mandatory": ["left_shift", "left_option"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "tab",
-                                        "modifiers": ["left_command"]
-                                    }
-                                ],
-                                "type": "basic"
-                            },
                             {
                                 "from": {
                                     "key_code": "p",
