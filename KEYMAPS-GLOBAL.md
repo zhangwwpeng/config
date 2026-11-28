@@ -47,6 +47,7 @@ flowchart LR
 | `Caps + m` | `Cmd + Tab`（交给 BetterCmdTab） | use cmd tab to switch windows |
 | `Caps + p` | `Ctrl + Shift + Tab`（上一个标签；Kitty/浏览器通用） | 同上 |
 | `Caps + n` | `Ctrl + Tab`（下一个标签） | 同上 |
+| `Caps + h` / `Caps + l` | `Ctrl + Shift + ←` / `Ctrl + Shift + →`（切换桌面/Space） | Caps+h/l switch desktop |
 | `Caps Lock` | `Left Shift + Left Option` | Caps Lock -> Shift+Option |
 | `Ctrl + k` | `Return` | Map ctrl + k to enter |
 | `Ctrl + h` | `BackSpace` | Map ctrl + h to backspace |
@@ -58,7 +59,7 @@ flowchart LR
 
 | 被吃掉的组合 | 下层原本用途 |
 |---|---|
-| `Caps + [ m p n` | Kitty 的 `kitty_mod+[`、`m`、`p`、`n`（在 Kitty 里改也没用，按不出来；`p`/`n` 现在被转成切标签） |
+| `Caps + [ m p n h l` | Kitty 的 `kitty_mod+[`、`m`、`p`、`n`、`h`、`l`（在 Kitty 里改也没用，按不出来；`p`/`n` 变切标签、`h`/`l` 变切桌面） |
 | `Ctrl + h` / `Ctrl + k` / `Ctrl + [` | 任何应用内的同组合（Neovim 的 `<C-h>`、`<C-k>`、`<C-[>` 都被改写） |
 
 ---
@@ -98,7 +99,7 @@ flowchart LR
 | 键 | 动作 | 是否覆盖默认 |
 |---|---|---|
 | `Caps + 1`…`Caps + 9` | `goto_tab N` | 覆盖默认 `kitty_mod+1..9`（默认是 `goto_tab`，等价） |
-| `Caps + h` / `Caps + l` | `previous_tab` / `next_tab` | `h` **覆盖**默认 `show_scrollback`；`l` 为新增（默认无绑定） |
+| `Caps + h` / `Caps + l` | `previous_tab` / `next_tab` | `h` **覆盖**默认 `show_scrollback`；但两者**已被 Karabiner 的切桌面规则遮蔽**，实际按不出来（切标签请用 `Caps+p` / `Caps+n`） |
 | `Caps + j` | `kitten hints --type word --program -` | **覆盖**默认 `scroll_line_down` |
 | `Caps + k` | `command_palette` | **覆盖**默认 `scroll_line_up` |
 | `Caps + f` | `focus_visible_window` | **覆盖**默认 `move_window_forward` |
@@ -146,7 +147,7 @@ flowchart LR
 
 | 前缀 | 归属 | 已被占用 |
 |---|---|---|
-| `Caps + 键` | Karabiner → Kitty `kitty_mod` | `[ m p n`（Karabiner 抢走：`p`/`n` 变切标签）；`h j k l f b r t q w u y ; o`（Kitty 已用） |
+| `Caps + 键` | Karabiner → Kitty `kitty_mod` | `[ m p n h l`（Karabiner 抢走：`p`/`n` 切标签、`h`/`l` 切桌面）；`j k f b r t q w u y ; o`（Kitty 已用） |
 | `Ctrl + 键` | Karabiner → 全局 | `h k [`（改写为 BackSpace / Return / Escape） |
 | `Ctrl + Space` / `Ctrl + Option + Space` | macOS 输入法 | 上 / 下一个输入法 |
 | `Cmd + Space` / `Cmd + Option + Space` | macOS | Spotlight / Finder 搜索 |
