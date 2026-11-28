@@ -34,6 +34,6 @@
     }
   ],
   "showMinimizedWindows" : true,
-  "stayOpenOnQuickTap" : true,
+  "stayOpenOnQuickTap" : false,
   "stayOpenOnRelease" : true
 }
