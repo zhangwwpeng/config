@@ -9,3 +9,15 @@ patch:
   switcher/hotkeys: []
 
   # 候选数在 wanxiang.custom.yaml 里设置（受声调键限制只能 ≤ 6）
+
+  # emacs 风格组合编辑键（沿用旧 rime-ice 设置）。
+  # Control+k 不在这里：万象把它用作候选调序，且明确绑了 toggle 释放它。
+  key_binder/bindings/+:
+    - { when: composing, accept: Control+p, send: Up }
+    - { when: composing, accept: Control+n, send: Down }
+    - { when: composing, accept: Control+b, send: Left }
+    - { when: composing, accept: Control+f, send: Right }
+    - { when: composing, accept: Control+a, send: Home }
+    - { when: composing, accept: Control+e, send: End }
+    - { when: composing, accept: Control+d, send: Delete }
+    - { when: composing, accept: Control+h, send: BackSpace }
