@@ -1,0 +1,31 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 本机置顶自定义词（万象拼音）。
+# 文件名要和 wanxiang.custom.yaml 里的 custom_phrase/dictionary: wanxiang_phrase_my 对应，
+# 也对应 wanxiang_phrase.custom.yaml 里 translator/dictionary 的值。
+#
+# 格式：词汇<TAB>编码<TAB>权重。权重越高越靠前（99 ≈ 置顶）。
+# 编码写什么就能打出什么，不限于拼音；这里沿用以前 custom_phrase.txt 的编码。
+---
+name: wanxiang_phrase_my
+version: "1"
+sort: by_weight
+use_preset_vocabulary: false
+...
+张万鹏	zwp	99
+张万鹏	zpw	99
+go	go	99
+Golang	golang	99
+Hugo	hugo	99
+goto	goto	99
+domain	domain	99
+TODO	todo	99
+Dota	dota	99
+main	main	99
+Amazon	amazon	99
+NASA	nasa	99
+gone	gone	99
+Go程	gocheng	99
+code	code	99
+SOHO	soho	99

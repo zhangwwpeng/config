@@ -1,0 +1,7 @@
+# 万象：自定义词库转换方案补丁
+# 与 wanxiang.custom.yaml 的 custom_phrase/dictionary 成对修改，两个方案才能共用同一份置顶词。
+patch:
+  speller/algebra:
+    __patch:
+      - wanxiang_algebra:/26jian
+  translator/dictionary: wanxiang_phrase_my

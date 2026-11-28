@@ -1,0 +1,11 @@
+# 万象拼音 · 本机全局补丁
+patch:
+  # 只挂一个主方案：万象（英文、T9 等附属方案由主方案内部调用，不用单独挂）
+  schema_list:
+    - schema: wanxiang
+
+  # 方案选单热键全部关掉：F4 / Control+grave 会在终端和 Karabiner 改键下误触，
+  # 只有单方案时也用不上。需要临时切换时用「万象状态面板」的 set_option 即可。
+  switcher/hotkeys: []
+
+  # 候选数在 wanxiang.custom.yaml 里设置（受声调键限制只能 ≤ 6）

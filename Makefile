@@ -9,7 +9,7 @@ RSYNC := rsync -a --delete \
 	--exclude .venv/ --exclude .ruff_cache/ --exclude .rumdl_cache/ \
 	--exclude __pycache__/ --exclude '*.pyc' --exclude node_modules/
 
-.PHONY: install config dotfiles agy omp $(CONFIG_DIRS)
+.PHONY: install config dotfiles agy omp rime rime-update $(CONFIG_DIRS)
 
 install: config dotfiles agy omp
 
@@ -37,3 +37,11 @@ omp:
 	install -m 0644 omp/mcp.json $(HOME)/.omp/agent/mcp.json
 	$(RSYNC) omp/themes/ $(HOME)/.omp/agent/themes/
 	$(RSYNC) omp/extensions/ $(HOME)/.omp/agent/extensions/
+
+# Rime（万象拼音）：rime/ 是补丁层，上游安装包按 rime/lock.json 下载。需要联网，不放进 install。
+# 详见 rime/README.md
+rime:
+	./scripts/rime-install.sh
+
+rime-update:
+	./scripts/rime-update.sh

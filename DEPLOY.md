@@ -41,6 +41,7 @@ make              # 等同 make install
 | `omp/mcp.json` | `~/.omp/agent/` | `install -m 0644` |
 | `omp/themes/` | `~/.omp/agent/themes/` | `rsync --delete` |
 | `omp/extensions/` | `~/.omp/agent/extensions/` | `rsync --delete` |
+| `rime/*.custom.yaml`、`rime/squirrel.yaml`、`rime/wanxiang_phrase_my.dict.yaml` | `~/Library/Rime/` | `install -m 0644`（上游安装包由 `make rime` 下载，见 [rime/README.md](rime/README.md)） |
 
 `~/.config/omp/`（`role.md`、`extensions/kitty-pool.ts`、`extensions/neovide.ts`）不归本仓库管，由
 [kitty-omp-pool](https://github.com/zhangwwpeng/kitty-omp-pool) 的 `install.sh` 以符号链接装好；同样由它维护的还有
@@ -54,6 +55,8 @@ make kitty
 make dotfiles    # 只同步 .common_sh/.zshrc/.bashrc
 make agy         # Antigravity CLI 设置、标题脚本、Stop hook、MCP 配置
 make omp         # omp 模型/provider、MCP、主题、扩展
+make rime        # 安装/重装 万象拼音（下载上游包 + 放补丁 + 部署）
+make rime-update # 升级万象拼音，保留用户词库与自造词
 ```
 
 `make nvim` 中的目录名可替换为 `bettercmdtab`、`git`、`karabiner`、`kitty`、`neovide`、`sketchybar`。
@@ -66,6 +69,16 @@ make omp         # omp 模型/provider、MCP、主题、扩展
 - 不会触碰工具自身的状态数据：`~/.omp/agent/*.db`、`~/.omp/logs`、agy 的 `conversations/`、`log/`、`brain/`、`cache/`。
 - `nvim/` 只由本仓库管理。`~/.config/nvim` 里曾经有一份独立 git 仓库（`nvim/` 内也有一份副本），2026-11-28 已删除，两处内容都完整存在于本仓库历史中；不要在 `~/.config/nvim` 里 `git init`。
 - 部署前建议退出 agy、omp，避免运行中的进程在部署后回写设置。
+
+## Rime（万象拼音）
+
+`~/Library/Rime` 由 `rime/` 目录以「补丁层」方式管理，不是完整副本：
+
+- 上游是 `amzxyz/rime-wanxiang` 的 Base 安装包（全拼 + 双拼、带声调词库、Lua 扩展），版本与 SHA-256 锁在 `rime/lock.json`（当前 `v18.2.1`）。安装包解压约 68 MB，不入库。
+- `make rime` 会把现有 `~/Library/Rime` **整体改名备份**（`~/Library/Rime.bak-<时间戳>`）后重装；`make rime-update` 只替换上游文件并保留 `*.userdb`、`sync/`、`installation.yaml`、`user.yaml`。
+- 个人改动只写在 `rime/*.custom.yaml`、`rime/squirrel.yaml`、`rime/wanxiang_phrase_my.dict.yaml` 里，升级后会被重新覆盖进去，不会被冲掉。
+- 部署需要鼠鬚管：`brew install --cask squirrel`，脚本用它的 `rime_deployer --build` 重新部署并重启 Squirrel。
+- 细则（双拼键位怎么换、候选数为什么 ≤ 6、如何回滚）见 [rime/README.md](rime/README.md)。
 
 ## 密钥与隐私
 
@@ -115,6 +128,9 @@ diff -q agy/mcp_config.json ~/.gemini/config/mcp_config.json
 diff -q omp/config.yml ~/.omp/agent/config.yml
 diff -q omp/mcp.json ~/.omp/agent/mcp.json
 diff -q git/ignore ~/.config/git/ignore
+diff -q rime/wanxiang.custom.yaml ~/Library/Rime/wanxiang.custom.yaml
+diff -q rime/squirrel.yaml ~/Library/Rime/squirrel.yaml
+ls ~/Library/Rime/build/wanxiang.prism.bin   # 万象部署成功的标志
 nvim --version                                   # 确认 >= 0.12
 bash -n sketchybar/sketchybarrc
 python3 -c 'compile(open("kitty/tab_bar.py").read(), "kitty/tab_bar.py", "exec")'

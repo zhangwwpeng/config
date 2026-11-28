@@ -1,0 +1,22 @@
+# 万象拼音 · 本机主方案补丁
+# 由 zhangwwpeng/config 仓库的 rime/ 目录维护，scripts/rime-install.sh 负责拷进 ~/Library/Rime。
+# 升级万象时这个文件不会被覆盖：上游模板放在安装包的 custom/ 子目录里。
+patch:
+  speller/algebra:
+    __patch:
+      # 双拼键位：微软双拼（本机一直用这个）
+      - wanxiang_algebra:/base/微软双拼
+      - wanxiang_algebra:/26jian
+      # 模糊音按需打开，取消注释即可
+      #- wanxiang_algebra:/模糊音_z_zh
+      #- wanxiang_algebra:/模糊音_c_ch
+      #- wanxiang_algebra:/模糊音_s_sh
+      #- wanxiang_algebra:/模糊音_in_ing
+      #- wanxiang_algebra:/模糊音_en_eng
+
+  # 万象的声调方案用 7 8 9 0 作声调键，候选数必须 ≤ 6
+  menu/page_size: 6
+
+  # 置顶自定义词库换成自己的，避免升级时被上游 custom_phrase.dict.yaml 覆盖。
+  # 必须与 wanxiang_phrase.custom.yaml 里的 translator/dictionary 保持一致。
+  custom_phrase/dictionary: wanxiang_phrase_my
