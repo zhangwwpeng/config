@@ -41,10 +41,7 @@ patch:
   # 上下文调频（octagram 语法模型）也一并关掉，把配置退回万象上游默认状态再复测。
   translator/contextual_suggestions: false
 
-  # 退回 librime 的「标准」编辑键语义（= rime-ice 那时的行为）：
-  #   BackSpace：实测 back 在「输入区为空」时会把按键交给应用（删文档里的字），
-  #              revert 无论如何都吃掉按键（先撤销上次上屏，再逐字符退），不会再漏到文档。
-  #   Return：万象默认 commit_raw_input —— 回车把「原始拼音字母」直接塞进文档，
-  #           这就是"插入我打的拼音"的来源。commit_composition 才是上屏当前候选。
+  # 编辑键：BackSpace 保持万象默认 revert（实测改成 back 结果一样，它只在组字时才生效）；
+  # Return 改成 commit_composition —— 万象默认 commit_raw_input 会把原始拼音字母塞进文档。
   editor/bindings/BackSpace: revert
   editor/bindings/Return: commit_composition
