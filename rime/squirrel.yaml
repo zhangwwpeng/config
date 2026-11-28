@@ -51,9 +51,8 @@ style:
   # 候选框与文字的排列方式
   candidate_list_layout: stacked  # stacked | linear       皮肤横竖排显示是调整这个
   text_orientation: horizontal    # horizontal | vertical  文字方向
-  # 编码是否显示在光标处。false = 不往应用里插入 marked text（拼音字母不会落进文档，
-  # 退格也不会删到"看不见的编码"再删到正文）。Neovide 一直是这么用的，全局统一最稳。
-  inline_preedit: false    # true | false  键入码显示位置
+  # 编码是否显示在光标处（恢复内联：普通应用与以前一致；Neovide 由 app_options 单独 no_inline）
+  inline_preedit: true     # true | false  键入码显示位置
   inline_candidate: false  # true | false  选中词显示位置
 
   # Whether candidate panel stick to screen edge to reduce jumping
@@ -108,7 +107,7 @@ preset_color_schemes:
     comment_font_point: 16
     # candidate_list_layout: stacked        # 候选项排列方向 stacked(默认) | linear
     # text_orientation: horizontal          # 文字排列方向 horizontal(默认) | vertical
-    inline_preedit: false                   # 键入码（拼音）是否显示在键入位置 true | false
+    inline_preedit: true                    # 键入码（拼音）是否显示在键入位置 true | false
     inline_candidate: false                 # 候选项（词句）是否显示在键入位置 true | false
     translucency: false                     # 磨砂： true | false
     mutual_exclusive: false                 # 色不叠加： true | false
