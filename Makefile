@@ -9,7 +9,7 @@ RSYNC := rsync -a --delete \
 	--exclude .venv/ --exclude .ruff_cache/ --exclude .rumdl_cache/ \
 	--exclude __pycache__/ --exclude '*.pyc' --exclude node_modules/
 
-.PHONY: install config dotfiles agy omp rime rime-update rime-model $(CONFIG_DIRS)
+.PHONY: install config dotfiles agy omp rime rime-update rime-deploy rime-model $(CONFIG_DIRS)
 
 install: config dotfiles agy omp
 
@@ -45,6 +45,10 @@ rime:
 
 rime-update:
 	./scripts/rime-update.sh
+
+# 只把 rime/ 的补丁推进 ~/Library/Rime 并重新部署（改外观/键位后用它，秒级）
+rime-deploy:
+	./scripts/rime-deploy.sh
 
 # 只补语法模型（约 390 MB），不动词库与用户数据
 rime-model:
