@@ -64,6 +64,7 @@ make omp         # omp 模型/provider、MCP、主题、扩展
 - `dotfiles`、`agy/*`、`omp/*.yml`、`omp/mcp.json` 使用 `install`：只覆盖单个文件，不删除同目录其他内容。
 - 排除项：`.git/`、`.DS_Store`、`.venv/`、`.ruff_cache/`、`.rumdl_cache/`、`__pycache__/`、`*.pyc`、`node_modules/`。
 - 不会触碰工具自身的状态数据：`~/.omp/agent/*.db`、`~/.omp/logs`、agy 的 `conversations/`、`log/`、`brain/`、`cache/`。
+- `nvim/` 只由本仓库管理。`~/.config/nvim` 与 `nvim/` 里曾经各有一份独立 git 仓库，2026-11-28 已归档到 `~/.config/nvim-git-archive-20261128/`（`live.git`、`config-nested.git` 和 `nvim-history.bundle`，可用 `git clone nvim-history.bundle` 还原），不要再在 `~/.config/nvim` 里 `git init`。
 - 部署前建议退出 agy、omp，避免运行中的进程在部署后回写设置。
 
 ## 密钥与隐私
