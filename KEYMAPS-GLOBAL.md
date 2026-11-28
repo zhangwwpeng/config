@@ -123,7 +123,7 @@ flowchart LR
 | `Caps + 0` | `tenth_window`（第 10 个窗口，**不是**重置字号） |
 | `Caps + z` / `Caps + x` | 跳到上 / 下一个命令提示符 |
 | `Caps + g` | 显示上一条命令的输出 |
-| `Caps + o` | 默认 `pass_selection_to_program`（`toggle_layout stack` 只在文档示例里，未启用） |
+| `Caps + o` | `pass_selection_to_program`：把**当前选中的文本**交给系统 `open` 打开（选中网址→默认浏览器，选中路径→默认应用）；没选中时无反应 |
 | `Caps + e` | `open_url_with_hints` |
 | `Caps + p>…`（前缀键） | `kitten hints` 系列（路径 / 文件 / 行号 / 哈希 / 链接） |
 | `Caps + a>m` / `Caps + a>l` | 背景不透明度 +0.1 / -0.1 |
