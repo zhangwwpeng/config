@@ -45,6 +45,7 @@ flowchart LR
 | `Caps + [` | shell：切英文输入法 → `kitten quick-access-terminal` | Open quick-access-terminal with Caps+[ |
 | `Left Option`（单独按） | 透传 `Left Option` | option setting |
 | `Caps + Tab` | `Cmd + Tab`（交给 macOS 原生切换器：一下就到上一个窗口） | Caps+Tab switch to last app |
+| `Ctrl + M` | `Cmd + Tab`（同上：一键切回上次的窗口/应用） | 同上（同一规则里的第二个 manipulator） |
 | `Caps + p` | `Ctrl + Shift + Tab`（上一个标签；Kitty/浏览器通用） | Caps+p/n switch tabs |
 | `Caps + n` | `Ctrl + Tab`（下一个标签） | 同上 |
 | `Caps + h` / `Caps + l` | `Ctrl + ←` / `Ctrl + →`（切换桌面/Space） | Caps+h/l switch desktop |
