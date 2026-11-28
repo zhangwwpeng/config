@@ -22,6 +22,7 @@
 ```bash
 make rime          # 全新安装或重装（旧 ~/Library/Rime 整体改名备份）
 make rime-update   # 升到最新正式版，保留 *.userdb / sync 等用户数据
+make rime-deploy   # 只把补丁推进 ~/Library/Rime 并重新部署（改外观/键位后用它）
 make rime-model    # 只补语法模型（约 390 MB），不动词库与用户数据
 ```
 
@@ -30,6 +31,7 @@ make rime-model    # 只补语法模型（约 390 MB），不动词库与用户�
 ```bash
 scripts/rime-install.sh
 scripts/rime-update.sh v18.2.1   # 指定版本（也能用来回退）
+scripts/rime-deploy.sh           # 只部署补丁
 scripts/rime-model.sh --check    # 只检查语法模型是否已装
 ```
 
