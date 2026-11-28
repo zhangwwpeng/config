@@ -297,3 +297,78 @@ flowchart LR
 | `n` `q` / `Q` / `m` | 文件信息 / 录制宏 / 多光标 | 原 `q` 宏移至 `Q`（录宏中按 `q` 或 `Q` 均可停录），原 `m` 打 mark 移至 `<leader>m` |
 | `<C-;>`（分模式） | `i/s` LuaSnip；`n/t/x` Agent 浮窗；`c` 命令行窗 | 不同模式互不冲突 |
 | `<C-f>`（分模式） | `i/c` 右移（`i` 优先接受 AI ghost text）；`n/v` 开关 Focus Tab | 不同模式互不冲突 |
+
+---
+
+## 八、输入法层（Rime · 鼠鬚管 + 万象拼音）
+
+配置来源：[rime/](rime/)（补丁层）、运行时 `~/Library/Rime/`。标注 **【本机】** 的是我们改过的，其余是万象拼音 v18.2.1 默认。编译后的权威值见 `~/Library/Rime/build/wanxiang.schema.yaml` 与 `build/default.yaml`。
+
+### 1. 上屏与取消
+
+| 键 | 作用 | 来源 |
+| --- | --- | --- |
+| `Space` | 上屏当前候选 | 万象默认 |
+| `Return` | 上屏当前候选 | **【本机】** 改为 `commit_composition`；万象默认 `commit_raw_input`（会把原始拼音字母写进文档） |
+| `Ctrl + Return` | 上屏经 preedit 转换后的文本 | 万象默认 |
+| `Shift + Return` | 临时显示声调并回车 | 万象默认 |
+| `Ctrl + Shift + Return` | 上屏候选的注释 | 万象默认 |
+| `Escape` | 取消整段输入 | 万象默认 |
+| `/`（双击） | 输入斜杠本身（单按被引导符占用） | 万象默认 |
+
+### 2. 组词中的删除与光标
+
+| 键 | 作用 | 来源 |
+| --- | --- | --- |
+| `⌫` | 撤消上一次上屏/分段，再逐字符退 | 万象默认（`revert`） |
+| `⌦` | 删除输入区光标右侧字符 | 万象默认 |
+| `Ctrl + ⌫` | 删一个音节 | 万象默认 |
+| `Ctrl + ⌦` | 删除/降权高亮候选对应的词条 | 万象默认 |
+| `Ctrl + p` / `Ctrl + n` | 上 / 下移动候选 | **【本机】** emacs 习惯 |
+| `Ctrl + b` / `Ctrl + f` | 输入区光标左 / 右移一格 | **【本机】** |
+| `Ctrl + a` / `Ctrl + e` | 输入区行首 / 行尾 | **【本机】**。我们的绑定排在前面，因此把万象自带的 `Ctrl+a`（注释开关）、`Ctrl+e`（英译中）**遮蔽了** |
+| `Ctrl + h` | 退格 | **【本机】** |
+| `Ctrl + d` | 删除输入区光标右侧字符 | **【本机】** |
+| `Ctrl + k` | 删到行尾（`Shift+Delete`） | **【本机】**；万象默认用 `Ctrl+k` 做候选调序 |
+| `Ctrl + w` | 删一个词 | 万象默认 |
+
+### 3. 翻页与候选选择
+
+| 键 | 作用 | 来源 |
+| --- | --- | --- |
+| `1` ~ `6` | 选择第 1–6 个候选（候选数已限制为 6） | **【本机】** 页大小；万象默认 6，标签 `1.` 起 |
+| `-` / `=` | 上一页 / 下一页 | 万象默认 |
+| `7` `8` `9` `0` | 声调输入键（① ② ③ ④），输入区有声调时用 | 万象默认 |
+| `Tab` | 跳到下一个音节 | 万象默认 |
+| `Ctrl + Tab` | 上屏并依次补码 | 万象默认 |
+| `Alt + ←` / `Alt + →` | 输入区光标按音节左 / 右移 | 万象默认 |
+| 小键盘 `0`–`9` `.` `*` `+` `-` `/` `Enter` | 映射到主键盘对应键（组词时） | 万象默认 |
+
+### 4. 中英与开关切换
+
+| 键 | 作用 | 来源 |
+| --- | --- | --- |
+| `Shift`（短按） | 切英文并丢弃未上屏编码 | **【本机】** 改为 `clear`；万象默认 `commit_code`（会把拼音字母上屏） |
+| `Caps Lock` | 按同配置切英文（`clear`） | 万象默认行为，值 `clear` |
+| `Ctrl + Space` / 输入法菜单 | macOS 系统级中英切换（不经过 Rime） | 系统 |
+| `Ctrl + Shift + 3` | 中英标点开关 | 万象默认 |
+| `Ctrl + Shift + 4` | 简体 / 繁体开关 | 万象默认 |
+| `Ctrl + e`（有候选） | 英译中开关 | 万象默认（**已被本机 emacs 绑定遮蔽**，实际是行尾） |
+| `Ctrl + a`（有候选） | 注释开关（原编码/有声调/无声调） | 万象默认（**已被本机 emacs 绑定遮蔽**，实际是行首） |
+| `Ctrl + s`（有候选） | 输入码声调显示开关 | 万象默认 |
+| `Ctrl + t`（有候选） | 超级提示开关 | 万象默认 |
+| `Ctrl + g` | 字符集过滤（大字集/小字集） | 万象默认 |
+| `Shift + Space` | 下一个方案（只有一个方案时无效） | 万象默认 |
+| `F4` / `Ctrl + `` | 方案选单 | **【本机】** 已关闭（`switcher/hotkeys: []`） |
+
+### 5. 本机其它约定（非按键）
+
+| 项 | 值 | 位置 |
+| --- | --- | --- |
+| 双拼键位 | 微软双拼（`wanxiang_algebra:/base/微软双拼`） | `rime/wanxiang.custom.yaml` |
+| 模糊音 | en/eng、in/ing、an/ang、ian/iang、uan/uang、ong/un | 同上 + `rime/wanxiang_algebra_my.yaml` |
+| 编码显示 | 全拼（`full_pinyin`，候选窗内显示，不内联到光标） | 同上（`switches/@6/reset: 2`） |
+| 内联编码 | 普通应用 `inline_preedit: true`；Neovide 单独 `no_inline: true` | `rime/squirrel.yaml` |
+| 开关记忆 | 关（`switcher/save_options: []`） | `rime/default.custom.yaml` |
+| 置顶自定义词 | `rime/wanxiang_phrase_my.dict.yaml`（16 条） | 同上目录 |
+| 外观 | `purity_of_form_custom` 皮肤，圆角 7、边框 -2、Avenir 16 | `rime/squirrel.yaml` |
