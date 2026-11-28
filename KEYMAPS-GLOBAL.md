@@ -75,6 +75,8 @@ flowchart LR
 
 其余系统快捷键保持 macOS 默认。
 
+> **全屏**：任意应用都是 `Ctrl + Cmd + F`（macOS 标准「进入全屏」，菜单快捷键，非 symbolichotkey，未改）；Kitty 里另有 `Caps + F11`。
+
 ---
 
 ## 3. BetterCmdTab（应用切换器）
@@ -130,6 +132,7 @@ flowchart LR
 | `Caps + p>…`（前缀键） | `kitten hints` 系列（路径 / 文件 / 行号 / 哈希 / 链接） |
 | `Caps + a>m` / `Caps + a>l` | 背景不透明度 +0.1 / -0.1 |
 | `Caps + f2` / `Caps + f5` / `Caps + f6` | 编辑配置 / 重载配置 / 调试配置 |
+| `Caps + F11` / `Ctrl + Cmd + F` | `toggle_fullscreen`：**全屏**（macOS 原生全屏，占一个 Space；再按退出） |
 | `Caps + c` / `Caps + v` / `Caps + s` | 复制 / 粘贴 / 粘贴选区 |
 | `Ctrl + Tab` / `Ctrl + Shift + Tab` | 下一个 / 上一个标签 |
 | `Shift + Cmd + ]` / `Shift + Cmd + [` | 下一个 / 上一个标签 |
