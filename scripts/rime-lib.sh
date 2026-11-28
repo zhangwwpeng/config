@@ -52,11 +52,11 @@ rime_fetch() { # url 目标文件 sha256
 # 把本仓库 rime/ 里的补丁放进用户目录（覆盖同名文件）。
 rime_copy_patches() {
     local f
-    for f in wanxiang.custom.yaml wanxiang_phrase.custom.yaml default.custom.yaml squirrel.yaml; do
+    for f in wanxiang.custom.yaml wanxiang_phrase.custom.yaml default.custom.yaml squirrel.yaml wanxiang_algebra_my.yaml; do
         install -m 0644 "$RIME_SOURCE/$f" "$RIME_DIR/$f"
     done
     install -m 0644 "$RIME_SOURCE/wanxiang_phrase_my.dict.yaml" "$RIME_DIR/wanxiang_phrase_my.dict.yaml"
-    rime_info "已放入本仓库补丁：wanxiang.custom.yaml、wanxiang_phrase.custom.yaml、default.custom.yaml、squirrel.yaml、wanxiang_phrase_my.dict.yaml"
+    rime_info "已放入本仓库补丁：wanxiang.custom.yaml、wanxiang_phrase.custom.yaml、default.custom.yaml、squirrel.yaml、wanxiang_algebra_my.yaml、wanxiang_phrase_my.dict.yaml"
 }
 
 # 下载并安装 lock.json 里列出的语法模型（体积大，可用 RIME_SKIP_MODEL=1 跳过）。

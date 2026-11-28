@@ -1,0 +1,16 @@
+# 本机自定义拼写运算（万象拼音）。
+#
+# 引用方式：wanxiang.custom.yaml 的 speller/algebra 里 __patch 加一行
+#   - wanxiang_algebra_my:/前后鼻音
+# 写法与万象自带的 wanxiang_algebra.yaml 保持一致：分组 + __append，规则针对带调音节。
+#
+# 万象自带 模糊音_en_eng / 模糊音_in_ing，但没有 an/ang 与 ong/un；这里按同样的写法补上。
+# 因为规则作用在音节尾部，an/ang 这一条同时覆盖 ian/iang、uan/uang。
+前后鼻音:
+  __append:
+    # an - ang（含 ian/iang、uan/uang）
+    - derive/(ā|á|ǎ|à|a)ng(.*)$/$1n$2
+    - derive/(ā|á|ǎ|à|a)n([^g].*)?$/$1ng$2
+    # ong - un
+    - derive/(ō|ó|ǒ|ò|o)ng(.*)$/un$2
+    - derive/(ū|ú|ǔ|ù|u)n([^g].*)?$/ong$2
