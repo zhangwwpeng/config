@@ -38,26 +38,27 @@ flowchart LR
 | `japanese_eisuu` | `Space` | 日式键盘左空格位 |
 | `japanese_kana` | `Space` | 日式键盘右空格位 |
 
-### 1.2 复杂规则（8 条，共 10 个 manipulator）
+### 1.2 复杂规则（8 条，其中 Yabai 一条未启用；生效 9 个 manipulator）
 
 | 触发键 | 动作 | 所属规则 |
 |---|---|---|
 | `Caps + [` | shell：切英文输入法 → `kitten quick-access-terminal` | Open quick-access-terminal with Caps+[ |
 | `Left Option`（单独按） | 透传 `Left Option` | option setting |
 | `Caps + m` | `Cmd + Tab`（交给 BetterCmdTab） | use cmd tab to switch windows |
-| `Caps + p` | `Ctrl + Left` | 同上 |
-| `Caps + n` | `Ctrl + Right` | 同上 |
-| `Caps + 1`…`Caps + 9` | `yabai -m space --focus N` | Yabai map hypr+num to switch workspace |
+| `Caps + p` | `Ctrl + Shift + Tab`（上一个标签；Kitty/浏览器通用） | 同上 |
+| `Caps + n` | `Ctrl + Tab`（下一个标签） | 同上 |
 | `Caps Lock` | `Left Shift + Left Option` | Caps Lock -> Shift+Option |
 | `Ctrl + k` | `Return` | Map ctrl + k to enter |
 | `Ctrl + h` | `BackSpace` | Map ctrl + h to backspace |
 | `Ctrl + [` | `Escape` | Map ctrl + [ to escape |
 
+> **未启用**：`Yabai map hypr+num to switch workspace`（`Caps + 1..9` → `yabai -m space --focus N`）在 `karabiner.json` 里是 `"enabled": false`，按了没反应。
+
 ### 1.3 Karabiner 会遮蔽的下层按键
 
 | 被吃掉的组合 | 下层原本用途 |
 |---|---|
-| `Caps + [ m p n 1..9` | Kitty 的 `kitty_mod+[`、`m`、`p`、`n`、`1..9`（在 Kitty 里改也没用，按不出来） |
+| `Caps + [ m p n` | Kitty 的 `kitty_mod+[`、`m`、`p`、`n`（在 Kitty 里改也没用，按不出来；`p`/`n` 现在被转成切标签） |
 | `Ctrl + h` / `Ctrl + k` / `Ctrl + [` | 任何应用内的同组合（Neovim 的 `<C-h>`、`<C-k>`、`<C-[>` 都被改写） |
 
 ---
@@ -145,13 +146,13 @@ flowchart LR
 
 | 前缀 | 归属 | 已被占用 |
 |---|---|---|
-| `Caps + 键` | Karabiner → Kitty `kitty_mod` | `[ m p n 1..9`（Karabiner 抢走）；`h j k l f b r t q w u y ;`（Kitty 已用） |
+| `Caps + 键` | Karabiner → Kitty `kitty_mod` | `[ m p n`（Karabiner 抢走：`p`/`n` 变切标签）；`h j k l f b r t q w u y ; o`（Kitty 已用） |
 | `Ctrl + 键` | Karabiner → 全局 | `h k [`（改写为 BackSpace / Return / Escape） |
 | `Ctrl + Space` / `Ctrl + Option + Space` | macOS 输入法 | 上 / 下一个输入法 |
 | `Cmd + Space` / `Cmd + Option + Space` | macOS | Spotlight / Finder 搜索 |
 | `Cmd + Tab` | BetterCmdTab | 应用切换器 |
 
-**可自由改键的空档**：`Caps + 其余字母`（`a c d e g i o p s v x z` 等）、`Ctrl + 其余字母`、`Opt + 字母`（Karabiner 只拦 `Caps` 组合）。
+**可自由改键的空档**：`Caps + 其余字母`（`a c d g i s v x z` 等）、`Ctrl + 其余字母`、`Opt + 字母`（Karabiner 只拦 `Caps` 组合）。
 
 ---
 
