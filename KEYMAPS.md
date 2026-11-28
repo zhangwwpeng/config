@@ -2,6 +2,8 @@
 
 本文件汇总整套开发环境从硬件重映射到编辑器内部的所有有效按键绑定，并标出跨层拦截与冲突替代方案。
 
+> 只想看**全局层 + Kitty**（不含 Neovim）的完整清单，见 [KEYMAPS-GLOBAL.md](KEYMAPS-GLOBAL.md)。
+
 ## 按键传递链路
 
 ```mermaid

@@ -75,6 +75,7 @@ chmod 600 ~/.secrets_sh
 ## 文档索引
 
 - [全局键位速查](KEYMAPS.md)
+- [全局与 Kitty 键位（不含 nvim）](KEYMAPS-GLOBAL.md)
 - [部署指南](DEPLOY.md)
 - [Kitty 配置速查](kitty/README.md)
 - [Neovim 架构](nvim/README.md)
