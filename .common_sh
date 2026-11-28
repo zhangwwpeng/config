@@ -6,6 +6,8 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 # === Proxy ===
 export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897
+# 本地回环永远直连：否则 127.0.0.1:3425（magpie 网关）会被塞进代理，全局模式下必 502
+export NO_PROXY="127.0.0.1,localhost,::1" no_proxy="127.0.0.1,localhost,::1"
 
 # === Aliases ===
 # alias ff='cd $(fd --type d --hidden --exclude .git --exclude node_module --exclude .cache --exclude .npm --exclude .mozilla --exclude .meteor --exclude .nv | fzf)'
@@ -168,3 +170,22 @@ EOF
                    eval "ssh $args" ;;
   esac
 }
+
+# === omp with your role prompt ===
+# os：omp 本体 + 追加 ~/.config/omp/role.md（OS_ROLE 可换文件），不加载仓库/全局指令。
+# 定义由 kitty-omp-pool 的 install.sh 维护（下面标记块），本仓库只保留这一份。
+# >>> kitty-omp-pool os >>>
+# os — omp with your own role prompt appended, clean of repo/global instructions.
+# Sourced from ~/.common_sh (install.sh appends this block between markers).
+os() {
+  local role="${OS_ROLE:-$HOME/.config/omp/role.md}"
+  if [ ! -r "$role" ]; then
+    printf 'os: 读不到角色提示词: %s\n' "$role" >&2
+    return 1
+  fi
+  command omp --append-system-prompt "$role" \
+    -e "$HOME/.config/omp/extensions/kitty-pool.ts" \
+    --no-context-files --no-skills --no-rules "$@"
+}
+# <<< kitty-omp-pool os <<<
+

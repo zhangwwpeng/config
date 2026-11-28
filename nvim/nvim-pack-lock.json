@@ -71,7 +71,7 @@
       "src": "https://github.com/obsidian-nvim/obsidian.nvim"
     },
     "pi-agent.nvim": {
-      "rev": "fa4209dd99dd55cacdc3e1395b9e1670358a12c9",
+      "rev": "20c2b8a",
       "src": "https://github.com/zhangwwpeng/pi-agent.nvim"
     },
     "refer.nvim": {

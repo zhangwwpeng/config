@@ -4,6 +4,8 @@ function M.setup()
     -- 补全菜单/文档/签名窗都是浮窗，统一跟 float 透明度走（blink 会自己写 winblend，
     -- 会覆盖 init.lua 里 WinNew autocmd 设的值，所以这里必须显式传）
     local float_blend = tonumber(vim.g.float_win_blend) or 0
+    -- 一圈没有字形的空格边框，底色由 FloatBorder 提供。
+    local blank_border = { " ", " ", " ", " ", " ", " ", " ", " " }
     require("blink.cmp").setup({
         keymap = {
             preset = "none",
@@ -17,7 +19,7 @@ function M.setup()
             ["<C-u>"] = { "scroll_documentation_up", "fallback" },
             ["<C-d>"] = { "scroll_documentation_down", "fallback" },
         },
-        signature = { enabled = true, window = { border = "rounded", winblend = float_blend } },
+        signature = { enabled = true, window = { border = blank_border, winblend = float_blend } },
         appearance = {
             use_nvim_cmp_as_default = true,
         },
@@ -59,7 +61,7 @@ function M.setup()
             -- },
             ghost_text = { enabled = true },
             menu = {
-                border = "none",
+                border = blank_border,
                 winblend = float_blend,
                 draw = {
                     columns = { { "label" }, { "kind" } },
@@ -67,7 +69,7 @@ function M.setup()
             },
             documentation = {
                 auto_show = true,
-                window = { border = "rounded", winblend = float_blend },
+                window = { border = blank_border, winblend = float_blend },
             },
             list = {
                 selection = {

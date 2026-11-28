@@ -41,6 +41,10 @@ make              # 等同 make install
 | `omp/themes/` | `~/.omp/agent/themes/` | `rsync --delete` |
 | `omp/extensions/` | `~/.omp/agent/extensions/` | `rsync --delete` |
 
+`~/.config/omp/`（`role.md`、`extensions/kitty-pool.ts`、`extensions/neovide.ts`）不归本仓库管，由
+[kitty-omp-pool](https://github.com/zhangwwpeng/kitty-omp-pool) 的 `install.sh` 以符号链接装好；同样由它维护的还有
+`~/.config/kitty/omp_watcher.py` 和 `.common_sh` 里 `# >>> kitty-omp-pool os >>>` 标记块中的 `os` 函数。
+
 ## 分项部署
 
 ```bash

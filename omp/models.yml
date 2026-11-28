@@ -6,8 +6,6 @@ providers:
     baseUrl: http://127.0.0.1:3425/v1
     compat:
       promptCacheSessionHeader: x-session-affinity
-    headers:
-      User-Agent: omp
     models:
       - api: openai-responses
         contextWindow: 500000
@@ -30,6 +28,25 @@ providers:
             - high
             - xhigh
             - max
+          mode: effort
+      - contextWindow: 983040
+        cost:
+          cacheRead: 0.075
+          cacheWrite: 0
+          input: 0.75
+          output: 3.75
+        id: auto/gemini-3.8-flash
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini 3.8 Flash · routing group
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
           mode: effort
       - contextWindow: 1048576
         cost:
@@ -111,6 +128,463 @@ providers:
             - xhigh
             - max
           mode: effort
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 936000
+        cost:
+          cacheRead: 0.25
+          cacheWrite: 12.5
+          input: 10
+          output: 50
+        id: copilot/claude-fable-5.1
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5.1
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 10
+          input: 8
+          output: 40
+        id: copilot/claude-fable-5.2
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5.2
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 936000
+        cost:
+          cacheRead: 1
+          cacheWrite: 12.5
+          input: 10
+          output: 50
+        id: copilot/claude-fable-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Fable 5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 100000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0.125
+          input: 0.1
+          output: 0.5
+        id: copilot/claude-haiku-5.5
+        input:
+          - text
+          - image
+        maxTokens: 100000
+        name: Claude Haiku 5.5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 936000
+        cost:
+          cacheRead: 1
+          cacheWrite: 12.5
+          input: 10
+          output: 50
+        id: copilot/claude-opus-4.8-fast
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 4.8 (fast mode)
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 5
+          input: 4
+          output: 20
+        id: copilot/claude-opus-5.5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 5.5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 936000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 6.25
+          input: 5
+          output: 25
+        id: copilot/claude-opus-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Opus 5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 936000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: copilot/claude-sonnet-5.5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 5.5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 936000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: copilot/claude-sonnet-5
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: Claude Sonnet 5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: anthropic-adaptive
+      - contextWindow: 983040
+        cost:
+          cacheRead: 0.075
+          cacheWrite: 0
+          input: 0.75
+          output: 3.75
+        id: copilot/gemini-3.8-flash
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini 3.8 Flash
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 983040
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 0
+          input: 2
+          output: 10
+        id: copilot/gemini-4-argon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini 4 Argon
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - api: openai-responses
+        contextWindow: 200000
+        cost:
+          cacheRead: 0.02
+          cacheWrite: 0.25
+          input: 0.2
+          output: 1.2
+        id: copilot/gpt-5.6-luna
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-5.6 Luna
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 0.4
+          cacheWrite: 5
+          input: 4
+          output: 20
+        id: copilot/gpt-5.6-sol
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-5.6 Sol
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 1
+          cacheWrite: 12.5
+          input: 10
+          output: 50
+        id: copilot/gpt-6-astra
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6 Astra
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0.125
+          input: 0.1
+          output: 0.5
+        id: copilot/gpt-6-luna
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6 Luna
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 272000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: copilot/gpt-6-sol
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: GPT-6 Sol
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - contextWindow: 917504
+        cost:
+          cacheRead: 0.3
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: copilot/kimi-k3
+        input:
+          - text
+          - image
+        maxTokens: 917504
+        name: Kimi K3
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - high
+            - max
+          mode: effort
+      - api: openai-responses
+        contextWindow: 128000
+        cost:
+          cacheRead: 0.02
+          cacheWrite: 0.25
+          input: 0.2
+          output: 1.2
+        id: copilot/mai-code-1.1-flash
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: MAI-Code-1.1-Flash
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 922000
+        cost:
+          cacheRead: 0.01
+          cacheWrite: 0
+          input: 0.1
+          output: 0.5
+        id: copilot/mai-code-2-flash
+        input:
+          - text
+          - image
+        maxTokens: 128000
+        name: MAI Code 2 Flash
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+            - max
+          mode: effort
+      - api: anthropic-messages
+        # magpie: points at magpie's local gateway; Disconnect in magpie or `magpie uninstall` undoes it, or remove this entry and pick another model
+        baseUrl: http://127.0.0.1:3425
+        contextWindow: 128000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 1.25
+          input: 1
+          output: 5
+        id: copilot/claude-haiku-4.5
+        input:
+          - text
+          - image
+        maxTokens: 64000
+        name: Claude Haiku 4.5
+        reasoning: true
+        thinking:
+          efforts:
+            - high
+          mode: budget
+      - contextWindow: 128000
+        cost:
+          cacheRead: 0.5
+          cacheWrite: 0
+          input: 2
+          output: 8
+        id: copilot/gpt-4.1
+        input:
+          - text
+          - image
+        maxTokens: 32768
+        name: GPT-4.1
+        reasoning: false
       - id: copilot/auto
         input:
           - text

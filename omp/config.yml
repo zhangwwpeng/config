@@ -5,7 +5,7 @@ tui:
   colorfulMarkdown: false
 symbolPreset: unicode
 composer:
-  shape: user.kitty-band
+  shape: box
 theme:
   dark: kitty-bamboo
   light: kitty-bamboo
@@ -50,10 +50,11 @@ advisor:
   enabled: false
   reviewMode: turn
 display:
-  hideToolActivity: false
+  hideToolActivity: true
 extensionRenderers:
   assistantText: true
 extensions:
-  - /Users/wpzhang/.local/lib/node_modules/billion-context/dist/agent/omp-native.js
+  - ~/.config/omp/extensions/neovide.ts
+  - ~/.local/share/nvim/site/pack/core/opt/pi-agent.nvim/extension/pi-agent.ts
 dev:
   autoqaConsent: granted

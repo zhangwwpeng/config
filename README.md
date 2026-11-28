@@ -18,6 +18,8 @@
 
 `karabiner/automatic_backups/` 是历史备份，不参与日常配置审计。`nvim/queries/` 是随 Tree-sitter parser 配套的 query，原则上按上游版本整体更新。
 
+`~/.config/omp/`（`role.md`、`kitty-pool.ts`、`neovide.ts`）、`~/.config/kitty/omp_watcher.py` 和 `.common_sh` 里的 `os` 函数由 [kitty-omp-pool](https://github.com/zhangwwpeng/kitty-omp-pool) 的 `install.sh` 维护，本仓库只保留 `os` 的标记块，不复制这些文件。
+
 ## 部署
 
 ```bash

@@ -1,6 +1,6 @@
 {
   "allowNonWorkspaceAccess": true,
-  "model": "Gemini 4 Neon (Medium)",
+  "model": "Orchestrator (Neon)",
   "notifications": true,
   "permissions": {
     "allow": [
@@ -93,7 +93,32 @@
       "command(ssh -o BatchMode=yes -o ConnectTimeout=5 192.168.3.27 'bash -ic \"command -v vsim vlog vopt vcover wlf2vcd; env | grep -iE \\\"(questa|mentor|modelsim|lm_license|salt|mgls|uvm)\\\" || true\" 2\u003e/dev/null; grep -iE \"(vsim|questa|mentor|modelsim|eda|license)\" ~/.bashrc ~/.profile ~/.zshrc 2\u003e/dev/null || true')",
       "command(ssh 192.168.3.27 bash \u003c\u003c'REMOTE_EOF')",
       "command(.venv/bin/python - \u003c\u003c'PY')",
-      "command(ssh -o ConnectTimeout=5 192.168.3.27 'echo ok')"
+      "command(ssh -o ConnectTimeout=5 192.168.3.27 'echo ok')",
+      "command(ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new 192.168.3.10 'cat /etc/os-release | head -n 4; uname -m; nproc; df -h / ~; which git cargo rustc clang clang++ flex bison autoconf make verilator xezim sudo 2\u003e\u00261; sudo -n true 2\u003e\u00261 \u0026\u0026 echo \"SUDO_NOPASSWD=yes\" || echo \"SUDO_NOPASSWD=no\"')",
+      "command(ssh -o ConnectTimeout=5 192.168.3.25 'vcs -ID 2\u003e\u00261 | head -n 5; which urg verdi fsdb2vcd vcd2fsdb make rsync timeout 2\u003e\u00261; grep -i -E \"vcs|synopsys|license|lm_|snps\" ~/.bashrc ~/.bash_profile 2\u003e/dev/null | head -n 30')",
+      "command(ssh -o ConnectTimeout=5 192.168.3.25 'vcs -full64 -ID 2\u003e\u00261 | head -n 10; echo \"---\"; env | grep -i -E \"vcs|verdi|novas|synopsys|lm_license|snps\" | sort')",
+      "command(ssh -o ConnectTimeout=5 192.168.3.10 'which gcc g++ cmake curl wget python3 flex bison autoconf automake help2man perl clang llvm-ar rustc cargo conda micromamba pixi 2\u003e\u00261; ls -la ~ ~/.cargo ~/tools 2\u003e/dev/null; curl -sI --connect-timeout 5 https://api.github.com/repos/aionhw/xezim/releases/latest | head -n 5')",
+      "command(find /Users/wpzhang/workspace -maxdepth 3 -iname \"*qrun*\" -o -iname \"*questa*\" -o -iname \"*.md\" 2\u003e/dev/null)",
+      "command(ssh 192.168.3.10 'export PATH=\"/home/gtr/tools/mentor_2024/questasim/linux_x86_64:$PATH\"; which qrun; qrun -version 2\u003e\u00261; qrun -help 2\u003e\u00261 | head -n 60')",
+      "command(find /Users/wpzhang/workspace -maxdepth 3 -iname \"*qrun*\" -o -iname \"*questa*\" 2\u003e/dev/null)",
+      "command(ssh 192.168.3.10 'export PATH=\"/home/gtr/tools/mentor_2024/questasim/linux_x86_64:$PATH\"; echo \"=== General ===\"; qrun -help General; echo \"=== Flow ===\"; qrun -help Flow | head -n 60')",
+      "command(ssh 192.168.3.10 'cat /tmp/qrun_probe/job1/sim1.log; echo \"=== JOB2 ===\"; cat /tmp/qrun_probe/job2/sim2.log')",
+      "command(ssh 192.168.3.10 '~/.local/bin/verilator_coverage --help 2\u003e\u00261 | head -n 45')",
+      "command(.venv/bin/python -m pytest -v -p no:cacheprovider tests/test_live_simulators.py)",
+      "command(git remote)",
+      "command(git commit)",
+      "command(bash -n demo_uvm.sh)",
+      "command(./demo_uvm.sh)",
+      "command(ssh -o ConnectTimeout=3 -o BatchMode=yes 192.168.3.25 'which vcs \u0026\u0026 vcs -full64 -ID 2\u003e\u00261 | head -n 3' 2\u003e\u00261)",
+      "command(ssh -o ControlMaster=auto -o ControlPersist=120 -o ControlPath=/tmp/suvm_apb_fifo_%h_%p 192.168.3.25 'mkdir -p /tmp/solouvm_apb_fifo_uvm')",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm validate)",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm -v run --case basic_operation --seed 1)",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm regress)",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm explain reset__1)",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm log basic_operation__1 --tail 45)",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm log basic_operation__1 --tail 60)",
+      "command(.venv/bin/python -c 'from solouvm import ui; t = ui._Text(\"a \"); t.append_text(ui._Text(\"b\", style=\"red\")); print(repr(t.plain), len(t._spans))')",
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm report)"
     ]
   },
   "statusLine": {
@@ -113,6 +138,12 @@
     "/Users/wpzhang/workspace/doc",
     "/Users/wpzhang/workspace/waveview",
     "/Users/wpzhang/workspace/tmp",
-    "/Users/wpzhang/workspace/browse_view"
+    "/Users/wpzhang/workspace/browse_view",
+    "/Users/wpzhang/workspace/verilog-ethernet",
+    "/Users/wpzhang/ai-kb",
+    "/Users/wpzhang/workspace/kitty-stuff",
+    "/tmp",
+    "/Users/wpzhang/ai-work/scratch/tasks/20261128-kitty-border-flicker",
+    "/Users/wpzhang/ai-work/scratch/tasks/20261128-xpra-fix"
   ]
 }
