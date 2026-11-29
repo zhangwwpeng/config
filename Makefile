@@ -3,15 +3,16 @@ CONFIG_DIRS := bettercmdtab git karabiner kitty neovide nvim sketchybar
 DOTFILES    := .common_sh .zshrc .bashrc
 AGY_FILES    := settings.json
 OMP_FILES    := config.yml models.yml
+BIN_DIR := $(HOME)/.local/bin
 
 RSYNC := rsync -a --delete \
 	--exclude .git/ --exclude .DS_Store \
 	--exclude .venv/ --exclude .ruff_cache/ --exclude .rumdl_cache/ \
 	--exclude __pycache__/ --exclude '*.pyc' --exclude node_modules/
 
-.PHONY: install config dotfiles agy omp rime rime-update rime-deploy rime-model rime-check launchers $(CONFIG_DIRS)
+.PHONY: install config dotfiles agy omp bin rime rime-update rime-deploy rime-model rime-check launchers $(CONFIG_DIRS)
 
-install: config dotfiles agy omp
+install: config dotfiles agy omp bin
 
 config: $(CONFIG_DIRS)
 
@@ -37,6 +38,11 @@ omp:
 	install -m 0644 omp/mcp.json $(HOME)/.omp/agent/mcp.json
 	$(RSYNC) omp/themes/ $(HOME)/.omp/agent/themes/
 	$(RSYNC) omp/extensions/ $(HOME)/.omp/agent/extensions/
+
+# ~/.local/bin 下的个人脚本
+bin:
+	@mkdir -p $(BIN_DIR)
+	install -m 0755 bin/ai-session $(BIN_DIR)/ai-session && echo "bin/ai-session -> $(BIN_DIR)/ai-session"
 
 # Rime（万象拼音）：rime/ 是补丁层，上游安装包按 rime/lock.json 下载。需要联网，不放进 install。
 # 详见 rime/README.md

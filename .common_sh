@@ -133,14 +133,6 @@ rm() {
   command rm "${opts[@]}" -- "${files[@]}"
 }
 # === AI session manager ===
-agy() {
-  ai-session start agy "$@"
-}
-
-omp() {
-  ai-session start omp "$@"
-}
-
 ais() {
   ai-session select
 }
@@ -175,17 +167,9 @@ EOF
 # os：omp 本体 + 追加 ~/.config/omp/role.md（OS_ROLE 可换文件），不加载仓库/全局指令。
 # 定义由 kitty-omp-pool 的 install.sh 维护（下面标记块），本仓库只保留这一份。
 # >>> kitty-omp-pool os >>>
-# os — omp with your own role prompt appended, clean of repo/global instructions.
-# Sourced from ~/.common_sh (install.sh appends this block between markers).
+# os — 用 ai-session 起 omp（追加角色提示词、干净上下文），会话可被 ais 接回。
 os() {
-  local role="${OS_ROLE:-$HOME/.config/omp/role.md}"
-  if [ ! -r "$role" ]; then
-    printf 'os: 读不到角色提示词: %s\n' "$role" >&2
-    return 1
-  fi
-  command omp --append-system-prompt "$role" \
-    -e "$HOME/.config/omp/extensions/kitty-pool.ts" \
-    --no-context-files --no-skills --no-rules "$@"
+  ai-session start os "$@"
 }
 # <<< kitty-omp-pool os <<<
 

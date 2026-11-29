@@ -1,0 +1,210 @@
+#!/bin/bash
+set -euo pipefail
+
+OS_BIN=${OS_BIN:-/opt/homebrew/bin/omp}
+OS_ROLE=${OS_ROLE:-$HOME/.config/omp/role.md}
+OS_EXT=${OS_EXT:-$HOME/.config/omp/extensions/kitty-pool.ts}
+META_DIR=${AI_SESSION_META_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/ai-sessions}
+SOCK_DIR="$META_DIR/sockets"
+mkdir -p "$SOCK_DIR"
+
+usage() {
+  cat <<'EOF'
+Usage:
+  ai-session start os [omp args...]
+  ai-session list
+  ai-session select
+  ai-session prune
+
+Shell shortcuts:
+  os [args...]     Start in a dtach session and attach
+  ais              FZF-select a running session
+
+Detach: Ctrl-\ (dtach). Reattach: ais, or dtach -a <socket>.
+EOF
+}
+
+shell_quote() {
+  printf '%q' "$1"
+}
+
+# A session is the launcher pid recorded in <name>.pid; omp/agy exec into that
+# pid, so it stays valid for the life of the session. The recorded process start
+# time guards against pid reuse after a crash/reap.
+session_alive() {
+  local name=$1 pidf="$META_DIR/$1.pid" pid lstart now
+  [[ -f $pidf ]] || return 1
+  read -r pid lstart < "$pidf" || return 1
+  [[ -n ${pid:-} ]] && [[ -n ${lstart:-} ]] || return 1
+  kill -0 "$pid" 2>/dev/null || return 1
+  now=$(LC_ALL=C ps -p "$pid" -o lstart= 2>/dev/null | sed 's/^ *//; s/ *$//') || return 1
+  [[ $now == "$lstart" ]]
+}
+
+live_sessions() {
+  local meta name pidf
+  for meta in "$META_DIR"/*.meta; do
+    [[ -e $meta ]] || continue
+    name=${meta##*/}
+    name=${name%.meta}
+    session_alive "$name" || continue
+    printf '%s\t%s\n' "$name" RUNNING
+  done
+}
+
+start_session() {
+  local tool=$1
+  shift
+
+  local bin cwd base slug stamp suffix name meta launcher sock pidf
+  case "$tool" in
+    os)
+      bin=$OS_BIN
+      set -- --append-system-prompt "$OS_ROLE" -e "$OS_EXT" --no-context-files --no-skills --no-rules "$@"
+      ;;
+    *) echo "unknown tool: $tool (expected os)" >&2; return 2 ;;
+  esac
+
+  if [[ ! -x "$bin" ]]; then
+    echo "not executable: $bin" >&2
+    return 127
+  fi
+  if [[ ! -r "$OS_ROLE" ]]; then
+    printf 'os: 读不到角色提示词: %s\n' "$OS_ROLE" >&2
+    return 1
+  fi
+  if ! command -v dtach >/dev/null 2>&1; then
+    echo "dtach is not installed (brew install dtach)" >&2
+    return 127
+  fi
+  cwd=$PWD
+  base=${cwd##*/}
+  [[ -n "$base" ]] || base=workspace
+  slug=$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9._-' '-' | sed 's/^[-.]//; s/[-.]$//' | cut -c1-24)
+  [[ -n "$slug" ]] || slug=workspace
+  stamp=$(date '+%Y%m%d-%H%M%S')
+  suffix=$(printf '%04x' $(( RANDOM & 65535 )))
+  name="${tool}-${slug}-${stamp}-${suffix}"
+  meta="$META_DIR/${name}.meta"
+  launcher="$META_DIR/${name}.launcher"
+  pidf="$META_DIR/${name}.pid"
+  sock="$SOCK_DIR/${name}.sock"
+
+  {
+    printf 'Session:\t%s\n' "$name"
+    printf 'Tool:\t%s\n' "$tool"
+    printf 'Directory:\t%s\n' "$cwd"
+    printf 'Started:\t%s\n' "$(date '+%Y-%m-%d %H:%M:%S')"
+    printf 'Socket:\t%s\n' "$sock"
+    printf 'Command:\t'
+    shell_quote "$bin"
+    for arg in "$@"; do
+      printf ' '
+      shell_quote "$arg"
+    done
+    printf '\n'
+  } > "$meta"
+
+  {
+    printf '#!/bin/bash\n'
+    printf 'printf "%%s " "$$" > '
+    shell_quote "$pidf"
+    printf '\nprintf "%%s\\n" "$(LC_ALL=C ps -p "$$" -o lstart= | sed '\''s/^ *//; s/ *$//'\'')" >> '
+    shell_quote "$pidf"
+    printf '\n'
+    printf 'cd -- '
+    shell_quote "$cwd"
+    printf ' || exit\n'
+    printf 'exec '
+    shell_quote "$bin"
+    for arg in "$@"; do
+      printf ' '
+      shell_quote "$arg"
+    done
+    printf '\n'
+  } > "$launcher"
+  chmod 700 "$launcher"
+
+  echo "started $tool session: $name"
+  echo "directory: $cwd"
+  if [[ ${AI_SESSION_ATTACH:-1} == 0 ]]; then
+    dtach -n "$sock" /bin/bash "$launcher"
+    echo "reattach: dtach -a $sock"
+    return 0
+  fi
+  # -r winch: send SIGWINCH on attach so the TUI repaints at the current size.
+  exec dtach -c "$sock" -r winch /bin/bash "$launcher"
+}
+
+list_sessions() {
+  local name status type cwd started command found=0
+  while IFS=$'\t' read -r name status; do
+    [[ -n "$name" ]] || continue
+    [[ -f "$META_DIR/${name}.meta" ]] || continue
+    found=1
+    type=$(sed -n 's/^Tool:[[:space:]]*//p' "$META_DIR/${name}.meta" | head -1)
+    cwd=$(sed -n 's/^Directory:[[:space:]]*//p' "$META_DIR/${name}.meta" | head -1)
+    started=$(sed -n 's/^Started:[[:space:]]*//p' "$META_DIR/${name}.meta" | head -1)
+    command=$(sed -n 's/^Command:[[:space:]]*//p' "$META_DIR/${name}.meta" | head -1)
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$status" "$type" "$cwd" "$started" "$command"
+  done < <(live_sessions)
+
+  if [[ $found -eq 0 ]]; then
+    echo "no AI dtach sessions" >&2
+  fi
+}
+
+select_session() {
+  if ! command -v fzf >/dev/null 2>&1; then
+    echo "fzf is not installed" >&2
+    return 127
+  fi
+
+  local selected name
+  selected=$(list_sessions | fzf \
+    --ansi \
+    --prompt='AI session: ' \
+    --header='Enter: reattach   Esc: cancel' \
+    --delimiter=$'\t' \
+    --with-nth='1,2,3,4,5,6' \
+    --preview="cat '$META_DIR'/{1}.meta 2>/dev/null") || return 0
+
+  [[ -n "$selected" ]] || return 0
+  name=${selected%%$'\t'*}
+  [[ -n "$name" ]] || return 0
+  exec dtach -a "$SOCK_DIR/${name}.sock" -r winch
+}
+
+prune_sessions() {
+  local meta removed=0 name
+  while IFS= read -r meta; do
+    name=${meta##*/}
+    name=${name%.meta}
+    if ! session_alive "$name"; then
+      rm -f -- "$meta" "$META_DIR/${name}.launcher" "$META_DIR/${name}.bash" \
+        "$META_DIR/${name}.pid" "$SOCK_DIR/${name}.sock"
+      removed=$((removed + 1))
+    fi
+  done < <(find "$META_DIR" -maxdepth 1 -type f -name '*.meta' -print 2>/dev/null || true)
+  echo "pruned $removed stale session record(s)"
+}
+
+case ${1:-} in
+  start)
+    if [[ $# -lt 2 ]]; then
+      usage >&2
+      exit 2
+    fi
+    shift
+    start_session "$@"
+    ;;
+  list|ls) list_sessions ;;
+  select|fzf) select_session ;;
+  prune) prune_sessions ;;
+  help|-h|--help) usage ;;
+  os)
+    shift
+    start_session os "$@"
+    ;;
+  *) usage >&2; exit 2 ;;
+esac

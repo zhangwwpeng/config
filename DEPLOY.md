@@ -19,7 +19,7 @@ make -n install   # 先预览将执行的命令
 make              # 等同 make install
 ```
 
-`make install` 依次执行 `config`、`dotfiles`、`agy`、`omp`。
+`make install` 依次执行 `config`、`dotfiles`、`agy`、`omp`、`bin`。
 
 ## 路径映射
 
@@ -41,6 +41,7 @@ make              # 等同 make install
 | `omp/mcp.json` | `~/.omp/agent/` | `install -m 0644` |
 | `omp/themes/` | `~/.omp/agent/themes/` | `rsync --delete` |
 | `omp/extensions/` | `~/.omp/agent/extensions/` | `rsync --delete` |
+| `bin/ai-session` | `~/.local/bin/ai-session` | `install -m 0755` |
 | `rime/*.custom.yaml`、`rime/squirrel.yaml`、`rime/wanxiang_phrase_my.dict.yaml` | `~/Library/Rime/` | `install -m 0644`（上游安装包由 `make rime` 下载，见 [rime/README.md](rime/README.md)） |
 
 `~/.config/omp/`（`role.md`、`extensions/kitty-pool.ts`、`extensions/neovide.ts`）不归本仓库管，由
@@ -55,6 +56,7 @@ make kitty
 make dotfiles    # 只同步 .common_sh/.zshrc/.bashrc
 make agy         # Antigravity CLI 设置、标题脚本、Stop hook、MCP 配置
 make omp         # omp 模型/provider、MCP、主题、扩展
+make bin     # 只装 ~/.local/bin/ai-session
 make rime        # 安装/重装 万象拼音（下载上游包 + 放补丁 + 部署）
 make rime-update # 升级万象拼音，保留用户词库与自造词
 ```
