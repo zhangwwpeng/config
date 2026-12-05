@@ -8,5 +8,45 @@
         "timeout": 10
       }
     ]
+  },
+  "kitty-pool": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "sh '/Users/wpzhang/workspace/kitty-stuff/kitty/hooks/pool-hook.sh'",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "sh '/Users/wpzhang/workspace/kitty-stuff/kitty/hooks/pool-hook.sh'",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh '/Users/wpzhang/workspace/kitty-stuff/kitty/hooks/pool-hook.sh'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh '/Users/wpzhang/workspace/kitty-stuff/kitty/hooks/pool-hook.sh'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }

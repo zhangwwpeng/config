@@ -1,5 +1,5 @@
 modelRoles:
-  default: magpie/mistral/deepseek-v4-1-flash-1017
+  default: magpie/mistral/mistral-large-latest
   web: web/kimi
 tui:
   colorfulMarkdown: false
@@ -50,7 +50,7 @@ advisor:
   enabled: false
   reviewMode: turn
 display:
-  hideToolActivity: true
+  toolActivity: concise
 extensionRenderers:
   assistantText: true
 extensions:
@@ -58,3 +58,8 @@ extensions:
   - ~/.local/share/nvim/site/pack/core/opt/pi-agent.nvim/extension/pi-agent.ts
 dev:
   autoqaConsent: granted
+tools:
+  approval:
+    bash: allow
+    eval: allow
+    task: allow

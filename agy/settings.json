@@ -1,6 +1,6 @@
 {
   "allowNonWorkspaceAccess": true,
-  "model": "Orchestrator (Neon)",
+  "model": "Gemini 4 Neon (Medium)",
   "notifications": true,
   "permissions": {
     "allow": [
@@ -118,7 +118,32 @@
       "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm log basic_operation__1 --tail 45)",
       "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm log basic_operation__1 --tail 60)",
       "command(.venv/bin/python -c 'from solouvm import ui; t = ui._Text(\"a \"); t.append_text(ui._Text(\"b\", style=\"red\")); print(repr(t.plain), len(t._spans))')",
-      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm report)"
+      "command(.venv/bin/python -m solouvm -c examples/apb_fifo_uvm report)",
+      "command(tail)",
+      "command(wc)",
+      "command(pwd)",
+      "command(stat)",
+      "command(file)",
+      "command(jq)",
+      "command(sed -n)",
+      "command(git -C)",
+      "command(python3)",
+      "command(python)",
+      "command(ssh)",
+      "command(solouvm)",
+      "command(.venv/bin/python -m solouvm)",
+      "command(python3 -c)",
+      "command(python3 -m pytest)",
+      "command(.venv/bin/python3 -m pytest)",
+      "command(.venv/bin/python -m pytest)",
+      "command(rg)",
+      "command(sed)",
+      "command(pytest)",
+      "command(.venv/bin/python3 -c)",
+      "command(find)",
+      "command(.venv/bin/python3 -m pytest -q tests/test_ui.py)",
+      "command(.venv/bin/python3 -m solouvm init --help)",
+      "command(/Users/wpzhang/.local/share/uv/python/cpython-3.13.4-macos-aarch64-none/bin/python3.13)"
     ]
   },
   "statusLine": {
@@ -144,6 +169,11 @@
     "/Users/wpzhang/workspace/kitty-stuff",
     "/tmp",
     "/Users/wpzhang/ai-work/scratch/tasks/20261128-kitty-border-flicker",
-    "/Users/wpzhang/ai-work/scratch/tasks/20261128-xpra-fix"
+    "/Users/wpzhang/ai-work/scratch/tasks/20261128-xpra-fix",
+    "/Users/wpzhang/workspace/kitty-stuff/.ai-work/tasks/20261129-pool-panel",
+    "/Users/wpzhang/workspace/kitty-stuff/.ai-work/tasks/20261129-pool-hooks",
+    "/tmp/demo-sync/agy-neon-1",
+    "/tmp/demo-sync/agy-claude-1",
+    "/Users/wpzhang/workspace/demo_axivip"
   ]
 }
