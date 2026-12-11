@@ -141,7 +141,7 @@ flowchart LR
 | `Ctrl + r` | Zsh / Bash | 使用 `fzf` 模糊搜索历史命令并填入命令行 |
 | `nvim` / `vim` / `vi` / `nv` | 交互 Shell | 在 Neovim `:terminal` 内通过 `nvim_term_remote.py` 转发给父 Neovim 复用普通窗口打开，否则启动 `$NVIM_BIN` |
 | `vimdiff` | 交互 Shell | 在 Neovim `:terminal` 内在父实例打开 `:CodeDiff`，否则运行 `nvim -d` |
-| Neovide 启动别名（见 [.common_sh](.common_sh#L13)） | 交互 Shell | 启动 `/Applications/Neovide.app` 并指定 `~/nvim-macos-arm64/bin/nvim` |
+| Neovide 启动别名（见 [.common_sh](.common_sh#L13)） | 交互 Shell | 启动 `/Applications/Neovide.app`，nvim 走 PATH（brew 稳定版 0.13） |
 | `lz` / `c` | 交互 Shell | `lazygit` / `clear` |
 | `g` / `gs` / `gd` / `gc` / `gp` | 交互 Shell | `git` / `git status` / `git diff` / `git commit` / `git push` |
 | `ll` / `la` / `l` | 交互 Shell | `ls -lah` / `ls -A` / `ls -CF` |

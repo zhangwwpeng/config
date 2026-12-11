@@ -8,7 +8,7 @@
 - `rsync`、`neovim`：`brew install rsync neovim`。
 - 需要 GUI 时另装：Kitty、Neovide、Karabiner-Elements、SketchyBar。
 - 字体：`Iosevka`、`LXGW WenKai Mono`（Kitty/Neovide）、`Hack Nerd Font`（SketchyBar）。
-- Neovim 0.12+，配置使用 `vim.pack.add()`，0.11 无法启动。
+- Neovim 0.13+（brew 稳定版），配置使用 `vim.pack.add()`，0.11/0.12 无法完整工作。
 
 ## 首次部署
 
@@ -69,6 +69,7 @@ make rime-update # 升级万象拼音，保留用户词库与自造词
 - `dotfiles`、`agy/*`、`omp/*.yml`、`omp/mcp.json` 使用 `install`：只覆盖单个文件，不删除同目录其他内容。
 - 排除项：`.git/`、`.DS_Store`、`.venv/`、`.ruff_cache/`、`.rumdl_cache/`、`__pycache__/`、`*.pyc`、`node_modules/`。
 - 不会触碰工具自身的状态数据：`~/.omp/agent/*.db`、`~/.omp/logs`、agy 的 `conversations/`、`log/`、`brain/`、`cache/`。
+- `.common_sh` 里的 `os()` / `hk()` 标记块由 kitty-omp-pool 的 `install.sh` 维护：仓库里存的是最近一次同步的快照，`make dotfiles` 会用这份快照覆盖 `~/.common_sh`，所以跑完 `make dotfiles` 之后请再跑一次 kitty-omp-pool 的 `install.sh` 取最新块。
 - `nvim/` 只由本仓库管理。`~/.config/nvim` 里曾经有一份独立 git 仓库（`nvim/` 内也有一份副本），2026-11-28 已删除，两处内容都完整存在于本仓库历史中；不要在 `~/.config/nvim` 里 `git init`。
 - 部署前建议退出 agy、omp，避免运行中的进程在部署后回写设置。
 

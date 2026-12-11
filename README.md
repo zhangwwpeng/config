@@ -7,7 +7,7 @@
 | 路径 | 部署位置 | 用途 |
 |---|---|---|
 | `.common_sh`、`.zshrc`、`.bashrc` | `~/` | 公共环境变量、alias、fzf 历史和 Neovim 远程 wrapper |
-| `nvim/` | `~/.config/nvim` | Neovim 0.12、LSP、lint、format、RPC 子终端、AI diff/chat |
+| `nvim/` | `~/.config/nvim` | Neovim 0.13、LSP、lint、format、RPC 子终端、AI diff/chat |
 | `kitty/` | `~/.config/kitty` | Kitty、主题、tab bar、quick-access terminal |
 | `neovide/` | `~/.config/neovide` | Neovide 窗口和字体 |
 | `karabiner/` | `~/.config/karabiner` | 全局按键重映射和应用快捷键 |
@@ -43,7 +43,7 @@ make -n install # 预览命令
 ## 关键依赖
 
 - macOS + Homebrew；配置中的 `/opt/homebrew` 明确面向 Apple Silicon。
-- Neovim 0.12+。配置使用 `vim.pack.add()`，不能在 0.11 上启动。
+- Neovim 0.13+（brew 稳定版）。配置使用 `vim.pack.add()`，不能在 0.11/0.12 上完整工作。
 - 字体：`Iosevka`、`LXGW WenKai Mono`（Kitty/Neovide）和 `Hack Nerd Font`（SketchyBar）。
 - GUI：Kitty、Neovide、Karabiner-Elements、SketchyBar。
 - Neovim 外部工具：`git`、`im-select`、LSP、formatter、linter 和 Tree-sitter CLI，详见 [nvim/doc/lsp_lint.md](nvim/doc/lsp_lint.md)。

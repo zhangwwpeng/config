@@ -1,6 +1,6 @@
 # Neovim 配置
 
-个人 Neovim 配置，面向 **Neovim 0.13-dev**（用到了 `vim.pack`、`vim._core.ui2`、内置 multicursor、`vim.async`）。
+个人 Neovim 配置，面向 **Neovim 0.13（稳定版）**（用到了 `vim.pack`、`vim._core.ui2`、内置 multicursor、`vim.async`）。
 插件用内置 `vim.pack.add()` 管理（锁文件 `nvim-pack-lock.json`），没有 lazy.nvim。
 
 ## 目录结构
@@ -225,7 +225,7 @@ Treesitter parser 用 `scripts/treesitter_install.sh` 安装到 `~/.local/share/
 | `vimdiff` | 父实例里 `CodeDiff file` / `CodeDiff dir` |
 
 不在 nvim 终端内、socket 失效或转发失败时，回退到本地 `nvim` / `nvim -d`。
-转发脚本 `scripts/nvim_term_remote.py`（纯 stdlib），统一用 `$NVIM_BIN`（默认 `~/nvim-macos-arm64/bin/nvim`）：
+转发脚本 `scripts/nvim_term_remote.py`（纯 stdlib），统一用 `$NVIM_BIN`（默认 `/opt/homebrew/bin/nvim`，即 brew 的稳定版；找不到才回落 PATH）：
 
 ```bash
 ~/.config/nvim/scripts/nvim_term_remote.py "${NVIM_PIP_FATHER:-$NVIM}" file.lua

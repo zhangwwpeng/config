@@ -11,8 +11,8 @@ export NO_PROXY="127.0.0.1,localhost,::1" no_proxy="127.0.0.1,localhost,::1"
 
 # === Aliases ===
 # alias ff='cd $(fd --type d --hidden --exclude .git --exclude node_module --exclude .cache --exclude .npm --exclude .mozilla --exclude .meteor --exclude .nv | fzf)'
-# neovide 0.16.2 (brew) 无法解析 nvim 0.13-dev 的 api-info，必须用 nightly 版 neovide
-alias nd='/Applications/Neovide.app/Contents/MacOS/neovide --neovim-bin ~/nvim-macos-arm64/bin/nvim'
+# Neovide 用 /Applications 里的版本；nvim 走 PATH（brew 的稳定版 0.13）
+alias nd='/Applications/Neovide.app/Contents/MacOS/neovide'
 
 alias nvim="nvim_wrapper"
 alias vim="nvim_wrapper"
@@ -36,7 +36,7 @@ alias c='clear'
 
 # nvim 二进制：wrapper / EDITOR / nvim_term_remote.py 统一用它，
 # 避免 PATH 里另一个版本的 nvim 去连本实例的 socket。
-NVIM_BIN="${NVIM_BIN:-$HOME/nvim-macos-arm64/bin/nvim}"
+NVIM_BIN="${NVIM_BIN:-/opt/homebrew/bin/nvim}"
 if [ ! -x "$NVIM_BIN" ]; then
     NVIM_BIN="$(command -v nvim 2>/dev/null || printf 'nvim')"
 fi
@@ -166,10 +166,193 @@ EOF
 # === omp with your role prompt ===
 # os：omp 本体 + 追加 ~/.config/omp/role.md（OS_ROLE 可换文件），不加载仓库/全局指令。
 # 定义由 kitty-omp-pool 的 install.sh 维护（下面标记块），本仓库只保留这一份。
+
+
 # >>> kitty-omp-pool os >>>
-# os — 用 ai-session 起 omp（追加角色提示词、干净上下文），会话可被 ais 接回。
+# os — start the dispatcher master on herdr (single backend).
+# Inside a herdr pane (HERDR_ENV=1) it launches omp in place with the role
+# prompt; outside, an explicit OMP_HERDR_SESSION / OMP_HERDR_TARGET_SESSION /
+# HERDR_SESSION attaches directly, otherwise an fzf picker lists the herdr
+# sessions and offers a "new session" entry (no fzf: falls back to pool-prod).
 os() {
-  ai-session start os "$@"
+  local attach_session=${OMP_HERDR_SESSION:-${OMP_HERDR_TARGET_SESSION:-${HERDR_SESSION:-}}}
+  local omp_bin=${OS_BIN:-$(command -v omp 2>/dev/null || printf /opt/homebrew/bin/omp)}
+  local role=${OS_ROLE:-$HOME/.config/omp/role.md}
+  local extension=${OS_EXT:-$HOME/.config/omp/extensions/herdr.ts}
+
+  if [[ ${HERDR_ENV:-} == 1 ]]; then
+    [[ -x $omp_bin ]] || {
+      printf 'os: omp 不可执行：%s\n' "$omp_bin" >&2
+      return 127
+    }
+    [[ -r $role ]] || {
+      printf 'os: 读不到角色提示词：%s\n' "$role" >&2
+      return 1
+    }
+    [[ -r $extension ]] || {
+      printf 'os: 读不到池扩展：%s\n' "$extension" >&2
+      return 1
+    }
+    # herdr 不透传终端身份，omp 检测不到 kitty 图像协议；强制指定，否则 svg/波形退化成文本
+    export PI_FORCE_IMAGE_PROTOCOL=${PI_FORCE_IMAGE_PROTOCOL:-kitty}
+    [[ ${TERM:-} == dumb ]] && export TERM=xterm-256color
+    # role.md 是唯一提示词：不用 --append（会保留 omp 内置的 coding-assistant 身份与工具纪律），
+    # 也不再从内置提示词继承 out:// / local:// / 验证门等约定，这些需要写进 role.md。
+    "$omp_bin" --system-prompt "$role" -e "$extension" \
+      --model deepseek/deepseek-flash \
+      --no-context-files --no-skills --no-rules "$@"
+    return
+  fi
+
+  local herdr_bin=${HERDR_BIN:-$HOME/.local/bin/herdr}
+  if [[ ! -x $herdr_bin ]]; then
+    herdr_bin=$(command -v herdr 2>/dev/null) || {
+      printf 'os: 找不到 herdr\n' >&2
+      return 127
+    }
+  fi
+
+  if (( $# > 0 )); then
+    printf 'os: 外层 attach 不接收额外参数，已忽略：%s\n' "$*" >&2
+  fi
+
+  # Explicit session via env: keep the historical direct-attach behaviour.
+  if [[ -n $attach_session ]]; then
+    "$herdr_bin" session attach "$attach_session"
+    return
+  fi
+
+  # No fzf: fall back to the historical default session.
+  if ! command -v fzf >/dev/null 2>&1; then
+    "$herdr_bin" session attach pool-prod
+    return
+  fi
+
+  # Picker: only RUNNING sessions, as "name  working directory", plus a
+  # "new session" entry. Stopped/stale sessions are hidden on purpose.
+  # Portable across zsh and bash.
+  local new_label='＋ 新建会话'
+  local menu="$new_label"
+  local listing line nm state rest cwd pane_json
+  if listing=$("$herdr_bin" session list 2>/dev/null); then
+    while IFS= read -r line; do
+      [[ -z $line ]] && continue
+      read -r nm state rest <<< "$line"
+      [[ -n $nm && $nm != name && $nm != default ]] || continue
+      # 剩下的是 "session_dir socket" 两列：去掉末尾 socket 列与列间填充空白
+      rest=${rest% *}
+      rest=${rest%"${rest##*[![:blank:]]}"}
+      [[ $state == running ]] || continue
+      cwd=$rest
+      # 有 jq 时换成 focused pane 的真实工作目录（herdr 的 directory 是会话数据目录）
+      if command -v jq >/dev/null 2>&1 &&
+        pane_json=$("$herdr_bin" --session "$nm" pane list 2>/dev/null) &&
+        cwd=$(jq -r 'first(.result.panes[] | select(.focused == true) |
+          (.foreground_cwd, .cwd) | strings | select(length > 0))' 2>/dev/null <<< "$pane_json") &&
+        [[ -n $cwd ]]; then
+        :
+      else
+        cwd=$rest
+      fi
+      menu="${menu}"$'\n'"${nm}  ${cwd}"
+    done <<< "$listing"
+  fi
+
+  local selection rc=0
+  selection=$(printf '%s\n' "$menu" | fzf --reverse --height=40% --prompt='herdr session> ') || rc=$?
+  if (( rc != 0 )) || [[ -z $selection ]]; then
+    return 0
+  fi
+
+  local name
+  if [[ $selection == "$new_label" ]]; then
+    local default_name="pool-$(date +%H%M)"
+    local answer=''
+    printf '新会话名（默认 %s）：' "$default_name" >&2
+    read -r answer || return 0
+    answer=${answer:-$default_name}
+    if [[ ! $answer =~ ^[a-z][a-z0-9-]*$ ]]; then
+      printf 'os: 非法会话名：%s（要求匹配 ^[a-z][a-z0-9-]*$）\n' "$answer" >&2
+      return 1
+    fi
+    name=$answer
+  else
+    name=${selection%%  *}
+  fi
+
+  "$herdr_bin" --session "$name"
 }
 # <<< kitty-omp-pool os <<<
+# >>> kitty-omp-pool hk >>>
+# hk — pick a herdr session and remove it for good.
+# Only running sessions are listed (the current one is excluded). Confirm the
+# session name and hk stops it, then deletes the session together with its
+# data directory: no layout, no snapshots, nothing left behind.
+hk() {
+  local current_session=${HERDR_SESSION:-pool-prod}
+  local herdr_bin=${HERDR_BIN:-$HOME/.local/bin/herdr}
+  if [[ ! -x $herdr_bin ]]; then
+    herdr_bin=$(command -v herdr) || return 127
+  fi
 
+  local listing name session_status session_dir pane_json pane_cwd row
+  local has_jq=0
+  if command -v jq >/dev/null 2>&1; then
+    has_jq=1
+  fi
+  listing=$("$herdr_bin" session list) || return
+
+  row=$(
+    while read -r name session_status session_dir; do
+      [[ $session_status == running && -n $name && $name != "$current_session" ]] || continue
+      session_dir=${session_dir% /*}
+      session_dir=${session_dir%"${session_dir##*[![:blank:]]}"}
+      if (( has_jq )) &&
+        pane_json=$("$herdr_bin" --session "$name" pane list 2>/dev/null) &&
+        pane_cwd=$(jq -r 'first(.result.panes[] | select(.focused == true) |
+          (.foreground_cwd, .cwd) | strings | select(length > 0) | gsub("\n"; "\\n"))' \
+          2>/dev/null <<< "$pane_json"); then
+        session_dir=${pane_cwd:-$session_dir}
+      fi
+      printf '%s\t%s\n' "$name" "${session_dir:--}"
+    done <<< "$listing" |
+      FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= fzf --reverse --height=40% \
+        --prompt='kill session> ' --header="回车=停止并彻底删除会话（布局/快照全清，已排除 $current_session）"
+  ) || return 0
+
+  [[ $row == *$'\t'* ]] || return 0
+  name=${row%%$'\t'*}
+  [[ -n $name && $name != "$current_session" ]] || return 0
+  # 名字白名单校验：下面兜底会拼进 rm -rf 路径
+  [[ $name =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || {
+    printf 'hk: 非法会话名 %s，拒绝操作\n' "$name" >&2
+    return 1
+  }
+
+  # 删了就回不来：必须把会话名原样再输一遍
+  local answer=''
+  printf '将永久删除 %s（会话数据/布局/快照全清，不可恢复）。再输一次会话名确认：' "$name" >&2
+  read -r answer || return 0
+  if [[ $answer != "$name" ]]; then
+    printf 'hk: 名字不一致，已取消（未做任何改动）\n' >&2
+    return 0
+  fi
+
+  # 先停再删：delete 只接受已停止的会话，且会连数据目录一起删，布局/快照不留
+  local session_path=$HOME/.config/herdr/sessions/$name
+  "$herdr_bin" session stop "$name" >/dev/null 2>&1
+  if "$herdr_bin" session delete "$name" >/dev/null 2>&1; then
+    printf '已删 %s（会话数据/布局快照已清空）\n' "$name"
+    return 0
+  fi
+  # 兜底：停止后 delete 仍失败时，直接清掉会话目录再报错
+  printf 'hk: %s 删除失败，试图直接清目录\n' "$name" >&2
+  # 只有确认它已经不在 running 里，才敢直接删目录
+  if [[ -d $session_path ]] &&
+    ! "$herdr_bin" session list 2>/dev/null |
+      awk -v n="$name" '$1 == n && $2 == "running" { found = 1 } END { exit !found }'; then
+    rm -rf -- "$session_path" && printf '已硬删目录 %s\n' "$session_path" && return 0
+  fi
+  return 1
+}
+# <<< kitty-omp-pool hk <<<
