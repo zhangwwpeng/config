@@ -17,6 +17,7 @@ vim.g.maplocalleader = "\\" -- localleader（grug-far 等 buffer 内操作用）
 
 vim.o.inccommand = "split" -- Preview substitutions live, as you type!
 vim.o.scrolloff = 10
+vim.o.scrolloffpad = 1
 vim.o.confirm = true
 vim.o.jumpoptions = "stack" -- better CTRL-O CTRL-I
 vim.o.autowrite = true -- auto write when "make" "last" "first" etc..
@@ -45,7 +46,7 @@ vim.o.listchars = "tab:» ,nbsp:+,trail:·"
 vim.o.virtualedit = "block"
 vim.o.wildignorecase = true
 vim.o.swapfile = false
-vim.o.shortmess = "aoOTIcF"
+vim.o.shortmess = "aoOTIcFu"
 vim.o.sidescrolloff = 5
 vim.o.pumheight = 15
 vim.o.pummaxwidth = 30
@@ -62,10 +63,6 @@ vim.o.signcolumn = "yes"
 vim.o.updatetime = 600
 vim.o.winborder = "rounded" -- 浮窗默认圆角边框（LSP hover / diag float 等）
 
--- 设置折叠方法为表达式 (expr)
--- 用 vim.o（全局默认）而不是 vim.wo[0][0]（只作用于启动窗口），否则 :tabnew 出来的
--- 窗口会退回 foldmethod=manual，树解析折叠失效（focus_tab 就是 tabnew）。
-vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldmethod = "expr"
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99
@@ -231,6 +228,11 @@ vim.schedule(function()
     require("code_lsp").setup()
     require("code_edit").setup()
     require("code_treesitter").setup()
+    local foldexpr = "v:lua.vim.treesitter.foldexpr()"
+    vim.o.foldexpr = foldexpr
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+        vim.wo[win].foldexpr = foldexpr
+    end
     require("code_snip").setup()
     require("code_completion").setup()
     require("code_git").setup()

@@ -39,6 +39,11 @@ function session.start()
     vim.api.nvim_create_autocmd("VimLeavePre", {
         group = vim.api.nvim_create_augroup("persistence", { clear = true }),
         callback = function()
+            -- :restart 由 Neovim 原生保存和恢复布局，重启时跳过按 cwd 保存会话。
+            local reason = vim.v.exitreason
+            if reason == "restart" or reason == "restart!" then
+                return
+            end
             local bufs = vim.tbl_filter(function(b)
                 if
                     vim.bo[b].buftype ~= ""

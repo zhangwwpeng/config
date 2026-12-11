@@ -53,6 +53,14 @@ end
 ---@param opts? { signs?: table, virtual_lines?: table }
 function M.setup(opts)
     opts = opts or {}
+    vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+        group = vim.api.nvim_create_augroup("YankPutHighlight", { clear = true }),
+        callback = function()
+            pcall(vim.hl.hl_op, { higroup = "Visual", timeout = 300 })
+        end,
+        desc = "flash yanked/put region",
+    })
+
     vim.diagnostic.config({
         virtual_text = {
             current_line = true,
