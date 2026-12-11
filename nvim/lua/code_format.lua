@@ -1,7 +1,6 @@
 local M = {}
 
 local format = require("conform")
-local sv_format = require("sv_format")
 
 -- The tree-sitter based sv_format pass runs after svfmt; off for now.
 local ENABLE_SV_FORMAT = false
@@ -49,7 +48,7 @@ function M.run_all_formatters(done)
         end
 
         -- This formatter supplements conform even when conform made no edits.
-        sv_format.format({ bufnr = bufnr }, function(sv_err, sv_did_edit)
+        require("sv_format").format({ bufnr = bufnr }, function(sv_err, sv_did_edit)
             finish(conform_err, conform_did_edit, sv_err, sv_did_edit)
         end)
     end)

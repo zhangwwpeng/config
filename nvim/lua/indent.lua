@@ -337,6 +337,35 @@ local function build_cache(winid, bufnr)
   end
 end
 
+local function draw_row(c, bufnr, row)
+  local packed = row_info(c, row)
+  local blank = bit.band(packed, BLANK) ~= 0
+  if not blank and c.use_lcs and bit.band(packed, FLAG) == 0 then
+    return
+  end
+
+  local indent = bit.band(packed, IMASK)
+  if indent <= 0 then
+    return
+  end
+
+  local step = c.step
+  for level = opt.minlevel, math.ceil(indent / step) do
+    local col = (level - 1) * step
+    if
+      col >= c.leftcol and not (c.insert and not blank and row == c.currow and col == c.curcol)
+    then
+      api.nvim_buf_set_extmark(bufnr, ns, row, 0, {
+        virt_text = { { opt.char, opt.hl } },
+        virt_text_pos = 'overlay',
+        virt_text_win_col = col - c.leftcol,
+        hl_mode = 'combine',
+        ephemeral = true,
+      })
+    end
+  end
+end
+
 api.nvim_set_decoration_provider(ns, {
   on_win = function(_, winid, bufnr)
     if not opt.enabled or is_excluded(bufnr) then
@@ -346,38 +375,20 @@ api.nvim_set_decoration_provider(ns, {
     end
     build_cache(winid, bufnr)
   end,
-  on_line = function(_, winid, bufnr, row)
+  on_range = function(_, winid, bufnr, start_row, _, end_row, end_col)
     local c = ctx[winid]
     if not c or c.bufnr ~= bufnr then
       return
     end
 
-    local packed = row_info(c, row)
-    local blank = bit.band(packed, BLANK) ~= 0
-    if not blank and c.use_lcs and bit.band(packed, FLAG) == 0 then
+    local last_row = end_col == 0 and end_row - 1 or end_row
+    if last_row < start_row then
       return
     end
-
-    local indent = bit.band(packed, IMASK)
-    if indent <= 0 then
-      return
+    for row = start_row, last_row do
+      draw_row(c, bufnr, row)
     end
-
-    local step = c.step
-    for level = opt.minlevel, math.ceil(indent / step) do
-      local col = (level - 1) * step
-      if
-        col >= c.leftcol and not (c.insert and not blank and row == c.currow and col == c.curcol)
-      then
-        api.nvim_buf_set_extmark(bufnr, ns, row, 0, {
-          virt_text = { { opt.char, opt.hl } },
-          virt_text_pos = 'overlay',
-          virt_text_win_col = col - c.leftcol,
-          hl_mode = 'combine',
-          ephemeral = true,
-        })
-      end
-    end
+    return last_row + 1
   end,
 })
 

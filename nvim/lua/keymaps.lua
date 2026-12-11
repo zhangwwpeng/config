@@ -89,7 +89,7 @@ local function setup_directory_keymaps(args)
     map("n", ".", function()
         require("dir").trigger_showdotfile()
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Reload directory",
     })
     map("n", "d", function()
@@ -97,7 +97,7 @@ local function setup_directory_keymaps(args)
             require("dir").delete_file()
         end)
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Delete file or directory",
     })
     map("x", "d", function()
@@ -105,31 +105,31 @@ local function setup_directory_keymaps(args)
             require("dir").delete_range_file()
         end)
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Delete files in range",
     })
     map("n", "a", function()
         require("dir").add_file()
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Add file or directory",
     })
     map("n", "A", function()
         require("dir").add_range_file()
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Add range file or directory",
     })
     map("n", "r", function()
         require("dir").rename_file()
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Rename file or directory",
     })
     map("x", "r", function()
         require("dir").range_rename_file()
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Rename file or directory",
     })
     map("n", "p", function()
@@ -137,7 +137,7 @@ local function setup_directory_keymaps(args)
             require("dir").copy_file()
         end)
     end, {
-        buffer = args.buf,
+        buf = args.buf,
         desc = "Copy file or directory",
     })
 end
@@ -165,11 +165,11 @@ map({ "i", "c" }, "<C-b>", "<left>", { noremap = true })
 
 -- incremental selection
 map("x", "<Tab>", function()
-    require("vim.treesitter._select").select_parent(vim.v.count1)
+    vim.treesitter.select("parent", vim.v.count1)
 end, { desc = "Expand selection" })
 
 map("x", "<S-Tab>", function()
-    require("vim.treesitter._select").select_child(vim.v.count1)
+    vim.treesitter.select("child", vim.v.count1)
 end, { desc = "Shrink selection" })
 
 -- cmd panel
@@ -211,14 +211,14 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function(args)
         local function passthrough(bytes)
             return function()
-                local job = vim.b[args.buf].terminal_job_id
-                if job then
-                    pcall(vim.api.nvim_chan_send, job, bytes) -- pi 退出后 buffer 还在，chan 已失效
+                local bo = vim.bo[args.buf]
+                if bo.buftype == "terminal" and bo.channel > 0 then
+                    pcall(vim.api.nvim_chan_send, bo.channel, bytes) -- pi 退出后 buffer 还在，chan 已失效
                 end
             end
         end
 
-        local opts = { buffer = args.buf, silent = true, desc = "pi: full page scroll" }
+        local opts = { buf = args.buf, silent = true, desc = "pi: full page scroll" }
         -- -- t 模式：nvim 会把特殊键翻译成终端序列发给 pi
         -- vim.keymap.set("t", "<C-d>", "<PageDown>", opts)
         -- vim.keymap.set("t", "<C-u>", "<PageUp>", opts)
@@ -227,7 +227,7 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.keymap.set("n", "<C-u>", passthrough("\27[5~"), opts)
         -- n 模式（terminal-normal）不会把按键转发给终端：<C-c> 手发一个 Esc 给 pi（中断当前回复）
         vim.keymap.set("n", "<C-c>", passthrough("\27"), {
-            buffer = args.buf,
+            buf = args.buf,
             silent = true,
             desc = "pi: interrupt (send Esc)",
         })
@@ -533,7 +533,7 @@ vim.api.nvim_create_autocmd("FileType", {
     pattern = "nvim-undotree",
     callback = function(args)
         map("n", "q", "<cmd>close<cr>", {
-            buffer = args.buf,
+            buf = args.buf,
             desc = "Close undotree",
         })
         map("n", "<CR>", function()
@@ -544,7 +544,7 @@ vim.api.nvim_create_autocmd("FileType", {
             vim.uv.fs_copyfile(file, tmp)
             vim.cmd("CodeDiff file " .. tmp .. " " .. file)
         end, {
-            buffer = args.buf,
+            buf = args.buf,
             desc = "diff view undotree",
         })
     end,
@@ -574,7 +574,7 @@ map("x", "O", function()
         "\n"
     )
     -- 用 rfc2396：默认的 rfc3986 不会转义 & + = / ; : @ $ ,，会破坏 query
-    local url = "https://www.google.com/search?q=" .. vim.uri_encode(text, "rfc2396")
+    local url = "https://www.google.com/search?q=" .. vim.uri.encode(text, "rfc2396")
     vim.ui.open(url) -- 异步、跨平台、不闪屏
     vim.cmd("normal! gv") -- 可选：保留选区
 end, { desc = "Search selection in browser" })

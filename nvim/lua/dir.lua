@@ -172,20 +172,23 @@ local function format_size(size)
 end
 
 function M.add_file()
+    local dir_buf = vim.api.nvim_get_current_buf()
+    local dst_path = vim.api.nvim_buf_get_name(dir_buf)
     vim.ui.input({ prompt = "Name: " }, function(name)
         if not name or name == "" then
             return
         end
 
+        local path = entry_path_str(dst_path, name)
         if name:find("/", 1, true) then
             -- 包含 /，创建目录
-            vim.fn.mkdir(name, "p")
+            vim.fn.mkdir(path, "p")
         else
             -- 不包含 /，创建文件
-            vim.fn.system({ "touch", name })
+            vim.fn.system({ "touch", path })
         end
 
-        vim.cmd("edit")
+        reload_dir(dir_buf)
     end)
 end
 
@@ -208,14 +211,16 @@ function M.add_range_file()
 
     -- 关闭时创建文件
     vim.api.nvim_create_autocmd("BufWipeout", {
-        buffer = tmp_buf,
+        buf = tmp_buf,
         once = true,
         callback = function()
             local content = vim.api.nvim_buf_get_lines(tmp_buf, 0, -1, false)
             local failed = {}
+            local attempted = false
 
             for _, file in ipairs(content) do
                 if file ~= "" then
+                    attempted = true
                     local path = entry_path_str(dst_path, file)
                     if file:find("/", 1, true) then
                         -- 包含 /，创建目录
@@ -240,13 +245,22 @@ function M.add_range_file()
             if #failed > 0 then
                 vim.notify("Create failed:\n" .. table.concat(failed, "\n"), vim.log.levels.ERROR)
             end
+            if attempted then
+                vim.schedule(function()
+                    reload_dir(dir_buf)
+                end)
+            end
         end,
-        reload_dir(dir_buf),
     })
 end
 
 function M.rename_file()
+    local dir_buf = vim.api.nvim_get_current_buf()
+    local dst_path = vim.api.nvim_buf_get_name(dir_buf)
     local file = vim.api.nvim_get_current_line()
+    if file == "" then
+        return
+    end
 
     vim.ui.input({
         prompt = "Rename to: ",
@@ -256,9 +270,9 @@ function M.rename_file()
             return
         end
 
-        local ret = vim.fn.rename(file, new_name)
+        local ret = vim.fn.rename(entry_path_str(dst_path, file), entry_path_str(dst_path, new_name))
         if ret == 0 then
-            vim.cmd("edit")
+            reload_dir(dir_buf)
         else
             vim.notify("Rename failed: " .. new_name, vim.log.levels.ERROR)
         end
@@ -267,6 +281,45 @@ end
 
 -- 两段式改名的临时后缀，取个基本不会撞车的名字
 local tmp_suffix = "_xxddxxtmp"
+
+local function rename_path_key(path)
+    local parent = vim.uv.fs_realpath(vim.fs.dirname(path))
+    if parent then
+        return vim.fs.joinpath(parent, vim.fs.basename(path))
+    end
+    return vim.fs.normalize(path, { plain = true })
+end
+
+local function is_moving_target(path, sources)
+    if not sources then
+        return false
+    end
+    if sources[path] then
+        return true
+    end
+
+    local parent = vim.fs.dirname(path)
+    local basename = vim.fs.basename(path)
+    local folded_name = basename:lower()
+    local scan = vim.uv.fs_scandir(parent)
+    if not scan then
+        return false
+    end
+
+    local found_source = false
+    while true do
+        local name = vim.uv.fs_scandir_next(scan)
+        if not name then
+            return found_source
+        end
+        if name:lower() == folded_name then
+            if name == basename or not sources[vim.fs.joinpath(parent, name)] then
+                return false
+            end
+            found_source = true
+        end
+    end
+end
 
 function M.range_rename_file()
     local start_line = vim.fn.line("v")
@@ -295,7 +348,7 @@ function M.range_rename_file()
 
     -- 关闭时执行 mv
     vim.api.nvim_create_autocmd("BufWipeout", {
-        buffer = tmp_buf,
+        buf = tmp_buf,
         once = true,
         callback = function()
             local new_files = vim.api.nvim_buf_get_lines(tmp_buf, 0, -1, false)
@@ -307,16 +360,63 @@ function M.range_rename_file()
                 return
             end
 
+            local moving = {}
+            for index, old_name in ipairs(files) do
+                local new_name = new_files[index]
+                local source = entry_path_str(dst_path, old_name)
+                if new_name ~= "" and source ~= entry_path_str(dst_path, new_name) then
+                    moving[source] = new_name
+                end
+            end
+            if next(moving) == nil then
+                return
+            end
+
+            local function collision_key(path)
+                return vim.o.fileignorecase and path:lower() or path
+            end
+
+            local moving_keys, temp_keys, target_keys = {}, {}, {}
+            local conflicts = {}
+            for source in pairs(moving) do
+                local source_path = rename_path_key(source)
+                local key = collision_key(source_path)
+                moving_keys[key] = moving_keys[key] or {}
+                moving_keys[key][source_path] = true
+                local temp = source .. tmp_suffix
+                temp_keys[collision_key(rename_path_key(temp))] = true
+                if vim.uv.fs_lstat(temp) then
+                    table.insert(conflicts, "Temporary path already exists: " .. temp)
+                end
+            end
+            for _, new_name in pairs(moving) do
+                local target = entry_path_str(dst_path, new_name)
+                local path_key = rename_path_key(target)
+                local key = collision_key(path_key)
+                if target_keys[key] then
+                    table.insert(conflicts, "Duplicate target: " .. new_name .. " / " .. target_keys[key])
+                elseif temp_keys[key] then
+                    table.insert(conflicts, "Target conflicts with a temporary path: " .. new_name)
+                elseif vim.uv.fs_lstat(target) and not is_moving_target(path_key, moving_keys[key]) then
+                    table.insert(conflicts, "Target already exists: " .. new_name)
+                end
+                target_keys[key] = new_name
+            end
+            if #conflicts > 0 then
+                table.sort(conflicts)
+                vim.notify("Rename refused:\n" .. table.concat(conflicts, "\n"), vim.log.levels.ERROR)
+                return
+            end
+
             local failed = {}
             local tmp_paths = {}
 
             -- 先全部改成临时名，避免 a->b、b->a 这种互换互相覆盖
-            for i, old_name in ipairs(files) do
-                local new_name = new_files[i]
-
-                if old_name ~= new_name and new_name ~= "" then
-                    local tmp_path = entry_path_str(dst_path, old_name) .. tmp_suffix
-                    local result = vim.fn.system({ "mv", entry_path_str(dst_path, old_name), tmp_path })
+            for _, old_name in ipairs(files) do
+                local source = entry_path_str(dst_path, old_name)
+                if moving[source] then
+                    local tmp_path = source .. tmp_suffix
+                    local result = vim.fn.system({ "mv", source, tmp_path })
 
                     if vim.v.shell_error == 0 then
                         tmp_paths[old_name] = tmp_path
@@ -345,9 +445,11 @@ function M.range_rename_file()
             if #failed > 0 then
                 vim.notify("Rename failed:\n" .. table.concat(failed, "\n"), vim.log.levels.ERROR)
             end
+            vim.schedule(function()
+                reload_dir(dir_buf)
+            end)
         end,
     })
-    reload_dir(dir_buf)
 end
 
 function M.setup()
@@ -373,41 +475,52 @@ function M.setup()
         on_win = function(_, _, buf)
             return vim.bo[buf].filetype == "directory"
         end,
-        on_range = function(_, _, buf, row)
-            local dir = vim.api.nvim_buf_get_name(buf)
-            local name = vim.api.nvim_buf_get_lines(buf, row, row + 1, true)[1]
-            local path = vim.fs.joinpath(dir, (name:gsub("/$", "")))
-            local stat = vim.uv.fs_lstat(path) or {}
-            -- local exe = stat.type == "file" and bit.band(stat.mode, tonumber("111", 8)) ~= 0
-            -- local char = glyph[stat.type] or (exe and " *")
-            local size = stat.size and format_size(stat.size) or "-"
-            local mtime = stat.mtime and os.date("%Y-%m-%d %H:%M:%S", stat.mtime.sec) or ""
-            local info = string.format("%8s  %s", size and tostring(size) or "-", mtime)
+        on_range = function(_, _, buf, start_row, _, end_row, end_col)
+            local last_row = end_col == 0 and end_row - 1 or end_row
+            -- 契约上 end_row 不会越过 (line_count, 0)，这里夹一下纯属防御：
+            -- 取行用 strict_indexing=true，越界会抛 E5108。
+            last_row = math.min(last_row, vim.api.nvim_buf_line_count(buf) - 1)
+            if last_row < start_row then
+                return
+            end
 
-            vim.api.nvim_buf_set_extmark(buf, ns, row, 0, {
-                virt_text = { { info, "Comment" } },
-                virt_text_pos = "right_align",
-                ephemeral = true,
-            })
-            -- if char then
-            --     vim.api.nvim_buf_set_extmark(buf, ns, row, #name, {
-            --         virt_text = { { char, "dimmed" } },
-            --         virt_text_pos = "overlay",
-            --         ephemeral = true,
-            --     })
-            -- end
-            if stat.type == "link" then
-                local target = vim.uv.fs_readlink(path) or "?"
+            local dir = vim.api.nvim_buf_get_name(buf)
+            local names = vim.api.nvim_buf_get_lines(buf, start_row, last_row + 1, true)
+            for row = start_row, last_row do
+                local name = names[row - start_row + 1]
+                local path = entry_path_str(dir, name)
+                local stat = vim.uv.fs_lstat(path) or {}
+                -- local exe = stat.type == "file" and bit.band(stat.mode, tonumber("111", 8)) ~= 0
+                -- local char = glyph[stat.type] or (exe and " *")
+                local size = stat.size and format_size(stat.size) or "-"
+                local mtime = stat.mtime and os.date("%Y-%m-%d %H:%M:%S", stat.mtime.sec) or ""
+                local info = string.format("%8s  %s", size and tostring(size) or "-", mtime)
+
                 vim.api.nvim_buf_set_extmark(buf, ns, row, 0, {
-                    virt_text = { { "-> " .. target, "dimmed" } },
-                    virt_text_pos = "eol",
+                    virt_text = { { info, "Comment" } },
+                    virt_text_pos = "right_align",
                     ephemeral = true,
                 })
+                -- if char then
+                --     vim.api.nvim_buf_set_extmark(buf, ns, row, #name, {
+                --         virt_text = { { char, "dimmed" } },
+                --         virt_text_pos = "overlay",
+                --         ephemeral = true,
+                --     })
+                -- end
+                if stat.type == "link" then
+                    local target = vim.uv.fs_readlink(path) or "?"
+                    vim.api.nvim_buf_set_extmark(buf, ns, row, 0, {
+                        virt_text = { { "-> " .. target, "dimmed" } },
+                        virt_text_pos = "eol",
+                        ephemeral = true,
+                    })
+                end
             end
             -- on_range 允许返回 skip_row 整数，让 nvim 跳过已处理的行；
             -- 但当前 lua_ls 的 nvim 类型注解只声明了 boolean?，故这里是误报，压掉即可
             ---@diagnostic disable-next-line: return-type-mismatch
-            return row + 1
+            return last_row + 1
         end,
     })
 

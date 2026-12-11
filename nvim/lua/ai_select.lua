@@ -208,7 +208,7 @@ M.cancel = M.close
 
 local function buf_keymaps(buf)
     local function map(lhs, fn, desc)
-        vim.keymap.set("n", lhs, fn, { buffer = buf, nowait = true, silent = true, desc = desc })
+        vim.keymap.set("n", lhs, fn, { buf = buf, nowait = true, silent = true, desc = desc })
     end
     map("q", M.close, "[ai_select] close")
     map("<Esc>", M.close, "[ai_select] close")
@@ -293,10 +293,11 @@ end
 
 ---进入结果浮窗（可以自由滚动；q 关闭，r 重试）
 function M.focus()
+    if not (state.win and vim.api.nvim_win_is_valid(state.win)) then
+        M.toggle()
+    end
     if state.win and vim.api.nvim_win_is_valid(state.win) then
         vim.api.nvim_set_current_win(state.win)
-    else
-        M.toggle()
     end
 end
 
@@ -741,9 +742,7 @@ function M.setup(opts)
     -- vim.keymap.set("n", maps.ask, function()
     --     M.toggle()
     -- end, { desc = "[ai_select] 打开/关闭结果浮窗" })
-    vim.keymap.set("n", maps.focus, function()
-        M.toggle()
-    end, { desc = "[ai_select] 聚焦结果浮窗" })
+    vim.keymap.set("n", maps.focus, M.focus, { desc = "[ai_select] 聚焦结果浮窗" })
 
     local function cmd_range(c)
         return c.range > 0 and { c.line1, c.line2 } or nil

@@ -117,7 +117,7 @@ local function toggle_preview(buf)
   preview.enabled = true
   update_preview()
   preview.autocmd = api.nvim_create_autocmd('CursorMoved', {
-    buffer = buf,
+    buf = buf,
     callback = update_preview,
   })
 end
@@ -151,17 +151,17 @@ local function setup_init(buf, is_quick)
   mapset('n', 'q', function()
     close_preview()
     vim.cmd(is_quick and 'cclose' or 'lclose')
-  end, { buffer = buf })
+  end, { buf = buf })
 
-  -- was { buffer = preview.buf } with a nil buf, which created a GLOBAL <Esc> map
-  mapset('n', '<Esc>', close_preview, { buffer = buf })
+  -- Use the list buffer, since a nil buf would create a global <Esc> map.
+  mapset('n', '<Esc>', close_preview, { buf = buf })
 
-  mapset('n', '<C-n>', move(FORWARD), { buffer = buf })
-  mapset('n', '<C-p>', move(BACKWARD), { buffer = buf })
+  mapset('n', '<C-n>', move(FORWARD), { buf = buf })
+  mapset('n', '<C-p>', move(BACKWARD), { buf = buf })
 
   mapset('n', 'p', function()
     toggle_preview(buf)
-  end, { buffer = buf })
+  end, { buf = buf })
 end
 
 local function update_title()

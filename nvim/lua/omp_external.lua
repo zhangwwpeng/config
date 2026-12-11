@@ -7,7 +7,7 @@
 -- 所以桥接 extension 先把 socket 名塞回 process.argv，再加载 pi-agent 自带的 extension。
 local M = {}
 
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 
 local function notify(msg, level)
     vim.notify("[omp] " .. msg, level or vim.log.levels.INFO)

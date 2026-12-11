@@ -985,11 +985,11 @@ api.nvim_create_autocmd('FileType', {
       if ok and input ~= '' then
         send(input .. '\n')
       end
-    end, { buffer = ev.buf, nowait = true, desc = 'Send stdin to compile job' })
+    end, { buf = ev.buf, nowait = true, desc = 'Send stdin to compile job' })
 
     vim.keymap.set('n', 'E', function()
       send('\x04')
-    end, { buffer = ev.buf, nowait = true, desc = 'Send EOF to compile job' })
+    end, { buf = ev.buf, nowait = true, desc = 'Send EOF to compile job' })
   end,
 })
 api.nvim_create_user_command('Run', function(args)

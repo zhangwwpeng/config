@@ -1,6 +1,7 @@
 local api, fn, ffi = vim.api, vim.fn, require('ffi')
-local group = api.nvim_create_augroup('MTMgroup', {})
-local mtm_startup = true
+local group
+local mtm_enabled = false
+local mapped_buf
 
 ffi.cdef([[
   typedef int32_t linenr_T;
@@ -216,63 +217,66 @@ local function format_markdown_table_lines()
   api.nvim_win_set_cursor(0, { cursor_pos[1], length })
 end
 
-local function init()
-  local acid = nil
-
-  if opt.options.insert_leave then
-    acid = api.nvim_create_autocmd('InsertLeave', {
-      group = group,
-      pattern = opt.filetype,
-      callback = function()
-        format_markdown_table()
-      end,
-    })
+local function clear_mapping()
+  if mapped_buf then
+    pcall(vim.keymap.del, 'i', '|', { buf = mapped_buf })
+    mapped_buf = nil
   end
-  if opt.options.insert then
-    vim.keymap.set('i', '|', function()
-      format_markdown_table_lines()
-    end, {})
-  end
-  return acid
 end
 
-local function final(acid)
-  if opt.options.insert_leave and acid then
-    pcall(api.nvim_del_autocmd, acid)
-  end
-  if opt.options.insert then
-    pcall(vim.keymap.del, 'i', '|', {})
+local function set_enabled(enabled)
+  mtm_enabled = enabled
+  if enabled then
+    api.nvim_exec_autocmds('BufEnter', { group = group, buf = api.nvim_get_current_buf() })
+  else
+    clear_mapping()
   end
 end
 
 local function setup(opts)
+  clear_mapping()
   opt = vim.tbl_deep_extend('force', opt, opts or {})
-  local acid = init()
-  api.nvim_create_user_command('Mtm', function()
-    mtm_startup = not mtm_startup
-    vim.notify('Markdown table mode ' .. (mtm_startup and 'on' or 'off'))
-    if mtm_startup then
-      acid = init()
-    else
-      final(acid)
-    end
-  end, {})
+  group = api.nvim_create_augroup('MTMgroup', { clear = true })
+  if not api.nvim_get_commands({ builtin = false }).Mtm then
+    api.nvim_create_user_command('Mtm', function()
+      set_enabled(not mtm_enabled)
+      vim.notify('Markdown table mode ' .. (mtm_enabled and 'on' or 'off'))
+    end, {})
+  end
+
+  if opt.options.insert_leave then
+    api.nvim_create_autocmd('InsertLeave', {
+      group = group,
+      pattern = opt.filetype,
+      callback = function()
+        if mtm_enabled then
+          format_markdown_table()
+        end
+      end,
+    })
+  end
   api.nvim_create_autocmd('BufEnter', {
+    group = group,
     pattern = opt.filetype,
-    callback = function()
-      if mtm_startup then
-        acid = init()
+    callback = function(ev)
+      if mtm_enabled and opt.options.insert and mapped_buf ~= ev.buf then
+        clear_mapping()
+        vim.keymap.set('i', '|', format_markdown_table_lines, { buf = ev.buf })
+        mapped_buf = ev.buf
       end
     end,
   })
   api.nvim_create_autocmd('BufLeave', {
+    group = group,
     pattern = opt.filetype,
-    callback = function()
-      if mtm_startup then
-        final(acid)
+    callback = function(ev)
+      if mapped_buf == ev.buf then
+        clear_mapping()
       end
     end,
   })
+  set_enabled(true)
+  vim.notify('Markdown table mode on')
 end
 
 return {

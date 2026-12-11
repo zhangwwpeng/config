@@ -83,9 +83,8 @@ local function on_win(_, win, buf, toprow, botrow)
     wins[win] = { leftcol = vim.fn.getwininfo(win)[1].leftcol, rows = rows }
 end
 
-local function on_line(_, win, buf, row)
-    local w = wins[win]
-    local info = w and w.rows[row]
+local function draw_row(w, buf, row)
+    local info = w.rows[row]
     if not info then
         return
     end
@@ -131,7 +130,21 @@ function M.setup(config)
             wins = {}
         end,
         on_win = on_win,
-        on_line = on_line,
+        on_range = function(_, win, buf, start_row, _, end_row, end_col)
+            local w = wins[win]
+            if not w then
+                return
+            end
+
+            local last_row = end_col == 0 and end_row - 1 or end_row
+            if last_row < start_row then
+                return
+            end
+            for row = start_row, last_row do
+                draw_row(w, buf, row)
+            end
+            return last_row + 1
+        end,
     })
 end
 

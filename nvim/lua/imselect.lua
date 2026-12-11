@@ -27,9 +27,16 @@ function M.current()
 end
 
 --- 切换到指定输入法
-function M.switch(source)
+function M.switch(source, current_id)
     local id = M.sources[source] or source
-    vim.fn.system("im-select " .. M.sources["en"]) -- mac os must set this
+    local current = current_id or M.current()
+    if current == id then
+        return
+    end
+
+    if id ~= M.sources.en and current ~= M.sources.en then
+        vim.fn.system("im-select " .. M.sources.en) -- mac os must set this
+    end
     vim.fn.system("im-select " .. id)
 end
 
@@ -44,15 +51,23 @@ function M.to_en()
     last_im = M.current()
     if last_im == M.sources["zh"] then
         vim.notify("change to im-en", vim.log.levels.INFO)
-        M.switch("en")
+        M.switch("en", last_im)
     end
 end
 
 --- 如果上次是中文输入法则恢复（先 en 后 zh 强制鼠须管重新激活）
 function M.maybe_restore()
     if last_im == M.sources["zh"] then
+        local current = M.current()
+        if current == M.sources.zh then
+            return
+        end
         vim.notify("change to im-zh", vim.log.levels.INFO)
-        vim.fn.system("im-select " .. M.sources.en .. " && im-select " .. M.sources.zh)
+        if current == M.sources.en then
+            M.switch("zh", current)
+        else
+            vim.fn.system("im-select " .. M.sources.en .. " && im-select " .. M.sources.zh)
+        end
     end
 end
 

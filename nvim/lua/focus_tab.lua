@@ -62,7 +62,7 @@ function M.disable_restrictions()
         return
     end
     for _, map in ipairs(maps) do
-        pcall(vim.keymap.del, map.mode, map.lhs, { buffer = bufnr })
+        pcall(vim.keymap.del, map.mode, map.lhs, { buf = bufnr })
     end
     restricted_by_buf[bufnr] = nil
 end
@@ -73,7 +73,7 @@ function M.enable_restrictions()
     local maps = {}
     for _, lhs in ipairs(RESTRICTED_KEYS) do
         for _, mode in ipairs({ "n", "x", "v", "o" }) do
-            vim.keymap.set(mode, lhs, M.deny, { buffer = bufnr, desc = "blocked in focus_windows" })
+            vim.keymap.set(mode, lhs, M.deny, { buf = bufnr, desc = "blocked in focus_windows" })
             maps[#maps + 1] = { mode = mode, lhs = lhs }
         end
     end

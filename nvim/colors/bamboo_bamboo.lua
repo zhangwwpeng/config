@@ -185,7 +185,7 @@ local hl = vim.tbl_deep_extend("force", {
     DiagnosticInfo = { fg = pal.gray },
     DiagnosticHint = { fg = pal.gray },
     DiagnosticSignError = { fg = pal.gray },
-    DiagnosticSignWarn = { fg = pal.grey },
+    DiagnosticSignWarn = { fg = pal.gray },
     DiagnosticSignInfo = { fg = pal.gray },
     DiagnosticSignHint = { fg = pal.gray },
     LspInlayHint = { fg = pal.fg_dim2, italic = true, underdashed = true },

@@ -15,7 +15,7 @@ local function exec(item)
     item.cmd()
 end
 
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 local e = vim.fn.fnameescape
 
 ------------------------------------------------------------------------
@@ -194,10 +194,9 @@ function session.setup()
     })
     M.registry_cmd({
         cmd_name = "markdown fmt",
-        desc = "toggle markdown fmt",
+        desc = "enable markdown fmt",
         cmd = function()
             require("markdown_tabfmt").setup()
-            vim.cmd("Mtm")
         end,
     })
     M.registry_cmd({

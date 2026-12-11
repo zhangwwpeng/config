@@ -38,8 +38,8 @@ local function is_live_term(buf)
     if not vim.api.nvim_buf_is_valid(buf) or vim.bo[buf].buftype ~= "terminal" then
         return false
     end
-    local job = vim.b[buf].terminal_job_id
-    return job ~= nil and vim.fn.jobwait({ job }, 0)[1] == -1
+    local job = vim.bo[buf].channel
+    return job > 0 and vim.fn.jobwait({ job }, 0)[1] == -1
 end
 
 ---pi / claude 的终端 buffer（不能被 <C-t> 借去当浮动终端）

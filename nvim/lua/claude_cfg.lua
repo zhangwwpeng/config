@@ -96,12 +96,12 @@ function provider.open(cmd_string, env_table, effective_config, focus)
             pcall(vim.api.nvim_chan_send, job, bytes)
         end
     end
-    local opts = { buffer = state.buf, silent = true, desc = "claude: full page scroll" }
+    local opts = { buf = state.buf, silent = true, desc = "claude: full page scroll" }
     vim.keymap.set("n", "<C-d>", passthrough("\27[6~"), opts)
     vim.keymap.set("n", "<C-u>", passthrough("\27[5~"), opts)
     -- <C-c> 手发一个 Esc 给 claude（中断当前回复）
     vim.keymap.set("n", "<C-c>", passthrough("\27"), {
-        buffer = state.buf,
+        buf = state.buf,
         silent = true,
         desc = "claude: interrupt (send Esc)",
     })
