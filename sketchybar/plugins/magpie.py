@@ -50,7 +50,12 @@ def fetch_usage() -> dict:
 
 
 def build_label(data: dict) -> str:
-    tokens = int(data.get("input") or 0) + int(data.get("output") or 0)
+    # 今天 97% 的流量是 cache_read，只算 input+output 会长期停在 0.026亿 不动
+    tokens = (
+        int(data.get("input") or 0)
+        + int(data.get("output") or 0)
+        + int(data.get("cache_read") or 0)
+    )
     return f"{fmt_tokens_yi(tokens)} · {fmt_cost(data.get('cost') or 0)}"
 
 
