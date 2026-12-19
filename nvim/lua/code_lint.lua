@@ -170,8 +170,8 @@ function M.setup()
         jsonc = { "jsonlint" },
         yaml = { "yamllint" },
         toml = { "taplo" },
-        systemverilog = { "svlint", "verilator", "verible" },
-        verilog = { "svlint", "verilator", "verible" },
+        systemverilog = { "svlint" },
+        verilog = { "svlint" },
         markdown = { "rumdl" },
     }
 end

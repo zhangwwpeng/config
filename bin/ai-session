@@ -3,7 +3,7 @@ set -euo pipefail
 
 OS_BIN=${OS_BIN:-/opt/homebrew/bin/omp}
 OS_ROLE=${OS_ROLE:-$HOME/.config/omp/role.md}
-OS_EXT=${OS_EXT:-$HOME/.config/omp/extensions/kitty-pool.ts}
+OS_EXT=${OS_EXT:-$HOME/.config/omp/extensions/herdr.ts}
 META_DIR=${AI_SESSION_META_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/ai-sessions}
 SOCK_DIR="$META_DIR/sockets"
 mkdir -p "$SOCK_DIR"

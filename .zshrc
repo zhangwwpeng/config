@@ -26,7 +26,7 @@ fi
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/wpzhang/.local/bin:$PATH"
+export PATH="/opt/homebrew/opt/make/libexec/gnubin:/Users/wpzhang/.local/bin:$PATH"
 
 # zsh completion (incl. solouvm: solouvm completion zsh)
 fpath=("$HOME/.local/share/zsh/site-functions" $fpath)

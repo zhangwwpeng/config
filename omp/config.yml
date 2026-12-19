@@ -1,11 +1,13 @@
 modelRoles:
-  default: magpie/mistral/mistral-large-latest
   web: web/kimi
+  default: magpie/mistral/deepseek-v4-1-flash-1017:high
 tui:
   colorfulMarkdown: false
+  autoGraph: off
 symbolPreset: unicode
 composer:
   shape: box
+  predictions: false
 theme:
   dark: kitty-bamboo
   light: kitty-bamboo
@@ -50,7 +52,7 @@ advisor:
   enabled: false
   reviewMode: turn
 display:
-  toolActivity: concise
+  toolActivity: hidden
 extensionRenderers:
   assistantText: true
 extensions:

@@ -2,6 +2,65 @@ local M = {}
 
 local format = require("conform")
 
+local uv = vim.uv or vim.loop
+
+-- Walk up from a file looking for a relative path (never escapes the filesystem root).
+local function find_up(filename, rel)
+    local dir = vim.fs.dirname(filename)
+    while dir and dir ~= "" do
+        local candidate = dir .. "/" .. rel
+        if uv.fs_stat(candidate) then
+            return candidate
+        end
+        local parent = vim.fs.dirname(dir)
+        if parent == dir then
+            return nil
+        end
+        dir = parent
+    end
+    return nil
+end
+
+-- Prefer the project's own ruff so its version matches the repo's pinned one.
+local function project_ruff(filename)
+    for _, rel in ipairs({ ".venv/bin/ruff", "venv/bin/ruff", "env/bin/ruff" }) do
+        local path = find_up(filename, rel)
+        if path then
+            return path
+        end
+    end
+    return "ruff"
+end
+
+-- Any ruff config (ruff.toml/.ruff.toml or pyproject [tool.ruff]) sets line width itself.
+local function has_ruff_config(filename)
+    for _, rel in ipairs({ "ruff.toml", ".ruff.toml" }) do
+        if find_up(filename, rel) then
+            return true
+        end
+    end
+    local pyproject = find_up(filename, "pyproject.toml")
+    if not pyproject then
+        return false
+    end
+    local fd = io.open(pyproject, "r")
+    if not fd then
+        return false
+    end
+    local content = fd:read("a")
+    fd:close()
+    return content ~= nil and content:find("%[tool%.ruff") ~= nil
+end
+
+local function ruff_args(_, ctx)
+    local args = { "format", "--force-exclude", "--stdin-filename", ctx.filename }
+    if not has_ruff_config(ctx.filename) then
+        vim.list_extend(args, { "--line-length", "100" })
+    end
+    table.insert(args, "-")
+    return args
+end
+
 -- The tree-sitter based sv_format pass runs after svfmt; off for now.
 local ENABLE_SV_FORMAT = false
 
@@ -86,6 +145,14 @@ function M.setup()
             },
             rumdl = {
                 append_args = { "--disable", "MD013" },
+            },
+            -- Use the project's own ruff (matches its pinned version); when the
+            -- project has no ruff config, format at 100 columns instead of 88.
+            ruff_format = {
+                command = function(_, ctx)
+                    return project_ruff(ctx.filename)
+                end,
+                args = ruff_args,
             },
             -- svfmt: Verible's formatter on slang (~/workspace/svfmt), same flags.
             -- --failsafe_success=false: a file it cannot format safely exits 1,

@@ -45,6 +45,16 @@ export NVIM_BIN
 export EDITOR="$NVIM_BIN"
 export VISUAL="$NVIM_BIN"
 
+# VS Code CLI（code）：app 自带二进制不在 PATH 里，显式指出来给脚本/agent 用。
+VSCODE_BIN="${VSCODE_BIN:-/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code}"
+if [ -x "$VSCODE_BIN" ]; then
+    export VSCODE_BIN
+    case ":$PATH:" in
+        *":$(dirname "$VSCODE_BIN"):"*) ;;
+        *) export PATH="$(dirname "$VSCODE_BIN"):$PATH" ;;
+    esac
+fi
+
 # === nvim wrapper（在 nvim 终端里转发给父 nvim 实例）===
 # 父实例 RPC 地址：优先 NVIM_PIP_FATHER（显式注入），否则用 nvim 给 :terminal 子进程
 # 设置的 $NVIM（== vim.v.servername）。$NVIM 可能已失效（nvim 退出后 tmux/terminal 残留），
@@ -169,11 +179,30 @@ EOF
 
 
 # >>> kitty-omp-pool os >>>
+_kitty_herdr_rows() {
+  local binary=$1 listing=$2 excluded=$3 name state directory panes focused
+  while read -r name state directory; do
+    [[ $state == running && -n $name && $name != "$excluded" ]] || continue
+    directory=${directory% /*}
+    directory=${directory%"${directory##*[![:blank:]]}"}
+    if command -v jq >/dev/null 2>&1 &&
+      panes=$("$binary" --session "$name" pane list 2>/dev/null) &&
+      focused=$(jq -r 'first(.result.panes[] | select(.focused == true) |
+        (.foreground_cwd, .cwd) | strings | select(length > 0) | gsub("[[:cntrl:]]"; " "))' \
+        2>/dev/null <<< "$panes"); then
+      directory=${focused:-$directory}
+    fi
+    printf '%s\t%s\n' "$name" "${directory:--}"
+  done <<< "$listing"
+}
 # os — start the dispatcher master on herdr (single backend).
 # Inside a herdr pane (HERDR_ENV=1) it launches omp in place with the role
 # prompt; outside, an explicit OMP_HERDR_SESSION / OMP_HERDR_TARGET_SESSION /
 # HERDR_SESSION attaches directly, otherwise an fzf picker lists the herdr
 # sessions and offers a "new session" entry (no fzf: falls back to pool-prod).
+if ! typeset -f _kitty_herdr_rows >/dev/null; then
+  source "$(dirname "${BASH_SOURCE[0]:-$0}")/sessions.zsh" || return 1
+fi
 os() {
   local attach_session=${OMP_HERDR_SESSION:-${OMP_HERDR_TARGET_SESSION:-${HERDR_SESSION:-}}}
   local omp_bin=${OS_BIN:-$(command -v omp 2>/dev/null || printf /opt/homebrew/bin/omp)}
@@ -199,7 +228,7 @@ os() {
     # role.md 是唯一提示词：不用 --append（会保留 omp 内置的 coding-assistant 身份与工具纪律），
     # 也不再从内置提示词继承 out:// / local:// / 验证门等约定，这些需要写进 role.md。
     "$omp_bin" --system-prompt "$role" -e "$extension" \
-      --model deepseek/deepseek-flash \
+      # --model deepseek/deepseek-flash \
       --no-context-files --no-skills --no-rules "$@"
     return
   fi
@@ -233,40 +262,21 @@ os() {
   # Portable across zsh and bash.
   local new_label='＋ 新建会话'
   local menu="$new_label"
-  local listing line nm state rest cwd pane_json
-  if listing=$("$herdr_bin" session list 2>/dev/null); then
-    while IFS= read -r line; do
-      [[ -z $line ]] && continue
-      read -r nm state rest <<< "$line"
-      [[ -n $nm && $nm != name && $nm != default ]] || continue
-      # 剩下的是 "session_dir socket" 两列：去掉末尾 socket 列与列间填充空白
-      rest=${rest% *}
-      rest=${rest%"${rest##*[![:blank:]]}"}
-      [[ $state == running ]] || continue
-      cwd=$rest
-      # 有 jq 时换成 focused pane 的真实工作目录（herdr 的 directory 是会话数据目录）
-      if command -v jq >/dev/null 2>&1 &&
-        pane_json=$("$herdr_bin" --session "$nm" pane list 2>/dev/null) &&
-        cwd=$(jq -r 'first(.result.panes[] | select(.focused == true) |
-          (.foreground_cwd, .cwd) | strings | select(length > 0))' 2>/dev/null <<< "$pane_json") &&
-        [[ -n $cwd ]]; then
-        :
-      else
-        cwd=$rest
-      fi
-      menu="${menu}"$'\n'"${nm}  ${cwd}"
-    done <<< "$listing"
-  fi
+  local listing rows
+  listing=$("$herdr_bin" session list) || return 1
+  rows=$(_kitty_herdr_rows "$herdr_bin" "$listing" default) || return 1
+  [[ -z $rows ]] || menu="${menu}"$'\n'"${rows}"
 
   local selection rc=0
-  selection=$(printf '%s\n' "$menu" | fzf --reverse --height=40% --prompt='herdr session> ') || rc=$?
+  selection=$(printf '%s\n' "$menu" | FZF_DEFAULT_OPTS='' FZF_DEFAULT_OPTS_FILE='' fzf --reverse --height=40% --prompt='herdr session> ') || rc=$?
   if (( rc != 0 )) || [[ -z $selection ]]; then
     return 0
   fi
 
   local name
   if [[ $selection == "$new_label" ]]; then
-    local default_name="pool-$(date +%H%M)"
+    local default_name
+    default_name="pool-$(date +%H%M%S)" || return 1
     local answer=''
     printf '新会话名（默认 %s）：' "$default_name" >&2
     read -r answer || return 0
@@ -275,9 +285,15 @@ os() {
       printf 'os: 非法会话名：%s（要求匹配 ^[a-z][a-z0-9-]*$）\n' "$answer" >&2
       return 1
     fi
+    listing=$("$herdr_bin" session list) || return 1
+    if ! awk -v n="$answer" '$1 == n { exit 1 }' <<< "$listing"; then
+      printf 'os: 会话名已存在：%s\n' "$answer" >&2
+      return 1
+    fi
     name=$answer
   else
-    name=${selection%%  *}
+    [[ $selection == *$'\t'* && $selection != *$'\n'* ]] || return 1
+    name=${selection%%$'\t'*}
   fi
 
   "$herdr_bin" --session "$name"
@@ -288,6 +304,9 @@ os() {
 # Only running sessions are listed (the current one is excluded). Confirm the
 # session name and hk stops it, then deletes the session together with its
 # data directory: no layout, no snapshots, nothing left behind.
+if ! typeset -f _kitty_herdr_rows >/dev/null; then
+  source "$(dirname "${BASH_SOURCE[0]:-$0}")/sessions.zsh" || return 1
+fi
 hk() {
   local current_session=${HERDR_SESSION:-pool-prod}
   local herdr_bin=${HERDR_BIN:-$HOME/.local/bin/herdr}
@@ -295,28 +314,12 @@ hk() {
     herdr_bin=$(command -v herdr) || return 127
   fi
 
-  local listing name session_status session_dir pane_json pane_cwd row
-  local has_jq=0
-  if command -v jq >/dev/null 2>&1; then
-    has_jq=1
-  fi
+  local listing name row
   listing=$("$herdr_bin" session list) || return
 
   row=$(
-    while read -r name session_status session_dir; do
-      [[ $session_status == running && -n $name && $name != "$current_session" ]] || continue
-      session_dir=${session_dir% /*}
-      session_dir=${session_dir%"${session_dir##*[![:blank:]]}"}
-      if (( has_jq )) &&
-        pane_json=$("$herdr_bin" --session "$name" pane list 2>/dev/null) &&
-        pane_cwd=$(jq -r 'first(.result.panes[] | select(.focused == true) |
-          (.foreground_cwd, .cwd) | strings | select(length > 0) | gsub("\n"; "\\n"))' \
-          2>/dev/null <<< "$pane_json"); then
-        session_dir=${pane_cwd:-$session_dir}
-      fi
-      printf '%s\t%s\n' "$name" "${session_dir:--}"
-    done <<< "$listing" |
-      FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= fzf --reverse --height=40% \
+    _kitty_herdr_rows "$herdr_bin" "$listing" "$current_session" |
+      FZF_DEFAULT_OPTS='' FZF_DEFAULT_OPTS_FILE='' fzf --reverse --height=40% \
         --prompt='kill session> ' --header="回车=停止并彻底删除会话（布局/快照全清，已排除 $current_session）"
   ) || return 0
 
@@ -340,19 +343,28 @@ hk() {
 
   # 先停再删：delete 只接受已停止的会话，且会连数据目录一起删，布局/快照不留
   local session_path=$HOME/.config/herdr/sessions/$name
-  "$herdr_bin" session stop "$name" >/dev/null 2>&1
+  "$herdr_bin" session stop "$name" >/dev/null || return 1
   if "$herdr_bin" session delete "$name" >/dev/null 2>&1; then
     printf '已删 %s（会话数据/布局快照已清空）\n' "$name"
     return 0
   fi
-  # 兜底：停止后 delete 仍失败时，直接清掉会话目录再报错
-  printf 'hk: %s 删除失败，试图直接清目录\n' "$name" >&2
-  # 只有确认它已经不在 running 里，才敢直接删目录
-  if [[ -d $session_path ]] &&
-    ! "$herdr_bin" session list 2>/dev/null |
-      awk -v n="$name" '$1 == n && $2 == "running" { found = 1 } END { exit !found }'; then
+  if [[ -d $session_path && ! -L $session_path && ! -L ${session_path%/*} ]] &&
+    listing=$("$herdr_bin" session list) &&
+    SESSION_PATH="$session_path" awk -v n="$name" '
+      ("@" $1) == ("@" n) {
+        count++
+        if ($2 != "stopped") next
+        sub(/^[[:space:]]*[^[:space:]]+[[:space:]]+stopped[[:space:]]+/, "")
+        dir = ENVIRON["SESSION_PATH"]
+        if (index($0, dir) != 1) next
+        rest = substr($0, length(dir) + 1)
+        if (sub(/^[[:space:]]+/, "", rest) && rest == dir "/herdr.sock") matched = 1
+      }
+      END { exit !(count == 1 && matched) }
+    ' <<< "$listing"; then
     rm -rf -- "$session_path" && printf '已硬删目录 %s\n' "$session_path" && return 0
   fi
+  printf 'hk: %s 删除失败，未清理目录\n' "$name" >&2
   return 1
 }
 # <<< kitty-omp-pool hk <<<
