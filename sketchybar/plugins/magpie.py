@@ -112,7 +112,7 @@ def build_label() -> str:
             tokens, cost, unpriced = fetch_usage_http()
         except Exception:
             return "magpie ?"
-    return f"{fmt_tokens_yi(tokens)} · ≈{fmt_cost(cost)}{'+' if unpriced else ''}"
+    return f"{fmt_tokens_yi(tokens)} · {fmt_cost(cost)}"
 
 
 def main() -> None:
