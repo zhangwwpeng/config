@@ -54,7 +54,8 @@ wsl = false
 # normal 是一组字体族（Neovide 的 fallback 列表，按顺序命中），逗号是列表分隔符，
 # 不能塞在一个字符串里（写成 "A,B" 会被当成一个族名，直接 No candidate fonts / abort）。
 # 下面都是本机 CoreText 里实测能解析的族名，只留一行 normal，其余注释掉：
-#   Maple Mono Normal NF CN  等宽编程字体，字重最全，CJK 严格双宽【当前】
+#   OpenMono / OpenMono Nerd / OpenMono Kinky  由 OpenCode 团队基于 Iosevka 的定制版（2026-12 安装）
+#   Maple Mono Normal NF CN  等宽编程字体，字重最全，CJK 严格双宽
 #   PingFang SC             苹方，macOS 默认中文回退，字面最大、最“无感”
 #   Hiragino Sans GB        冬青黑体简体 W3，笔画细、清秀（粗体会自动用 W6）
 #   Heiti SC                老黑体（STHeiti Light），很瘦
@@ -73,7 +74,7 @@ wsl = false
 # normal = ["Iosevka", "Heiti TC"]
 # normal = ["Iosevka", "Songti SC"]
 # normal = ["Iosevka", "LXGW WenKai"]
-normal = ["Iosevka", "LXGW WenKai Mono"]
+normal = ["OpenMono", "OpenMono Nerd", "LXGW WenKai Mono"]
 # italic = ["IBM Plex Mono"]
 # normal = ["Iosevka", "Hiragino Sans W3"]
 # normal = ["Iosevka", "GB18030 Bitmap"]
@@ -85,7 +86,7 @@ size = 26
 
 # font features are keyed by exact family name, not appended to the font string
 [font.features]
-Iosevka = ["-calt", "-liga", "-dlig"]
+OpenMono = ["-calt"]
 
 [box-drawing]
 # "font-glyph", "native" or "selected-native"
