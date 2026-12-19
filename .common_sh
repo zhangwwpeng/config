@@ -181,8 +181,8 @@ EOF
 # >>> kitty-omp-pool os >>>
 _kitty_herdr_rows() {
   local binary=$1 listing=$2 excluded=$3 name state directory panes focused
-  while read -r name state directory; do
-    [[ $state == running && -n $name && $name != "$excluded" ]] || continue
+  while IFS=$' \t' read -r name state directory; do
+    [[ $state == running && -n $name && $name != -* && $name != "$excluded" ]] || continue
     directory=${directory% /*}
     directory=${directory%"${directory##*[![:blank:]]}"}
     if command -v jq >/dev/null 2>&1 &&
@@ -200,10 +200,53 @@ _kitty_herdr_rows() {
 # prompt; outside, an explicit OMP_HERDR_SESSION / OMP_HERDR_TARGET_SESSION /
 # HERDR_SESSION attaches directly, otherwise an fzf picker lists the herdr
 # sessions and offers a "new session" entry (no fzf: falls back to pool-prod).
+# Stop the pool launchd agent and every herdr process. Callers must confirm
+# unless they pass -y/--yes; this terminates the current session too.
+_os_kill_all() {
+  local assume_yes=0
+  case ${1:-} in -y|--yes) assume_yes=1 ;; esac
+
+  local pids
+  pids=$(pgrep -x herdr 2>/dev/null || true)
+  if [[ -z $pids ]]; then
+    printf 'os kill: 没有运行中的 herdr\n'
+    return 0
+  fi
+
+  if (( ! assume_yes )); then
+    printf 'os kill: 将停止 launchd agent 并杀掉所有 herdr 进程（含当前会话），继续？[y/N] ' >&2
+    local reply=''
+    read -r reply || return 0
+    case $reply in [yY]*) ;; *) printf '已取消\n' >&2; return 0 ;; esac
+  fi
+
+  launchctl bootout "gui/$(id -u)/com.wpzhang.herdr-pool-prod" >/dev/null 2>&1 || true
+
+  local count
+  count=$(wc -w <<< "$pids" | tr -d ' ')
+  kill -TERM $pids 2>/dev/null || true
+  local i
+  for i in 1 2 3 4 5 6; do
+    sleep 0.5
+    pids=$(pgrep -x herdr 2>/dev/null || true)
+    [[ -z $pids ]] && break
+  done
+  if [[ -n ${pids:-} ]]; then
+    kill -KILL $pids 2>/dev/null || true
+  fi
+
+  printf 'os kill: 已停止 herdr（%s 个进程）\n' "$count"
+  return 0
+}
+
 if ! typeset -f _kitty_herdr_rows >/dev/null; then
-  source "$(dirname "${BASH_SOURCE[0]:-$0}")/sessions.zsh" || return 1
+  source "$(dirname "${BASH_SOURCE[0]:-${(%):-%x}}")/sessions.zsh" || return 1
 fi
 os() {
+  case ${1:-} in
+    kill|-k|--kill) shift; _os_kill_all "$@"; return $? ;;
+  esac
+
   local attach_session=${OMP_HERDR_SESSION:-${OMP_HERDR_TARGET_SESSION:-${HERDR_SESSION:-}}}
   local omp_bin=${OS_BIN:-$(command -v omp 2>/dev/null || printf /opt/homebrew/bin/omp)}
   local role=${OS_ROLE:-$HOME/.config/omp/role.md}
@@ -228,6 +271,7 @@ os() {
     # role.md 是唯一提示词：不用 --append（会保留 omp 内置的 coding-assistant 身份与工具纪律），
     # 也不再从内置提示词继承 out:// / local:// / 验证门等约定，这些需要写进 role.md。
     "$omp_bin" --system-prompt "$role" -e "$extension" \
+      --model deepseek/deepseek-flash \
       --no-context-files --no-skills --no-rules "$@"
     return
   fi
@@ -262,7 +306,7 @@ os() {
   local new_label='＋ 新建会话'
   local menu="$new_label"
   local listing rows
-  listing=$("$herdr_bin" session list) || return 1
+  listing=$("$herdr_bin" session list) || [[ -z $listing ]] || return 1
   rows=$(_kitty_herdr_rows "$herdr_bin" "$listing" default) || return 1
   [[ -z $rows ]] || menu="${menu}"$'\n'"${rows}"
 
@@ -280,12 +324,12 @@ os() {
     printf '新会话名（默认 %s）：' "$default_name" >&2
     read -r answer || return 0
     answer=${answer:-$default_name}
-    if [[ ! $answer =~ ^[a-z][a-z0-9-]*$ ]]; then
-      printf 'os: 非法会话名：%s（要求匹配 ^[a-z][a-z0-9-]*$）\n' "$answer" >&2
+    if [[ ! $answer =~ ^[a-z][a-z0-9_-]*$ ]]; then
+      printf 'os: 非法会话名：%s（要求匹配 ^[a-z][a-z0-9_-]*$）\n' "$answer" >&2
       return 1
     fi
-    listing=$("$herdr_bin" session list) || return 1
-    if ! awk -v n="$answer" '$1 == n { exit 1 }' <<< "$listing"; then
+    listing=$("$herdr_bin" session list) || [[ -z $listing ]] || return 1
+    if ! awk -v n="$answer" '("@" $1) == ("@" n) { exit 1 }' <<< "$listing"; then
       printf 'os: 会话名已存在：%s\n' "$answer" >&2
       return 1
     fi
@@ -293,6 +337,7 @@ os() {
   else
     [[ $selection == *$'\t'* && $selection != *$'\n'* ]] || return 1
     name=${selection%%$'\t'*}
+    [[ -n $name && $name != -* ]] || return 1
   fi
 
   "$herdr_bin" --session "$name"
@@ -304,7 +349,7 @@ os() {
 # session name and hk stops it, then deletes the session together with its
 # data directory: no layout, no snapshots, nothing left behind.
 if ! typeset -f _kitty_herdr_rows >/dev/null; then
-  source "$(dirname "${BASH_SOURCE[0]:-$0}")/sessions.zsh" || return 1
+  source "$(dirname "${BASH_SOURCE[0]:-${(%):-%x}}")/sessions.zsh" || return 1
 fi
 hk() {
   local current_session=${HERDR_SESSION:-pool-prod}
@@ -322,7 +367,7 @@ hk() {
         --prompt='kill session> ' --header="回车=停止并彻底删除会话（布局/快照全清，已排除 $current_session）"
   ) || return 0
 
-  [[ $row == *$'\t'* ]] || return 0
+  [[ $row == *$'\t'* && $row != *$'\n'* ]] || return 0
   name=${row%%$'\t'*}
   [[ -n $name && $name != "$current_session" ]] || return 0
   # 名字白名单校验：下面兜底会拼进 rm -rf 路径
