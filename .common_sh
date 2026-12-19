@@ -228,7 +228,6 @@ os() {
     # role.md 是唯一提示词：不用 --append（会保留 omp 内置的 coding-assistant 身份与工具纪律），
     # 也不再从内置提示词继承 out:// / local:// / 验证门等约定，这些需要写进 role.md。
     "$omp_bin" --system-prompt "$role" -e "$extension" \
-      # --model deepseek/deepseek-flash \
       --no-context-files --no-skills --no-rules "$@"
     return
   fi
