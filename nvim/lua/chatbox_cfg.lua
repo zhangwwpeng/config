@@ -11,6 +11,13 @@ function M.setup()
             end,
         },
     })
+
+    -- 常驻：启动后打开右侧 chatbox，但不抢焦点。失败（窗口太小）只提示。
+    vim.schedule(function()
+        pcall(function()
+            require("pi-agent.chatbox").open()
+        end)
+    end)
 end
 
 return M
