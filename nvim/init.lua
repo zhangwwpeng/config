@@ -174,8 +174,8 @@ end
 
 ---浮窗透明度唯一来源（0 = 不透明，100 = 全透明）。
 ---Neovide 把 'winblend' 当作浮动窗口的背景 alpha；TUI 下则是跟后面的内容混色。
----注意：ui2 的 msg/pager/dialog 用 noautocmd 建窗、blink / pi-agent / 诊断浮窗会自己写
----winblend，这些地方（ui.lua / code_completion.lua / pi_agent_cfg.lua）要各自读这个值。
+---注意：ui2 的 msg/pager/dialog 用 noautocmd 建窗、blink / 诊断浮窗会自己写
+---winblend，这些地方（ui.lua / code_completion.lua）要各自读这个值。
 ---（不要放进 if vim.g.neovide 里：TUI 下浮窗也要这个透明度）
 local float_blend_group = vim.api.nvim_create_augroup("FloatWinBlend", { clear = true })
 vim.api.nvim_create_autocmd("WinNew", {
@@ -246,7 +246,7 @@ vim.schedule(function()
     require("imselect").setup()
     require("dir").setup()
     require("terminal").setup()
-    require("omp_external").setup()
+    require("chatbox_cfg").setup()
     require("flash_cfg")
     require("keymaps")
     require("ui").setup()

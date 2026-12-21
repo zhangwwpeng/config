@@ -263,6 +263,7 @@ function M.setup(opts)
     end
     local divider = require("markdown_heading_divider")
     require("render-markdown").setup({
+        file_types = { "markdown", "pi-chatbox" },
         -- 除默认 n/c/t 外，visual/visual-line 也保持渲染，避免选中文本时表格/标题等
         -- 突然退回原始 Markdown 造成布局跳动。
         render_modes = { "n", "c", "t", "v", "V" },

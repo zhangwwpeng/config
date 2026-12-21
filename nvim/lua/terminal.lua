@@ -42,11 +42,11 @@ local function is_live_term(buf)
     return job > 0 and vim.fn.jobwait({ job }, 0)[1] == -1
 end
 
----pi / claude 的终端 buffer（不能被 <C-t> 借去当浮动终端）
+---Claude 的终端 buffer（不能被 <C-t> 借去当浮动终端）
 ---@param buf integer
 ---@return boolean
 local function is_agent_buf(buf)
-    return vim.b[buf].agent_terminal == true or vim.bo[buf].filetype == "pi-agent"
+    return vim.b[buf].agent_terminal == true
 end
 
 local function ensure_term_buf()
@@ -73,7 +73,7 @@ end
 local function open_term_win(size)
     ensure_term_buf()
     if layout_status == "float" then
-        -- 同时只留一个全屏浮窗：先把 pi / claude 的浮窗收起来（进程继续跑）
+        -- 同时只留一个全屏浮窗：先把 Claude 的浮窗收起来（进程继续跑）
         require("agent").hide_float()
         local config = float_geometry(size or "large")
         config.style = "minimal"

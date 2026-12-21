@@ -162,24 +162,24 @@ function session.setup()
         end,
     })
     M.registry_cmd({
-        cmd_name = "piagent start",
-        desc = "pi start（和 claude 二选一）",
+        cmd_name = "chatbox toggle",
+        desc = "打开或隐藏 Chatbox",
         cmd = function()
-            require("agent").start("pi")
+            require("pi-agent.chatbox").toggle()
+        end,
+    })
+    M.registry_cmd({
+        cmd_name = "chatbox abort",
+        desc = "中断 Chatbox 当前任务",
+        cmd = function()
+            require("pi-agent.chatbox").abort()
         end,
     })
     M.registry_cmd({
         cmd_name = "claude start",
-        desc = "claude code start（和 pi 二选一）",
+        desc = "claude code start",
         cmd = function()
-            require("agent").start("claude")
-        end,
-    })
-    M.registry_cmd({
-        cmd_name = "omp external",
-        desc = "生成外部 omp 启动命令（另一 kitty 里跑，接回 nvim quickfix）",
-        cmd = function()
-            require("omp_external").generate()
+            require("agent").start()
         end,
     })
     M.registry_cmd({
@@ -210,21 +210,6 @@ function session.setup()
         desc = "change working directory to current working directory",
         cmd = function()
             vim.cmd("cd %:p:h")
-        end,
-    })
-    M.registry_cmd({
-        cmd_name = "pi diff",
-        desc = "pi: diff 本轮改动 (codediff)",
-        cmd = function()
-            require("pi_diff").review()
-        end,
-    })
-
-    M.registry_cmd({
-        cmd_name = "pi diff rollback",
-        desc = "pi: 回滚本轮改动",
-        cmd = function()
-            require("pi_diff").rollback()
         end,
     })
 end

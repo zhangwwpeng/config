@@ -196,43 +196,22 @@ map({ "n" }, "<leader>r", "<CMD>Rerun<CR>", { desc = "code run last command" })
 
 vim.cmd([[cnoreabbrev <expr> run (getcmdtype() ==# ':' && getcmdline() ==# 'run') ? 'Run' : 'run']])
 
--- ai
+-- AI
 map({ "n", "t" }, "<C-;>", function()
+    require("pi-agent.chatbox").toggle()
+end, { desc = "Toggle chatbox" })
+
+map("x", "<C-;>", function()
+    require("pi-agent.chatbox").add_visual_context()
+end, { desc = "Add selection to chatbox" })
+
+map({ "n", "t" }, "<leader>ac", function()
     require("agent").toggle()
-end, { desc = "Toggle AI agent float (pi / claude)" })
+end, { desc = "Toggle Claude Code" })
 
-map({ "x" }, "<C-;>", function()
+map("x", "<leader>as", function()
     require("agent").send_selection()
-end, { desc = "Send selection to AI agent (pi / claude)", silent = true })
-
--- pi-agent buffer：<C-d>/<C-u> 改为整页滚动
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = "pi-agent",
-    callback = function(args)
-        local function passthrough(bytes)
-            return function()
-                local bo = vim.bo[args.buf]
-                if bo.buftype == "terminal" and bo.channel > 0 then
-                    pcall(vim.api.nvim_chan_send, bo.channel, bytes) -- pi 退出后 buffer 还在，chan 已失效
-                end
-            end
-        end
-
-        local opts = { buf = args.buf, silent = true, desc = "pi: full page scroll" }
-        -- -- t 模式：nvim 会把特殊键翻译成终端序列发给 pi
-        -- vim.keymap.set("t", "<C-d>", "<PageDown>", opts)
-        -- vim.keymap.set("t", "<C-u>", "<PageUp>", opts)
-        -- n 模式（terminal-normal）不会转发按键，手动发 PageDown/PageUp 的终端序列
-        vim.keymap.set("n", "<C-d>", passthrough("\27[6~"), opts)
-        vim.keymap.set("n", "<C-u>", passthrough("\27[5~"), opts)
-        -- n 模式（terminal-normal）不会把按键转发给终端：<C-c> 手发一个 Esc 给 pi（中断当前回复）
-        vim.keymap.set("n", "<C-c>", passthrough("\27"), {
-            buf = args.buf,
-            silent = true,
-            desc = "pi: interrupt (send Esc)",
-        })
-    end,
-})
+end, { desc = "Send selection to Claude Code", silent = true })
 
 -- for copy
 map("x", "Y", '"+y', { desc = "for system copy" })

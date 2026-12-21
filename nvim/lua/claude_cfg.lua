@@ -1,6 +1,6 @@
 -- claudecode.nvim 的配置入口（命令面板 "claude start" 时才 setup，见 agent.lua）
 --
--- 终端用自定义 provider：全屏浮窗，几何和 terminal.lua / pi-agent 的浮窗一致，不依赖 snacks.nvim。
+-- 终端用自定义 provider：全屏浮窗，几何和 terminal.lua 的浮窗一致，不依赖 snacks.nvim。
 -- provider 接口见 claudecode.nvim/lua/claudecode/terminal/README.md 的 Provider contract。
 local M = {}
 
@@ -166,7 +166,7 @@ function M.setup()
 
     require("claudecode").setup({
         auto_start = true,
-        focus_after_send = true, -- x 模式 <C-;> 发送选区后直接进 claude 浮窗
+        focus_after_send = true, -- x 模式 <leader>as 发送选区后直接进 claude 浮窗
         terminal = {
             provider = provider,
         },

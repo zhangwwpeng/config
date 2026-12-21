@@ -45,7 +45,7 @@ doc/                     专题文档
 | `code_edit.lua` | 自写 autopair（insert + cmdline） |
 | `code_git.lua` | mini.diff 符号列 |
 | `code_picker.lua` | refer.nvim picker，并接管 `vim.ui.select` |
-| `cmd_panel.lua` | `<C-p>` 命令面板：session、插件管理、AI、pi diff 等 |
+| `cmd_panel.lua` | `<C-p>` 命令面板：session、插件管理、AI、Chatbox 等 |
 | `grep.lua` | 自写异步 grep → quickfix（`:Grep` / `:GREP`，含 `p` 预览），见 `lua/grep.lua` |
 | `run.lua` | `:Run <cmd>` / `:Rerun` 异步运行命令，输出进 quickfix，可在 qf 里 `i` 发 stdin、`E` 发 EOF |
 | `quickfix.lua` | quickfix 自定义渲染 + `dd`/`d` 删除条目、`o` 打开并关闭 |
@@ -58,9 +58,8 @@ doc/                     专题文档
 | `remote_open.lua` | 终端里 `vim file` 转发到父实例时的打开策略（复用普通窗口，不抢焦点） |
 | `ai.lua` | copilot / minuet / cursortab（命令面板 "enable ai" 后才加载） |
 | `ai_select.lua` | 选区 → OpenAI 兼容接口流式解释（同上，"enable ai" 后才加载） |
-| `agent.lua` | pi / claude 统一入口：两者只能启动一个，`<C-;>` 自动分发给正在运行的那个 |
-| `pi_agent_cfg.lua` / `pi_diff.lua` | pi-agent 浮窗 + 每轮 rsync 快照 / codediff 对比 / 回滚 |
-| `omp_external.lua` | `:OmpExternal` / 命令面板 "omp external"：只起 pi-agent socket，生成 `/tmp/omp-nvim-*.sh` 并复制命令；在别的 kitty 里跑，omp 仍能调 `nvim_get_qflist` / `nvim_get_diagnostics` |
+| `agent.lua` | Claude Code 启动、切换和选区发送 |
+| `chatbox_cfg.lua` | Chatbox 自动连接同目录的 omp 会话 |
 | `claude_cfg.lua` | claudecode.nvim 配置 + 自写的全屏浮窗终端 provider（不依赖 snacks）；diff 开在新 tab，不被浮窗盖住 |
 | `flash_cfg.lua` / `glance_cfg.lua` / `grug_far_cfg.lua` / `treesitter_context_cfg.lua` | 对应插件的 setup |
 
@@ -81,8 +80,8 @@ doc/                     专题文档
 | folke/lazydev.nvim | lua_ls 的 nvim API 类型 |
 | danymat/neogen | 生成注释文档 |
 | MeanderingProgrammer/render-markdown.nvim | Markdown 渲染（标题/列表/表格/代码块/引用等） |
-| zhangwwpeng/pi-agent.nvim | AI agent 浮窗 |
-| coder/claudecode.nvim | Claude Code 集成（和 pi 二选一） |
+| zhangwwpeng/pi-agent.nvim | omp Chatbox |
+| coder/claudecode.nvim | Claude Code 集成 |
 | zbirenbaum/copilot.lua, milanglacier/minuet-ai.nvim, cursortab/cursortab.nvim | AI 补全（按需启用） |
 
 内置可选包：`nohlsearch`、`nvim.undotree`。
@@ -161,9 +160,11 @@ doc/                     专题文档
 | i/s | `<C-;>` | snippet 展开 / 下一个占位符 |
 | i | `<C-f>` | 接受 copilot / minuet 的 ghost text，都没有时右移一格 |
 | n | `<Tab>` | 接受 cursortab 建议 |
-| n/t | `<C-;>` | 打开 / 关闭正在运行的 agent 浮窗（pi 或 claude） |
-| x | `<C-;>` | 把选区发给正在运行的 agent |
-| agent 浮窗 `n` | `<C-d>` / `<C-u>` / `<C-c>` | 向 pi / claude 终端发送整页向下 / 向上翻页 / Esc 中断当前回复 |
+| n/t | `<C-;>` | 切换 Chatbox |
+| x | `<C-;>` | 将选区位置加入 Chatbox |
+| n/t | `<leader>ac` | 启动或切换 Claude Code |
+| x | `<leader>as` | 向 Claude Code 发送选区 |
+| agent 浮窗 `n` | `<C-d>` / `<C-u>` / `<C-c>` | 向 claude 终端发送整页向下 / 向上翻页 / Esc 中断当前回复 |
 | x | `A` / `H`，n `M` | ai_select 提问 / 快速提问 / 进结果窗（"enable ai" 后生效；`A` 只在 `v`/`V` 下提问，块 visual 下仍是原生块尾追加；浮窗内 `q`/`<Esc>`/`y`/`r`） |
 
 ### 目录 buffer（filetype=directory）
@@ -188,7 +189,7 @@ doc/                     专题文档
 
 ## 命令面板（`<C-p>`）
 
-save session / load session / last session / session open dir / restart / piagent start / claude start（两者二选一）/ omp external / enable ai / grep（GrugFar）/ mini diff（overlay）/ change pwd to cwd / pi diff / pi diff rollback / update all plugin / delete plugin。
+save session / load session / last session / session open dir / restart / chatbox toggle / chatbox abort / claude start / enable ai / grep（GrugFar）/ mini diff（overlay）/ change pwd to cwd / update all plugin / delete plugin。
 
 退出时若打开了 ≥3 个文件 buffer，会自动按 cwd 保存 session 到 `stdpath("state")/sessions/`。
 
@@ -237,7 +238,7 @@ Treesitter parser 用 `scripts/treesitter_install.sh` 安装到 `~/.local/share/
 只在 `vim.g.neovide` 时生效：`<D-s>/<D-c>/<D-v>` 系统快捷键、`<C-+>`/`<C-_>` 缩放、关闭动画、浮窗模糊阴影、Option 当 Meta、`DirChanged` 时同步 `$PWD`。
 字体在 `~/.config/neovide/config.toml` 配，不要在 init.lua 里设 `guifont`。
 
-浮窗透明度唯一来源是 `vim.g.float_win_blend`（init.lua），blink / ui2 / pi-agent / claude 浮窗各自读取。
+浮窗透明度唯一来源是 `vim.g.float_win_blend`（init.lua），blink / ui2 / claude 浮窗各自读取。
 
 ## 文档
 
