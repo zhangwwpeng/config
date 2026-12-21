@@ -4,7 +4,6 @@
 --   treesitter 高亮 + 折叠   本模块（stop + foldmethod=manual）、code_treesitter.lua
 --   缩进线                   indent.lua
 --   treesitter-context      treesitter_context_cfg.lua
---   markdown 代码块背景       markdown_hlcode.lua
 --   保存时 lint（含 typos）   code_lint.lua
 --   AI 补全                  ai.lua（copilot / cursortab / minuet）
 -- 原因 "filetype"：filetype 或扩展名命中 M.config.filetypes / M.config.extensions

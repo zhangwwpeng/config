@@ -14,8 +14,11 @@ function M.setup()
         -- When separator is set, the context will only show up when there are at least 2 lines above cursorline.
         separator = nil,
         zindex = 20, -- The Z-index of the context window
-        on_attach = function(buf) -- 大文件 / 特殊 filetype 不挂（见 bigfile.lua）
-            return vim.b[buf].bigfile == nil
+        on_attach = function(buf) -- 大文件 / 特殊 filetype 不挂（见 bigfile.lua）；markdown 排除以免悬浮原始 # 标题
+            if vim.b[buf].bigfile ~= nil then
+                return false
+            end
+            return vim.bo[buf].filetype ~= "markdown"
         end,
     })
 end

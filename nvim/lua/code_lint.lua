@@ -145,7 +145,7 @@ function M.setup()
     -- NOTE: nvim-lint's built-in rumdl def
     --   * parses stderr, but rumdl >= 0.3 prints the JSON report on stdout
     --   * uses `--output json` (relying on clap prefix matching)
-    -- Also disable MD013 (line-length) here instead of using a rumdl.toml.
+    -- Also disable MD013 (line-length) and set MD007.indent = 4 here instead of using a rumdl.toml.
     lint.linters.rumdl = vim.tbl_deep_extend("force", lint.linters.rumdl, {
         stream = "stdout",
         args = {
@@ -158,6 +158,8 @@ function M.setup()
             "json",
             "--disable",
             "MD013",
+            "--config",
+            "MD007.indent = 4",
             "-",
         },
     })

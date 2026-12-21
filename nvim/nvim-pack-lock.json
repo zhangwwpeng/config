@@ -50,6 +50,10 @@
       "rev": "92385df93f81a0934e50c03615865041bc074b28",
       "src": "https://github.com/nvim-mini/mini.diff"
     },
+    "mini.icons": {
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
     "minuet-ai.nvim": {
       "rev": "3f925afd14575322af5ac48eb3039e294d153807",
       "src": "https://github.com/milanglacier/minuet-ai.nvim"
@@ -66,10 +70,6 @@
       "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
-    "obsidian.nvim": {
-      "rev": "7d908e64923d0dfe4deb4b434860b50de40ae48d",
-      "src": "https://github.com/obsidian-nvim/obsidian.nvim"
-    },
     "pi-agent.nvim": {
       "rev": "20c2b8a",
       "src": "https://github.com/zhangwwpeng/pi-agent.nvim"
@@ -77,6 +77,10 @@
     "refer.nvim": {
       "rev": "4561a68ab89484620ea7c6e8831795131d05151f",
       "src": "https://github.com/juniorsundar/refer.nvim"
+    },
+    "render-markdown.nvim": {
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
+      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     }
   }
 }

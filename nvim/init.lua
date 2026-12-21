@@ -211,12 +211,13 @@ vim.schedule(function()
         "https://github.com/nvim-mini/mini.diff",
         "https://github.com/milanglacier/minuet-ai.nvim",
         "https://github.com/cursortab/cursortab.nvim",
-        "https://github.com/obsidian-nvim/obsidian.nvim",
         "https://github.com/nvim-treesitter/nvim-treesitter-context",
         "https://github.com/zbirenbaum/copilot.lua",
         "https://github.com/DNLHC/glance.nvim",
         "https://github.com/MagicDuck/grug-far.nvim",
         "https://github.com/danymat/neogen",
+        "https://github.com/nvim-mini/mini.icons",
+        "https://github.com/MeanderingProgrammer/render-markdown.nvim",
     })
     require("bigfile").setup() -- 最先加载：后面模块的 FileType 回调要能看到 vim.b.bigfile
     require("grep")
@@ -249,8 +250,10 @@ vim.schedule(function()
     require("flash_cfg")
     require("keymaps")
     require("ui").setup()
-    require("markdown_hlcode").setup()
-    require("obsidian_cfg").setup()
+    pcall(function()
+        require("mini.icons").setup()
+    end)
+    require("render_markdown_cfg").setup()
     require("treesitter_context_cfg").setup()
     require("neogen").setup()
 end)

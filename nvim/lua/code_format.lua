@@ -144,7 +144,7 @@ function M.setup()
                 append_args = { "--indent-type", "Spaces" },
             },
             rumdl = {
-                append_args = { "--disable", "MD013" },
+                append_args = { "--disable", "MD013", "--config", "MD007.indent = 4" },
             },
             -- Use the project's own ruff (matches its pinned version); when the
             -- project has no ruff config, format at 100 columns instead of 88.

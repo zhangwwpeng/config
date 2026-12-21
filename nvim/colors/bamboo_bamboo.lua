@@ -123,8 +123,24 @@ local hl = vim.tbl_deep_extend("force", {
     -- ["@constructor"] = { fg = pal.test },
     ["@module.builtin"] = { fg = pal.fg },
     ["@property"] = { link = "@variable.member" },
-    ["@spell"] = { link = "Comment" },
-    ["@nospell"] = { link = "Comment" },
+    -- Neovim 0.13 的 markdown 查询把正文标 (inline) @spell、行内代码/URL 标 @nospell；
+    -- 链到 Comment（灰 + 斜体）会把整篇正文染灰，这里保持空表即 Neovim 默认。
+    ["@spell"] = {},
+    ["@nospell"] = {},
+    -- Markdown 正文语义：主题原本未定义，落回默认裸色，补一层才和标题/代码拉开层次。
+    ["@markup.strong"] = { fg = "#409cdc", bold = true },
+    ["@markup.italic"] = { fg = pal.fg, italic = true },
+    ["@markup.strikethrough"] = { fg = pal.fg_dim, strikethrough = true },
+    ["@markup.raw"] = { fg = "#68baae", bg = "NONE" },
+    -- 显式分离块级代码：避免缩进代码块/未渲染态围栏代码继承行内代码样式。
+    ["@markup.raw.block"] = { fg = pal.fg, bg = "NONE" },
+    -- 仅 Markdown 窗口通过 winhighlight 映射 Normal/NormalNC 到此组，不改全局 Normal。
+    RenderMarkdownBody = { fg = pal.fg, bg = pal.bg },
+    ["@markup.link"] = { fg = pal.aqua },
+    ["@markup.link.label"] = { fg = pal.aqua, underline = true },
+    ["@markup.link.url"] = { fg = pal.muted_aqua, underline = true },
+    ["@markup.quote"] = { fg = pal.fg_dim, italic = true },
+    ["@markup.list"] = { fg = pal.orange },
     ["@constructor.lua"] = { link = "Delimiter" },
     ["@constructor.python"] = { link = "Function" },
     ["@constructor.systemverilog"] = { fg = pal.orange },

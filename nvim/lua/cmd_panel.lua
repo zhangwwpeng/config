@@ -198,13 +198,6 @@ function session.setup()
         end,
     })
     M.registry_cmd({
-        cmd_name = "markdown fmt",
-        desc = "enable markdown fmt",
-        cmd = function()
-            require("markdown_tabfmt").setup()
-        end,
-    })
-    M.registry_cmd({
         cmd_name = "mini diff",
         desc = "mini diff toggle overlay",
         cmd = function()

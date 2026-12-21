@@ -54,8 +54,7 @@ doc/                     专题文档
 | `dir.lua` | 内置目录浏览（filetype=directory）的增删改复制、隐藏文件开关、大小/mtime 虚拟文本 |
 | `indent.lua` | 自写缩进线（FFI 调 nvim 内部函数，nvim 升级后若崩溃优先查这里） |
 | `imselect.lua` | macOS 输入法自动切换（依赖 `im-select`，没装则自动禁用） |
-| `markdown_hlcode.lua` | markdown 代码块背景高亮 |
-| `markdown_tabfmt.lua` | markdown 表格自动对齐（命令面板 "markdown fmt" 开关，`:Mtm`） |
+| `render_markdown_cfg.lua` | render-markdown.nvim 配置（标题/列表/表格/代码块/引用/链接，纯 Unicode 图标） |
 | `remote_open.lua` | 终端里 `vim file` 转发到父实例时的打开策略（复用普通窗口，不抢焦点） |
 | `ai.lua` | copilot / minuet / cursortab（命令面板 "enable ai" 后才加载） |
 | `ai_select.lua` | 选区 → OpenAI 兼容接口流式解释（同上，"enable ai" 后才加载） |
@@ -63,7 +62,7 @@ doc/                     专题文档
 | `pi_agent_cfg.lua` / `pi_diff.lua` | pi-agent 浮窗 + 每轮 rsync 快照 / codediff 对比 / 回滚 |
 | `omp_external.lua` | `:OmpExternal` / 命令面板 "omp external"：只起 pi-agent socket，生成 `/tmp/omp-nvim-*.sh` 并复制命令；在别的 kitty 里跑，omp 仍能调 `nvim_get_qflist` / `nvim_get_diagnostics` |
 | `claude_cfg.lua` | claudecode.nvim 配置 + 自写的全屏浮窗终端 provider（不依赖 snacks）；diff 开在新 tab，不被浮窗盖住 |
-| `flash_cfg.lua` / `glance_cfg.lua` / `grug_far_cfg.lua` / `obsidian_cfg.lua` / `treesitter_context_cfg.lua` | 对应插件的 setup |
+| `flash_cfg.lua` / `glance_cfg.lua` / `grug_far_cfg.lua` / `treesitter_context_cfg.lua` | 对应插件的 setup |
 
 ## 插件
 
@@ -81,7 +80,7 @@ doc/                     专题文档
 | nvim-treesitter/nvim-treesitter-context | 顶部上下文 |
 | folke/lazydev.nvim | lua_ls 的 nvim API 类型 |
 | danymat/neogen | 生成注释文档 |
-| obsidian-nvim/obsidian.nvim | Obsidian 笔记（vault：`~/vaults/obsidian/doc`） |
+| MeanderingProgrammer/render-markdown.nvim | Markdown 渲染（标题/列表/表格/代码块/引用等） |
 | zhangwwpeng/pi-agent.nvim | AI agent 浮窗 |
 | coder/claudecode.nvim | Claude Code 集成（和 pi 二选一） |
 | zbirenbaum/copilot.lua, milanglacier/minuet-ai.nvim, cursortab/cursortab.nvim | AI 补全（按需启用） |
@@ -189,7 +188,7 @@ doc/                     专题文档
 
 ## 命令面板（`<C-p>`）
 
-save session / load session / last session / session open dir / restart / piagent start / claude start（两者二选一）/ omp external / enable ai / grep（GrugFar）/ markdown fmt / mini diff（overlay）/ change pwd to cwd / pi diff / pi diff rollback / update all plugin / delete plugin。
+save session / load session / last session / session open dir / restart / piagent start / claude start（两者二选一）/ omp external / enable ai / grep（GrugFar）/ mini diff（overlay）/ change pwd to cwd / pi diff / pi diff rollback / update all plugin / delete plugin。
 
 退出时若打开了 ≥3 个文件 buffer，会自动按 cwd 保存 session 到 `stdpath("state")/sessions/`。
 
