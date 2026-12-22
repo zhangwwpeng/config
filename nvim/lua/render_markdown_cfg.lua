@@ -265,9 +265,11 @@ function M.setup(opts)
     pcall(vim.treesitter.language.register, "markdown", "pi-chatbox")
     require("render-markdown").setup({
         file_types = { "markdown", "pi-chatbox" },
-        -- 除默认 n/c/t 外，visual/visual-line 也保持渲染，避免选中文本时表格/标题等
-        -- 突然退回原始 Markdown 造成布局跳动。
-        render_modes = { "n", "c", "t", "v", "V" },
+        -- 除默认 n/c/t 外：
+        -- v/V：选中文本时表格/标题等不退回原始 Markdown，避免布局跳动；
+        -- i：chatbox 输入时焦点在 compose buffer，会话 buffer 不在当前窗口，
+        --    render-markdown 会按全局 insert 模式判定而不渲染，必须显式包含 i。
+        render_modes = { "n", "c", "t", "v", "V", "i" },
         -- anti_conceal 关闭：光标所在行不再整段退回原始 Markdown
         anti_conceal = { enabled = false },
         -- 渲染态 conceallevel=3，且 concealcursor=nc：Normal 浏览时光标行也不露出 ** / []()
