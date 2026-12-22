@@ -262,6 +262,7 @@ function M.setup(opts)
         end
     end
     local divider = require("markdown_heading_divider")
+    pcall(vim.treesitter.language.register, "markdown", "pi-chatbox")
     require("render-markdown").setup({
         file_types = { "markdown", "pi-chatbox" },
         -- 除默认 n/c/t 外，visual/visual-line 也保持渲染，避免选中文本时表格/标题等
@@ -325,6 +326,41 @@ function M.setup(opts)
         },
         callout = callouts,
         latex = { enabled = false }, -- 本机没有 utftex / latex2text，别去转换
+        overrides = {
+            filetype = {
+                ["pi-chatbox"] = {
+                    heading = {
+                        sign = false,
+                        icons = { " ", " ", " ", " ", " ", " " },
+                        position = "overlay",
+                        width = "block",
+                        border = false,
+                        left_pad = 0,
+                        right_pad = 1,
+                    },
+                    code = {
+                        sign = false,
+                        width = "block",
+                        border = "hide",
+                        position = "right",
+                        language_icon = true,
+                        language_name = true,
+                        language_pad = 1,
+                        left_pad = 1,
+                        right_pad = 2,
+                        min_width = 20,
+                    },
+                    sign = { enabled = false },
+                    pipe_table = {
+                        enabled = true,
+                        preset = "round",
+                        cell = "padded",
+                        wrap = true,
+                        grid = true,
+                    },
+                },
+            },
+        },
         on = {
             render = function(ctx)
                 require("markdown_heading_divider").render(ctx.buf, ctx.win)
@@ -343,6 +379,14 @@ function M.setup(opts)
         end
     end
     apply_highlights()
+    local ok_mgr, rm_mgr = pcall(require, "render-markdown.core.manager")
+    if ok_mgr then
+        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+            if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "pi-chatbox" then
+                pcall(rm_mgr.attach, buf)
+            end
+        end
+    end
     vim.api.nvim_create_autocmd("ColorScheme", {
         group = vim.api.nvim_create_augroup("RenderMarkdownCfg", { clear = true }),
         callback = apply_highlights,
