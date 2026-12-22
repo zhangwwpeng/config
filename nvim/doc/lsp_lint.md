@@ -163,7 +163,7 @@ Queries 目录：`queries/<lang>/`
 | toml | `tree-sitter-grammars/tree-sitter-toml` |
 | make | `tree-sitter-grammars/tree-sitter-make` |
 | tcl | `tree-sitter-grammars/tree-sitter-tcl` |
-| systemverilog | `gmlarumbe/tree-sitter-systemverilog` |
+| systemverilog | `zhangwwpeng/tree-sitter-systemverilog`（Makefile O3 + 状态表压缩） |
 
 安装：
 

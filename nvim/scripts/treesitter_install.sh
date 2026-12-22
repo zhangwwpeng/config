@@ -30,6 +30,24 @@ build_parser() {
     install -m 0644 "$output" "${target}/${name}.so"
 }
 
+build_systemverilog() {
+    local repository="$1"
+    local ref="${2-}"
+    local source_dir="${tmpdir}/systemverilog"
+    local clone_args=(--depth 1)
+
+    if [[ -n "$ref" ]]; then
+        clone_args+=(--branch "$ref")
+    fi
+
+    git clone "${clone_args[@]}" "$repository" "$source_dir"
+    (
+        cd "$source_dir"
+        make build/systemverilog.so
+    )
+    install -m 0644 "${source_dir}/build/systemverilog.so" "${target}/systemverilog.so"
+}
+
 # Python stays pinned because newer parser versions have incompatible queries.
 build_parser python https://github.com/tree-sitter/tree-sitter-python v0.25.0
 build_parser bash https://github.com/tree-sitter/tree-sitter-bash
@@ -37,6 +55,6 @@ build_parser json https://github.com/tree-sitter/tree-sitter-json
 build_parser yaml https://github.com/tree-sitter-grammars/tree-sitter-yaml
 build_parser toml https://github.com/tree-sitter-grammars/tree-sitter-toml
 build_parser tcl https://github.com/tree-sitter-grammars/tree-sitter-tcl
-build_parser systemverilog https://github.com/gmlarumbe/tree-sitter-systemverilog
+build_systemverilog https://github.com/zhangwwpeng/tree-sitter-systemverilog
 build_parser make https://github.com/tree-sitter-grammars/tree-sitter-make
 
