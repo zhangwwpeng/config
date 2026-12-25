@@ -16,6 +16,7 @@
 | `git/` | `~/.config/git` | 全局 git 忽略规则（`.ai-work/`、本地私有 md） |
 | `agy/` | `~/.gemini/antigravity-cli/`、`~/.gemini/config/` | Antigravity CLI 设置、终端标题脚本、Stop 通知 hook 与 MCP 配置 |
 | `omp/` | `~/.omp/agent/` | omp 模型/provider、MCP 配置、主题与扩展 |
+| `maki/` | `~/.config/maki/` | maki 全局规则、init.lua、provider/权限配置、自定义 Lua 工具与主题 |
 | `rime/` | `~/Library/Rime`（补丁层） | 万象拼音：微软双拼主方案、置顶词、候选窗外观，配安装/升级脚本 |
 
 `karabiner/automatic_backups/` 是历史备份，不参与日常配置审计。`nvim/queries/` 是随 Tree-sitter parser 配套的 query，原则上按上游版本整体更新。
@@ -31,6 +32,7 @@ make nvim       # 只同步单个目录（bettercmdtab/git/karabiner/kitty/neovi
 make dotfiles   # 只同步 .common_sh/.zshrc/.bashrc
 make agy        # 只同步 Antigravity CLI 设置、标题脚本和 Stop hook
 make omp        # 只同步 omp 模型/provider、主题和扩展
+make maki       # 只同步 maki 配置、自定义 Lua 工具与主题
 make rime       # 安装/重装 万象拼音（联网下载，旧 ~/Library/Rime 整体备份）
 make rime-update # 升级万象拼音，保留用户词库与自造词
 make rime-model # 只补万象的语法模型（约 390 MB）
@@ -38,7 +40,7 @@ make launchers  # 生成 ~/Applications 的「New Kitty」「New Neovide」小 a
 make -n install # 预览命令
 ```
 
-部署是 `rsync --delete` 复制（不是符号链接），以仓库为准：目标目录里仓库没有的文件会被删除（`.git`、缓存等已排除）。`agy/`、`omp/` 只覆盖设置文件及其子目录，不会碰会话、历史、数据库和日志。不做备份，回滚请用 git。完整步骤、路径映射和故障排查见 [DEPLOY.md](DEPLOY.md)。
+部署是 `rsync --delete` 复制（不是符号链接），以仓库为准：目标目录里仓库没有的文件会被删除（`.git`、缓存等已排除）。`agy/`、`omp/`、`maki/` 只覆盖设置文件及其子目录，不会碰会话、历史、数据库、锁文件和日志。不做备份，回滚请用 git。完整步骤、路径映射和故障排查见 [DEPLOY.md](DEPLOY.md)。
 
 ## 关键依赖
 

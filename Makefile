@@ -3,6 +3,8 @@ CONFIG_DIRS := bettercmdtab git karabiner kitty neovide nvim sketchybar
 DOTFILES    := .common_sh .zshrc .bashrc
 AGY_FILES    := settings.json
 OMP_FILES    := config.yml models.yml
+MAKI_FILES_644 := AGENTS.md init.lua mcp.toml plugin.toml providers.toml
+MAKI_FILES_600 := pack-lock.json permissions.toml
 BIN_DIR := $(HOME)/.local/bin
 
 RSYNC := rsync -a --delete \
@@ -10,9 +12,9 @@ RSYNC := rsync -a --delete \
 	--exclude .venv/ --exclude .ruff_cache/ --exclude .rumdl_cache/ \
 	--exclude __pycache__/ --exclude '*.pyc' --exclude node_modules/
 
-.PHONY: install config dotfiles agy omp bin rime rime-update rime-deploy rime-model rime-check launchers $(CONFIG_DIRS)
+.PHONY: install config dotfiles agy omp maki bin rime rime-update rime-deploy rime-model rime-check launchers $(CONFIG_DIRS)
 
-install: config dotfiles agy omp bin
+install: config dotfiles agy omp maki bin
 
 config: $(CONFIG_DIRS)
 
@@ -37,7 +39,15 @@ omp:
 	@for f in $(OMP_FILES); do install -m 0600 omp/$$f $(HOME)/.omp/agent/$$f && echo "omp/$$f -> $(HOME)/.omp/agent/$$f"; done
 	install -m 0644 omp/mcp.json $(HOME)/.omp/agent/mcp.json
 	$(RSYNC) omp/themes/ $(HOME)/.omp/agent/themes/
-	$(RSYNC) omp/extensions/ $(HOME)/.omp/agent/extensions/
+	$(RSYNC) --exclude herdr-omp-agent-state.ts omp/extensions/ $(HOME)/.omp/agent/extensions/
+
+# maki 配置、自定义 Lua 工具与主题
+maki:
+	@mkdir -p $(HOME)/.config/maki/lua $(HOME)/.config/maki/themes
+	@for f in $(MAKI_FILES_644); do install -m 0644 maki/$$f $(HOME)/.config/maki/$$f && echo "maki/$$f -> $(HOME)/.config/maki/$$f"; done
+	@for f in $(MAKI_FILES_600); do install -m 0600 maki/$$f $(HOME)/.config/maki/$$f && echo "maki/$$f -> $(HOME)/.config/maki/$$f"; done
+	$(RSYNC) maki/lua/ $(HOME)/.config/maki/lua/
+	$(RSYNC) maki/themes/ $(HOME)/.config/maki/themes/
 
 # ~/.local/bin 下的个人脚本
 bin:

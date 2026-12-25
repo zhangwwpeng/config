@@ -1,7 +1,11 @@
 {
   "mcpServers": {
-    "magpie": {
-      "serverUrl": "http://127.0.0.1:3425/mcp/magpie/hub/agy"
+    "plannotator-inbox": {
+      "command": "/Users/wpzhang/.local/bin/plannotator",
+      "args": [
+        "inbox",
+        "mcp"
+      ]
     }
   }
 }

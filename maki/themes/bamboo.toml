@@ -1,0 +1,191 @@
+# bamboo — port of bamboo.nvim (vulgaris) to maki.
+# Palette: ribru17/bamboo.nvim lua/bamboo/palette.lua (vulgaris variant).
+
+"comment"                     = { fg = "comment" }
+"comment.block"               = { fg = "comment" }
+"comment.block.documentation" = { fg = "comment_lighter" }
+"comment.line"                = { fg = "comment" }
+"comment.line.documentation"  = { fg = "comment_lighter" }
+
+"constant"                    = { fg = "orange" }
+"constant.builtin"            = { fg = "orange" }
+"constant.builtin.boolean"    = { fg = "orange" }
+"constant.character"          = { fg = "green" }
+"constant.character.escape"   = { fg = "coral" }
+"constant.macro"              = { fg = "bright_purple" }
+"constant.numeric"            = { fg = "orange" }
+"constructor"                 = { fg = "yellow", modifiers = ["bold"] }
+
+"error"                       = { fg = "red" }
+"warning"                     = { fg = "yellow" }
+"info"                        = { fg = "cyan" }
+"hint"                        = { fg = "light_grey" }
+
+"diff.delta"                  = { fg = "yellow" }
+"diff.minus"                  = { fg = "red" }
+"diff.plus"                   = { fg = "green" }
+
+"function"                    = { fg = "blue" }
+"function.builtin"            = { fg = "orange" }
+"function.call"               = { fg = "blue" }
+"function.macro"              = { fg = "bright_purple" }
+"function.method"             = { fg = "blue" }
+
+"keyword"                     = { fg = "purple" }
+"keyword.control.conditional" = { fg = "purple" }
+"keyword.control.exception"   = { fg = "purple" }
+"keyword.control.import"      = { fg = "purple" }
+"keyword.control.repeat"      = { fg = "purple" }
+"keyword.directive"           = { fg = "purple" }
+"keyword.function"            = { fg = "purple" }
+"keyword.operator"            = { fg = "light_purple" }
+"keyword.return"              = { fg = "purple" }
+"keyword.storage"             = { fg = "purple" }
+"keyword.storage.modifier"    = { fg = "purple" }
+"keyword.storage.type"        = { fg = "yellow", modifiers = ["italic"] }
+
+"label"                       = { fg = "red", modifiers = ["bold"] }
+"attribute"                   = { fg = "cyan" }
+"namespace"                   = { fg = "light_blue" }
+"annotation"                  = { fg = "foreground" }
+
+"markup.bold"                 = { fg = "orange", modifiers = ["bold"] }
+"markup.heading"              = { fg = "orange", modifiers = ["bold"] }
+"markup.italic"               = { fg = "orange", modifiers = ["italic"] }
+"markup.link.text"            = { fg = "blue", modifiers = ["underlined"] }
+"markup.link.url"             = { fg = "cyan", modifiers = ["underlined", "italic"] }
+"markup.list"                 = { fg = "red" }
+"markup.quote"                = { fg = "light_grey", modifiers = ["italic"] }
+"markup.raw"                  = { fg = "green" }
+"markup.strikethrough"        = { fg = "orange", modifiers = ["crossed_out"] }
+
+"punctuation"                 = { fg = "foreground" }
+"punctuation.bracket"         = { fg = "light_grey" }
+"punctuation.delimiter"       = { fg = "light_grey" }
+"punctuation.special"         = { fg = "red" }
+
+"special"                     = { fg = "red" }
+
+"string"                      = { fg = "green" }
+"string.regexp"               = { fg = "orange" }
+"string.special"              = { fg = "red" }
+"string.symbol"               = { fg = "cyan" }
+
+"tag"                         = { fg = "purple" }
+"tag.attribute"               = { fg = "cyan" }
+"tag.delimiter"               = { fg = "light_grey" }
+
+"type"                        = { fg = "yellow" }
+"type.builtin"                = { fg = "yellow" }
+"type.enum.variant"           = { fg = "orange" }
+
+"variable"                    = { fg = "foreground" }
+"variable.builtin"            = { fg = "red" }
+"variable.other"              = { fg = "foreground" }
+"variable.other.member"       = { fg = "cyan" }
+"variable.parameter"          = { fg = "coral", modifiers = ["italic"] }
+
+[palette]
+background            = "#252623"
+background_2          = "#1c1e1b"
+foreground            = "#f1e9d2"
+contrast              = "#111210"
+inverse               = "#ffffff"
+comment               = "#8d7f60"
+comment_lighter       = "#a99771"
+bg1                   = "#2f312c"
+bg2                   = "#383b35"
+bg3                   = "#3a3d37"
+bg_blue               = "#68aee8"
+bg_yellow             = "#e2c792"
+current_line          = "#2f312c"
+selection             = "#3a3d37"
+purple                = "#aaaaff"
+bright_purple         = "#df73ff"
+light_purple          = "#c5c2ee"
+green                 = "#8fb573"
+orange                = "#ff9966"
+blue                  = "#57a5e5"
+light_blue            = "#96c7ef"
+yellow                = "#dbb651"
+cyan                  = "#70c2be"
+red                   = "#e75a7c"
+coral                 = "#f08080"
+grey                  = "#5b5e5a"
+light_grey            = "#838781"
+diff_add              = "#40531b"
+diff_add_emphasis     = "#5d6d3d"
+diff_delete           = "#893f45"
+diff_delete_emphasis  = "#9b5c61"
+diff_change           = "#2a3a57"
+diff_text             = "#3a4a67"
+mode_build            = "#70c2be"
+mode_plan             = "#aaaaff"
+mode_bash             = "#8fb573"
+
+[ui]
+user                = { fg = "green" }
+user_text           = { fg = "foreground" }
+user_bg             = { bg = "bg1" }
+assistant           = { fg = "foreground" }
+assistant_prefix    = { fg = "purple" }
+thinking            = { fg = "light_grey", modifiers = ["italic"] }
+tool_bg             = { bg = "background_2" }
+tool                = { fg = "foreground" }
+tool_path           = { fg = "yellow" }
+tool_annotation     = { fg = "light_grey" }
+tool_prefix         = { fg = "foreground", modifiers = ["bold"] }
+tool_success        = { fg = "green" }
+tool_error          = { fg = "red" }
+tool_dim            = { fg = "grey" }
+error               = { fg = "red", modifiers = ["bold"] }
+status_dim          = { fg = "grey" }
+bold                = { fg = "orange", modifiers = ["bold"] }
+italic              = { modifiers = ["italic"] }
+bold_italic         = { fg = "orange", modifiers = ["bold", "italic"] }
+inline_code         = { fg = "green" }
+code_gutter         = { fg = "grey" }
+strikethrough       = { fg = "grey", modifiers = ["crossed_out"] }
+heading             = { fg = "orange", modifiers = ["bold"] }
+list_marker         = { fg = "red" }
+horizontal_rule     = { fg = "grey" }
+plan_rule           = { fg = "purple", modifiers = ["bold"] }
+table_border        = { fg = "grey" }
+diff_old            = { bg = "diff_delete" }
+diff_new            = { bg = "diff_add" }
+diff_old_emphasis   = { bg = "diff_delete_emphasis" }
+diff_new_emphasis   = { bg = "diff_add_emphasis" }
+diff_line_nr        = { fg = "light_grey" }
+todo_completed      = { fg = "green" }
+todo_in_progress    = { fg = "yellow" }
+todo_pending        = { fg = "light_grey" }
+todo_cancelled      = { fg = "red", modifiers = ["crossed_out"] }
+item                = { fg = "cyan" }
+item_desc           = { fg = "grey" }
+item_selected       = { fg = "background", bg = "green" }
+item_match          = { fg = "yellow", modifiers = ["bold"] }
+item_match_selected = { fg = "background", bg = "yellow", modifiers = ["bold"] }
+accent              = { fg = "green" }
+active              = { fg = "green" }
+panel_border        = { fg = "purple" }
+panel_title         = { fg = "purple", modifiers = ["bold"] }
+cursor              = { fg = "background", bg = "foreground" }
+input_border        = { fg = "grey" }
+keybind_key         = { fg = "cyan", modifiers = ["bold"] }
+keybind_desc        = { fg = "foreground" }
+keybind_section     = { fg = "purple", modifiers = ["bold"] }
+queue               = { fg = "purple" }
+plan_path           = { fg = "yellow", modifiers = ["bold"] }
+status_notice       = { fg = "yellow" }
+status_retry_error  = { fg = "red" }
+status_retry_info   = { fg = "light_grey" }
+input_placeholder   = { fg = "grey" }
+queue_delete        = { fg = "red", modifiers = ["bold"] }
+timestamp           = { fg = "grey" }
+spinner             = { fg = "yellow" }
+index_section       = { fg = "yellow", modifiers = ["bold"] }
+index_line_nr       = { fg = "grey" }
+index_keyword       = { fg = "purple" }
+shell_prefix        = { fg = "green", modifiers = ["bold"] }
+progress_bar        = { fg = "green" }
+scrollbar_thumb     = { fg = "grey", bg = "background" }

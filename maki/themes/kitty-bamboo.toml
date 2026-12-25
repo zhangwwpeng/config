@@ -1,0 +1,182 @@
+# kitty-bamboo — port of OMP kitty-bamboo.json to maki.
+
+"comment"                     = { fg = "muted" }
+"comment.block"               = { fg = "muted" }
+"comment.block.documentation" = { fg = "muted" }
+"comment.line"                = { fg = "muted" }
+"comment.line.documentation"  = { fg = "muted" }
+
+"constant"                    = { fg = "yellow" }
+"constant.builtin"            = { fg = "yellow" }
+"constant.builtin.boolean"    = { fg = "yellow" }
+"constant.character"          = { fg = "green" }
+"constant.character.escape"   = { fg = "cyan" }
+"constant.macro"              = { fg = "magenta" }
+"constant.numeric"            = { fg = "yellow" }
+"constructor"                 = { fg = "cyan", modifiers = ["bold"] }
+
+"error"                       = { fg = "red" }
+"warning"                     = { fg = "yellow" }
+"info"                        = { fg = "cyan" }
+"hint"                        = { fg = "muted" }
+
+"diff.delta"                  = { fg = "yellow" }
+"diff.minus"                  = { fg = "red" }
+"diff.plus"                   = { fg = "green" }
+
+"function"                    = { fg = "blue" }
+"function.builtin"            = { fg = "blue" }
+"function.call"               = { fg = "blue" }
+"function.macro"              = { fg = "magenta" }
+"function.method"             = { fg = "blue" }
+
+"keyword"                     = { fg = "magenta" }
+"keyword.control.conditional" = { fg = "magenta" }
+"keyword.control.exception"   = { fg = "magenta" }
+"keyword.control.import"      = { fg = "magenta" }
+"keyword.control.repeat"      = { fg = "magenta" }
+"keyword.directive"           = { fg = "magenta" }
+"keyword.function"            = { fg = "magenta" }
+"keyword.operator"            = { fg = "yellow" }
+"keyword.return"              = { fg = "magenta" }
+"keyword.storage"             = { fg = "magenta" }
+"keyword.storage.modifier"    = { fg = "magenta" }
+"keyword.storage.type"        = { fg = "cyan", modifiers = ["italic"] }
+
+"label"                       = { fg = "cyan", modifiers = ["bold"] }
+"attribute"                   = { fg = "cyan" }
+"namespace"                   = { fg = "blue" }
+"annotation"                  = { fg = "foreground" }
+
+"markup.bold"                 = { fg = "foreground", modifiers = ["bold"] }
+"markup.heading"              = { fg = "blue", modifiers = ["bold"] }
+"markup.italic"               = { fg = "foreground", modifiers = ["italic"] }
+"markup.link.text"            = { fg = "cyan", modifiers = ["underlined"] }
+"markup.link.url"             = { fg = "dim", modifiers = ["underlined", "italic"] }
+"markup.list"                 = { fg = "muted" }
+"markup.quote"                = { fg = "muted", modifiers = ["italic"] }
+"markup.raw"                  = { fg = "blue" }
+"markup.strikethrough"        = { fg = "dim", modifiers = ["crossed_out"] }
+
+"punctuation"                 = { fg = "muted" }
+"punctuation.bracket"         = { fg = "muted" }
+"punctuation.delimiter"       = { fg = "muted" }
+"punctuation.special"         = { fg = "yellow" }
+
+"special"                     = { fg = "cyan" }
+
+"string"                      = { fg = "green" }
+"string.regexp"               = { fg = "yellow" }
+"string.special"              = { fg = "cyan" }
+"string.symbol"               = { fg = "cyan" }
+
+"tag"                         = { fg = "magenta" }
+"tag.attribute"               = { fg = "cyan" }
+"tag.delimiter"               = { fg = "muted" }
+
+"type"                        = { fg = "cyan" }
+"type.builtin"                = { fg = "cyan" }
+"type.enum.variant"           = { fg = "yellow" }
+
+"variable"                    = { fg = "foreground" }
+"variable.builtin"            = { fg = "magenta" }
+"variable.other"              = { fg = "foreground" }
+"variable.other.member"       = { fg = "code_ink" }
+"variable.parameter"          = { fg = "foreground", modifiers = ["italic"] }
+
+[palette]
+background            = "#232922"
+background_2          = "#1c221b"
+foreground            = "#bdaa86"
+white                 = "#ece1c0"
+contrast              = "#171f17"
+inverse               = "#fff8f0"
+dim                   = "#5a5e5a"
+muted                 = "#8a8570"
+user_bg               = "#2a3129"
+sel_bg                = "#383d37"
+current_line          = "#2a3129"
+selection             = "#383d37"
+cursor_bg             = "#aaaaaa"
+code_ink              = "#cfd8c6"
+code_frame            = "#5c7a55"
+magenta               = "#a09af8"
+green                 = "#81af58"
+yellow                = "#ceba49"
+blue                  = "#409cdc"
+cyan                  = "#68baae"
+red                   = "#dc4f62"
+diff_add              = "#273822"
+diff_add_emphasis     = "#344c2d"
+diff_delete           = "#3a242a"
+diff_delete_emphasis  = "#523039"
+mode_build            = "#68baae"
+mode_plan             = "#a09af8"
+mode_bash             = "#81af58"
+
+[ui]
+user                = { fg = "green" }
+user_text           = { fg = "foreground" }
+user_bg             = { bg = "sel_bg" }
+assistant           = { fg = "foreground" }
+assistant_prefix    = { fg = "cyan" }
+thinking            = { fg = "muted", modifiers = ["italic"] }
+tool_bg             = { bg = "background_2" }
+tool                = { fg = "foreground" }
+tool_path           = { fg = "blue" }
+tool_annotation     = { fg = "muted" }
+tool_prefix         = { fg = "white", modifiers = ["bold"] }
+tool_success        = { fg = "green" }
+tool_error          = { fg = "red" }
+tool_dim            = { fg = "dim" }
+error               = { fg = "red", modifiers = ["bold"] }
+status_dim          = { fg = "dim" }
+bold                = { fg = "foreground", modifiers = ["bold"] }
+italic              = { modifiers = ["italic"] }
+bold_italic         = { fg = "foreground", modifiers = ["bold", "italic"] }
+inline_code         = { fg = "blue" }
+code_gutter         = { fg = "code_frame" }
+strikethrough       = { fg = "dim", modifiers = ["crossed_out"] }
+heading             = { fg = "blue", modifiers = ["bold"] }
+list_marker         = { fg = "muted" }
+horizontal_rule     = { fg = "dim" }
+plan_rule           = { fg = "blue", modifiers = ["bold"] }
+table_border        = { fg = "code_frame" }
+diff_old            = { bg = "diff_delete" }
+diff_new            = { bg = "diff_add" }
+diff_old_emphasis   = { bg = "diff_delete_emphasis" }
+diff_new_emphasis   = { bg = "diff_add_emphasis" }
+diff_line_nr        = { fg = "muted" }
+todo_completed      = { fg = "green" }
+todo_in_progress    = { fg = "yellow" }
+todo_pending        = { fg = "muted" }
+todo_cancelled      = { fg = "red", modifiers = ["crossed_out"] }
+item                = { fg = "foreground" }
+item_desc           = { fg = "muted" }
+item_selected       = { fg = "white", bg = "sel_bg" }
+item_match          = { fg = "blue", modifiers = ["bold"] }
+item_match_selected = { fg = "cyan", bg = "sel_bg", modifiers = ["bold"] }
+accent              = { fg = "blue" }
+active              = { fg = "blue" }
+panel_border        = { fg = "code_frame" }
+panel_title         = { fg = "blue", modifiers = ["bold"] }
+cursor              = { fg = "background", bg = "cursor_bg" }
+input_border        = { fg = "code_frame" }
+keybind_key         = { fg = "cyan", modifiers = ["bold"] }
+keybind_desc        = { fg = "foreground" }
+keybind_section     = { fg = "blue", modifiers = ["bold"] }
+queue               = { fg = "magenta" }
+plan_path           = { fg = "blue", modifiers = ["bold"] }
+status_notice       = { fg = "yellow" }
+status_retry_error  = { fg = "red" }
+status_retry_info   = { fg = "muted" }
+input_placeholder   = { fg = "muted" }
+queue_delete        = { fg = "red", modifiers = ["bold"] }
+timestamp           = { fg = "dim" }
+spinner             = { fg = "blue" }
+index_section       = { fg = "blue", modifiers = ["bold"] }
+index_line_nr       = { fg = "dim" }
+index_keyword       = { fg = "magenta" }
+shell_prefix        = { fg = "cyan", modifiers = ["bold"] }
+progress_bar        = { fg = "cyan" }
+scrollbar_thumb     = { fg = "dim", bg = "background" }

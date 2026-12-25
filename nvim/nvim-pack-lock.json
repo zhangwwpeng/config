@@ -14,6 +14,10 @@
       "rev": "d9ab81b9e21e15f26c6f31bb6b9dae37757a0efe",
       "src": "https://github.com/coder/claudecode.nvim"
     },
+    "codecompanion.nvim": {
+      "rev": "b42a68353ab6824418f13a9c4efeaf001b5c10f2",
+      "src": "https://github.com/olimorris/codecompanion.nvim"
+    },
     "codediff.nvim": {
       "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
       "src": "https://github.com/esmuellert/codediff.nvim"
@@ -73,6 +77,10 @@
     "pi-agent.nvim": {
       "rev": "20c2b8a",
       "src": "https://github.com/zhangwwpeng/pi-agent.nvim"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "refer.nvim": {
       "rev": "4561a68ab89484620ea7c6e8831795131d05151f",

@@ -1,0 +1,146 @@
+[bash]
+allow = [
+    "cd *",
+    "head *",
+    "echo *",
+    "ls *",
+    "cat *",
+    "kitty *",
+    "which *",
+    "waveview *",
+    "printf *",
+    "sed *",
+    "tail *",
+    "grep *",
+    "ps *",
+    "env *",
+    "readlink *",
+    "diff *",
+    "cut *",
+    "find *",
+    "strings *",
+    "maki *",
+    "sort *",
+    "uniq *",
+    "wc *",
+    "du *",
+    "export *",
+    "rm *",
+    "mkdir *",
+    "timeout *",
+    'XDG_CONFIG_HOME=/tmp/wv-test-cfg maki --print "hi" 2>&1',
+    'XDG_CONFIG_HOME=/tmp/wv-test-cfg XDG_STATE_HOME=/tmp/wv-test-state maki --print "hi" 2>&1',
+    "npx *",
+    "jq *",
+    "magpie *",
+    "codex *",
+    "true *",
+    """
+{
+  echo "Review the Maki theme port I wrote (~/.config/maki/themes/kitty-bamboo.toml and ~/.config/maki/init.lua) against the source OMP theme (~/.omp/agent/themes/kitty-bamboo.json) and the existing Maki reference theme (~/.config/maki/themes/bamboo.toml)."
+  echo "Check for: 1) TOML syntax or invalid/missing keys compared to bamboo.toml, 2) palette/color mismatches vs kitty-bamboo.json, 3) contrast/readability issues in TUI, 4) init.lua correctness. Be concise and list concrete findings."
+  echo ""
+  echo "=== ~/.config/maki/init.lua ==="
+  cat ~/.config/maki/init.lua
+  echo ""
+  echo "=== ~/.config/maki/themes/kitty-bamboo.toml ==="
+  cat ~/.config/maki/themes/kitty-bamboo.toml
+  echo ""
+  echo "=== ~/.omp/agent/themes/kitty-bamboo.json (lines 1-101) ==="
+  sed -n '1,101p' ~/.omp/agent/themes/kitty-bamboo.json
+  echo ""
+  echo "=== ~/.config/maki/themes/bamboo.toml (keys only for comparison) ==="
+  cat ~/.config/maki/themes/bamboo.toml
+}""",
+    "ln *",
+    "npm *",
+    "nvim *",
+    """NVIM_LOG_FILE=/tmp/maki-e2e-nvim.log nvim --headless -u NONE -c "set rtp+=." -c "lua require('pi-agent.maki').setup()" -c "lua vim.wait(15000, function() return false end, 100)" -c "qa!"""",
+    "git *",
+    'NVIM_LOG_FILE=/tmp/maki-bridge-test.log nvim --headless -u NONE -c "set rtp+=." -l tests/lua/run.lua',
+    'NVIM_LOG_FILE=/tmp/maki-bridge-verify.log nvim --headless -u NONE -c "set rtp+=." -l tests/lua/run.lua',
+    "neovide *",
+    'NVIM_LOG_FILE=/tmp/maki-bridge-final.log nvim --headless -u NONE -c "set rtp+=." -l tests/lua/run.lua',
+    "cargo *",
+    "rtk *",
+    "~/.cargo/bin/cargo check --tests",
+    "rustc *",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo --version",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/rustc --version",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo check --tests 2>&1",
+    "python3 *",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test 2>&1",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test editor::tests 2>&1",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo clippy --tests 2>&1",
+    "cp *",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test draw_panel_window 2>&1",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test draw_panel_window -- --nocapture 2>&1",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test panel 2>&1",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo build --release",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test",
+    "command *",
+    "wait *",
+    "pgrep *",
+    "nohup *",
+    "swift *",
+    """PANEL_CAPTURE=1 target/debug/neovide --no-fork --frame none --grid 82x17 -- --clean -c 'set laststatus=0 cmdheight=0 noshowmode guifont=Menlo:h14' -c 'hi Normal guibg=#282d39 guifg=#d5dbe5' -c 'call setline(1,"main editor") | vsplit | enew | call setline(1,"another split") | leftabove 22vnew | set ft=directory | call setline(1,["~  src        12:34:59","~  lib        23:59:58"])' -c 'lua vim.defer_fn(function() vim.cmd("qa!") end, 2500)' >/tmp/nv-run.log 2>&1""",
+    """NEOVIDE_MAXIMIZED=false PANEL_CAPTURE=1 target/debug/neovide --no-fork --frame none --grid 82x17 -- --clean -c 'set laststatus=0 cmdheight=0 noshowmode guifont=Menlo:h14' -c 'hi Normal guibg=#282d39 guifg=#d5dbe5' -c 'call setline(1,"main editor") | vsplit | enew | call setline(1,"another split") | leftabove 22vnew | set ft=directory | call setline(1,["~  src        12:34:59","~  lib        23:59:58"])' -c 'lua vim.defer_fn(function() vim.cmd("qa!") end, 2500)'""",
+    """XDG_CONFIG_HOME=/tmp/nv-empty-config PANEL_CAPTURE=1 target/debug/neovide --no-fork --frame none --grid 82x17 -- --clean -c 'set laststatus=0 cmdheight=0 noshowmode guifont=Menlo:h14' -c 'hi Normal guibg=#282d39 guifg=#d5dbe5' -c 'call setline(1,"main editor") | vsplit | enew | call setline(1,"another split") | leftabove 22vnew | set ft=directory | call setline(1,["~  src        12:34:59","~  lib        23:59:58"])' -c 'lua vim.defer_fn(function() vim.cmd("qa!") end, 2500)'""",
+    """XDG_CONFIG_HOME=/tmp/nv-empty-config PANEL_CAPTURE=1 target/debug/neovide --no-fork --frame none --grid 82x17 -- --clean -c 'set laststatus=0 cmdheight=0 noshowmode guifont=Menlo:h14' -c 'hi Normal guibg=#282d39 guifg=#d5dbe5' -c 'call setline(1,"main editor") | vsplit | enew | call setline(1,"another split") | leftabove 22vnew | set ft=directory | call setline(1,["~  src        12:34:59","~  lib        23:59:58"])' -c 'lua vim.defer_fn(function() vim.cmd("qa!") end, 1800)'""",
+    """XDG_CONFIG_HOME=/tmp/nv-empty-config target/release/neovide --no-fork --frame none --grid 82x17 -- --clean -c 'set laststatus=0 cmdheight=0 | vsplit | leftabove 22vnew | set ft=directory' -c 'lua vim.defer_fn(function() vim.cmd("qa!") end, 1200)'""",
+    "sw_vers *",
+    "tree-sitter *",
+    "gh *",
+    "~/.rustup/toolchains/stable-aarch64-apple-darwin/bin/cargo test > /tmp/neovide-panel-test.log 2>&1",
+    "omp *",
+    'for d in ~/.config/maki/skills ~/.agents/skills ~/.claude/skills ~/.codex/skills ~/.config/opencode/skills; do [ -d "$d" ] && echo "=== $d ===" && ls -la "$d"; done',
+    'for f in AGENTS.md init.lua mcp.toml pack-lock.json permissions.toml plugin.toml providers.toml; do cp -p "$HOME/.config/maki/$f" "maki/$f"; done',
+    "rsync *",
+]
+
+[webfetch]
+allow = [
+    "https://maki.sh/docs/lua-api/",
+    "https://maki.sh/docs/configuration/",
+    "https://maki.sh/docs/language-packs/",
+]
+
+[websearch]
+allow = [
+    "maki.sh 配置 theme 终端主题 继承 terminal theme 配置",
+    'neovim acp plugin github "agent client protocol"',
+    '"maki.sh/docs/language-packs" OR ("maki" "language packs" tree-sitter)',
+    "site:github.com/neovide/neovide/pull font window scale OR size OR per-window",
+]
+
+# magpie's shared memory server
+[mcp.magpie-memory]
+allow = ["memory_search", "memory_context", "memory_save", "memory_forget"]
+
+[write]
+allow = [
+    "/Users/wpzhang/.config/maki/themes/kitty-bamboo.toml",
+    "/Users/wpzhang/.config/maki/AGENTS.md",
+    "/Users/wpzhang/.config/maki/plugin.toml",
+    "/Users/wpzhang/.config/nvim/lua/**",
+    "/tmp/**",
+    "/Users/wpzhang/.local/share/maki/site/pack/local/start/maki-systemverilog/plugin.toml",
+    "/Users/wpzhang/.local/share/maki/site/pack/local/start/maki-systemverilog/plugin/systemverilog.lua",
+    "/Users/wpzhang/.local/share/maki/site/pack/local/start/maki-systemverilog/lua/systemverilog/spec.lua",
+]
+
+[edit]
+allow = [
+    "/Users/wpzhang/.config/maki/init.lua",
+    "/Users/wpzhang/.config/maki/themes/kitty-bamboo.toml",
+    "/Users/wpzhang/.config/maki/providers.toml",
+    "/Users/wpzhang/.config/nvim/lua/**",
+    "/Users/wpzhang/.config/maki/AGENTS.md",
+    "/Users/wpzhang/.local/share/maki/site/pack/local/start/maki-systemverilog/lua/systemverilog/spec.lua",
+]
+
+[multiedit]
+allow = [
+    "/Users/wpzhang/.config/maki/themes/kitty-bamboo.toml",
+    "/Users/wpzhang/.config/nvim/**",
+]

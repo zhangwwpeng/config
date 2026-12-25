@@ -104,3 +104,146 @@ providers:
             - xhigh
             - max
           mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: agy-tui/gemini-4-neon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini Neon
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 0
+          input: 4
+          output: 20
+        id: agy-tui/gemini-4-carbon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini Carbon
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.075
+          cacheWrite: 0
+          input: 1.5
+          output: 7.5
+        id: agy-tui/gemini-helium
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini Helium
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.075
+          cacheWrite: 0
+          input: 1.5
+          output: 7.5
+        id: agy-tui/gemini-4-hydrogen
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Gemini Hydrogen
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+            - xhigh
+          mode: effort
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.15
+          cacheWrite: 0
+          input: 3
+          output: 15
+        id: agy-tui/gemini-pro-orchestrator-neon
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Orchestrator (Neon)
+        reasoning: false
+      - contextWindow: 1048576
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 0
+          input: 4
+          output: 20
+        id: agy-tui/gemini-pro-orchestrator
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Orchestrator (Carbon)
+        reasoning: false
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.2
+          cacheWrite: 5
+          input: 4
+          output: 20
+        id: agy-tui/claude-opus-5-5
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Claude Opus 5.5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort
+      - contextWindow: 1000000
+        cost:
+          cacheRead: 0.1
+          cacheWrite: 2.5
+          input: 2
+          output: 10
+        id: agy-tui/claude-sonnet-5-5
+        input:
+          - text
+          - image
+        maxTokens: 65536
+        name: Claude Sonnet 5.5
+        reasoning: true
+        thinking:
+          efforts:
+            - low
+            - medium
+            - high
+          mode: effort

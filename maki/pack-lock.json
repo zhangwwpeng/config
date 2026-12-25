@@ -1,0 +1,24 @@
+{
+  "packages": {
+    "maki-autocompact": {
+      "src": "https://github.com/pedroportasvieira/maki-autocompact",
+      "rev": "3b96a71697d34535dbf0b84398fb29ae28e24469"
+    },
+    "maki-checkpoint": {
+      "src": "https://github.com/fff7d1bc/maki-checkpoint",
+      "rev": "782519b40163222384ed102509f3f2584d9b974c"
+    },
+    "maki-path-completion": {
+      "src": "https://github.com/kdheepak/maki-path-completion",
+      "rev": "b805adb7ba5444c238349c49d5daa78444b21abe"
+    },
+    "maki-plugin-tps": {
+      "src": "https://github.com/wKich/maki-plugin-tps",
+      "rev": "9a2b7265929ed10335120cc33d5c934eb66d6cdd"
+    },
+    "maki-systemverilog": {
+      "src": "https://github.com/zhangwwpeng/maki-systemverilog",
+      "rev": "904ccbb40174a48959b1f9457744660e8efb3e50"
+    }
+  }
+}

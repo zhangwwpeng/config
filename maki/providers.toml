@@ -1,0 +1,75 @@
+# magpie gateway (usemagpie.ai) as an OpenAI-compatible provider.
+# Model specs become magpie/<provider>/<model>, e.g. magpie/deepseek/deepseek-flash.
+[magpie]
+display_name = "magpie"
+protocol = "openai"
+base_url = "http://127.0.0.1:3425/v1"
+api_key = "local"
+discover_models = true
+
+[[magpie.models]]
+id = "codex/gpt-6.3-astra"
+tier = "strong"
+supports_thinking = true
+supports_vision = true
+pricing_input = 8.0
+pricing_output = 40.0
+pricing_cache_read = 0.4
+pricing_cache_write = 10.0
+[magpie.models.thinking_fields]
+low = { reasoning_effort = "low" }
+medium = { reasoning_effort = "medium" }
+high = { reasoning_effort = "high" }
+xhigh = { reasoning_effort = "xhigh" }
+
+[[magpie.models]]
+id = "agy-tui/gemini-4-neon"
+tier = "strong"
+context_window = 256000
+supports_thinking = true
+supports_vision = true
+pricing_input = 3.0
+pricing_output = 15.0
+pricing_cache_read = 0.15
+[magpie.models.thinking_fields]
+low = { reasoning_effort = "low" }
+medium = { reasoning_effort = "medium" }
+high = { reasoning_effort = "high" }
+xhigh = { reasoning_effort = "xhigh" }
+
+[[magpie.models]]
+id = "agy-tui/gemini-helium"
+tier = "medium"
+context_window = 256000
+supports_thinking = true
+supports_vision = true
+pricing_input = 1.5
+pricing_output = 7.5
+pricing_cache_read = 0.075
+[magpie.models.thinking_fields]
+low = { reasoning_effort = "low" }
+medium = { reasoning_effort = "medium" }
+high = { reasoning_effort = "high" }
+xhigh = { reasoning_effort = "xhigh" }
+
+[[magpie.models]]
+id = "mistral/deepseek-v4-1-flash-1017"
+tier = "weak"
+context_window = 256000
+supports_thinking = true
+supports_vision = true
+pricing_input = 0.3
+pricing_output = 1.2
+pricing_cache_read = 0.007
+[magpie.models.thinking_fields]
+off = { reasoning_effort = "none" }
+low = { reasoning_effort = "low" }
+high = { reasoning_effort = "high" }
+max = { reasoning_effort = "max" }
+
+[[magpie.models]]
+id = "deepseek/deepseek-flash"
+tier = "compaction"
+pricing_input = 0.15
+pricing_output = 0.6
+pricing_cache_read = 0.003

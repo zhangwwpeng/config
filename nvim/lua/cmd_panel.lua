@@ -162,17 +162,17 @@ function session.setup()
         end,
     })
     M.registry_cmd({
-        cmd_name = "chatbox toggle",
-        desc = "打开或隐藏 Chatbox",
+        cmd_name = "maki revise",
+        desc = "将方案批注/修改发回 maki 修订",
         cmd = function()
-            require("pi-agent.chatbox").toggle()
+            require("pi-agent").revise_plan()
         end,
     })
     M.registry_cmd({
-        cmd_name = "chatbox abort",
-        desc = "中断 Chatbox 当前任务",
+        cmd_name = "maki approve",
+        desc = "批准当前方案并让 maki 执行",
         cmd = function()
-            require("pi-agent.chatbox").abort()
+            require("pi-agent").approve_plan()
         end,
     })
     M.registry_cmd({

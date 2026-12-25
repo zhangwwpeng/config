@@ -1,0 +1,5 @@
+# Direct MCP servers disabled on the main session.
+# All MCP tools are routed via ~/.config/maki/lua/mcp_bridge.lua -> Magpie MCP Hub.
+# [mcp.magpie]
+# url = "http://127.0.0.1:3425/mcp/magpie/hub/opencode"
+# startup_timeout = 50000

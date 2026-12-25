@@ -189,6 +189,14 @@ vim.api.nvim_create_autocmd("WinNew", {
     desc = "apply float_win_blend to every new floating window",
 })
 
+vim.opt.rtp:prepend(vim.fn.expand("~/workspace/neovide-panel.nvim"))
+require("neovide_panel").setup({
+    can_open = function()
+        local ok, focus_tab = pcall(require, "focus_tab")
+        return not (ok and focus_tab.is_focus_tab())
+    end,
+})
+
 ------------------------------------------------------------------------
 -- lazy load plugin
 ------------------------------------------------------------------------

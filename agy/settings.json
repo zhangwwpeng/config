@@ -1,5 +1,6 @@
 {
-  "model": "Orchestrator (Neon)",
+  "allowNonWorkspaceAccess": true,
+  "model": "Gemini Neon (High)",
   "trustedWorkspaces": [
     "/Users/wpzhang/workspace/solouvm",
     "/Users/wpzhang/workspace/svfmt",
@@ -8,6 +9,12 @@
     "/Users/wpzhang/workspace/kitty-stuff",
     "/Users/wpzhang/workspace",
     "/Users/wpzhang/workspace/axi4_avip",
-    "/Users/wpzhang/tmp"
+    "/Users/wpzhang/tmp",
+    "/Users/wpzhang/workspace/slang-server",
+    "/Users/wpzhang/workspace/dv_base_dvlib",
+    "/private/tmp",
+    "/Users/wpzhang/workspace/pi-agent.nvim",
+    "/Users/wpzhang/workspace/config",
+    "/Users/wpzhang/workspace/tree-sitter-systemverilog"
   ]
 }

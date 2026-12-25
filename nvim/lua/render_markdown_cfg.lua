@@ -264,7 +264,7 @@ function M.setup(opts)
     local divider = require("markdown_heading_divider")
     pcall(vim.treesitter.language.register, "markdown", "pi-chatbox")
     require("render-markdown").setup({
-        file_types = { "markdown", "pi-chatbox" },
+        file_types = { "markdown", "pi-chatbox", "codecompanion" },
         -- 除默认 n/c/t 外：
         -- v/V：选中文本时表格/标题等不退回原始 Markdown，避免布局跳动；
         -- i：chatbox 输入时焦点在 compose buffer，会话 buffer 不在当前窗口，
@@ -384,7 +384,7 @@ function M.setup(opts)
     local ok_mgr, rm_mgr = pcall(require, "render-markdown.core.manager")
     if ok_mgr then
         for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-            if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "pi-chatbox" then
+            if vim.api.nvim_buf_is_loaded(buf) and (vim.bo[buf].filetype == "pi-chatbox" or vim.bo[buf].filetype == "codecompanion") then
                 pcall(rm_mgr.attach, buf)
             end
         end

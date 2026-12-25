@@ -19,7 +19,7 @@ make -n install   # 先预览将执行的命令
 make              # 等同 make install
 ```
 
-`make install` 依次执行 `config`、`dotfiles`、`agy`、`omp`、`bin`。
+`make install` 依次执行 `config`、`dotfiles`、`agy`、`omp`、`maki`、`bin`。
 
 ## 路径映射
 
@@ -40,7 +40,10 @@ make              # 等同 make install
 | `omp/config.yml`、`models.yml` | `~/.omp/agent/` | `install -m 0600` |
 | `omp/mcp.json` | `~/.omp/agent/` | `install -m 0644` |
 | `omp/themes/` | `~/.omp/agent/themes/` | `rsync --delete` |
-| `omp/extensions/` | `~/.omp/agent/extensions/` | `rsync --delete` |
+| `omp/extensions/` | `~/.omp/agent/extensions/` | `rsync --delete`（保留 herdr 管理的 `herdr-omp-agent-state.ts`） |
+| `maki/AGENTS.md`、`init.lua`、`mcp.toml`、`plugin.toml`、`providers.toml` | `~/.config/maki/` | `install -m 0644` |
+| `maki/pack-lock.json`、`permissions.toml` | `~/.config/maki/` | `install -m 0600` |
+| `maki/lua/`、`maki/themes/` | `~/.config/maki/lua/`、`themes/` | `rsync --delete` |
 | `bin/ai-session` | `~/.local/bin/ai-session` | `install -m 0755` |
 | `rime/*.custom.yaml`、`rime/squirrel.yaml`、`rime/wanxiang_phrase_my.dict.yaml` | `~/Library/Rime/` | `install -m 0644`（上游安装包由 `make rime` 下载，见 [rime/README.md](rime/README.md)） |
 
@@ -56,6 +59,7 @@ make kitty
 make dotfiles    # 只同步 .common_sh/.zshrc/.bashrc
 make agy         # Antigravity CLI 设置、标题脚本、Stop hook、MCP 配置
 make omp         # omp 模型/provider、MCP、主题、扩展
+make maki        # maki 配置、自定义 Lua 工具与主题
 make bin     # 只装 ~/.local/bin/ai-session
 make rime        # 安装/重装 万象拼音（下载上游包 + 放补丁 + 部署）
 make rime-update # 升级万象拼音，保留用户词库与自造词
@@ -65,10 +69,10 @@ make rime-update # 升级万象拼音，保留用户词库与自造词
 
 ## 覆盖语义
 
-- `config`、`omp/themes`、`omp/extensions` 使用 `rsync -a --delete`：目标目录中仓库没有的文件会被删除。
-- `dotfiles`、`agy/*`、`omp/*.yml`、`omp/mcp.json` 使用 `install`：只覆盖单个文件，不删除同目录其他内容。
+- `config`、`omp/themes`、`omp/extensions`、`maki/lua`、`maki/themes` 使用 `rsync -a --delete`：目标目录中仓库没有的文件会被删除（`omp/extensions` 排除 herdr 管理的 `herdr-omp-agent-state.ts`）。
+- `dotfiles`、`agy/*`、`omp/*.yml`、`omp/mcp.json`、`maki/*` 使用 `install`：只覆盖单个文件，不删除同目录其他内容。
 - 排除项：`.git/`、`.DS_Store`、`.venv/`、`.ruff_cache/`、`.rumdl_cache/`、`__pycache__/`、`*.pyc`、`node_modules/`。
-- 不会触碰工具自身的状态数据：`~/.omp/agent/*.db`、`~/.omp/logs`、agy 的 `conversations/`、`log/`、`brain/`、`cache/`。
+- 不会触碰工具自身的状态数据：`~/.omp/agent/*.db`、`~/.omp/logs`、agy 的 `conversations/`、`log/`、`brain/`、`cache/`、`~/.config/maki/pack-lock.json.lock` 与 `skills/`。
 - `.common_sh` 里的 `os()` / `hk()` 标记块由 kitty-omp-pool 的 `install.sh` 维护：仓库里存的是最近一次同步的快照，`make dotfiles` 会用这份快照覆盖 `~/.common_sh`，所以跑完 `make dotfiles` 之后请再跑一次 kitty-omp-pool 的 `install.sh` 取最新块。
 - `nvim/` 只由本仓库管理。`~/.config/nvim` 里曾经有一份独立 git 仓库（`nvim/` 内也有一份副本），2026-11-28 已删除，两处内容都完整存在于本仓库历史中；不要在 `~/.config/nvim` 里 `git init`。
 - 部署前建议退出 agy、omp，避免运行中的进程在部署后回写设置。
@@ -131,6 +135,8 @@ diff -q agy/settings.json ~/.gemini/antigravity-cli/settings.json
 diff -q agy/mcp_config.json ~/.gemini/config/mcp_config.json
 diff -q omp/config.yml ~/.omp/agent/config.yml
 diff -q omp/mcp.json ~/.omp/agent/mcp.json
+diff -q maki/init.lua ~/.config/maki/init.lua
+diff -q maki/providers.toml ~/.config/maki/providers.toml
 diff -q git/ignore ~/.config/git/ignore
 diff -q rime/wanxiang.custom.yaml ~/Library/Rime/wanxiang.custom.yaml
 diff -q rime/squirrel.yaml ~/Library/Rime/squirrel.yaml

@@ -74,14 +74,12 @@ end, { desc = "Flash Treesitter" })
 
 -- file explore
 map("n", "<leader>e", function()
-    local dir = vim.fn.expand("%:p:h")
-    local ok = pcall(vim.cmd, "edit " .. vim.fn.fnameescape(dir))
-    if not ok then
-        vim.cmd("edit ./")
-    end
+    require("neovide_panel").toggle_dir(vim.fn.expand("%:p:h"))
 end, { desc = "Open current file directory" })
 
-map("n", "<leader>E", "<CMD>e ./<CR>", { desc = "Open parent directory" })
+map("n", "<leader>E", function()
+    require("neovide_panel").toggle_dir("./")
+end, { desc = "Open current working directory" })
 
 ---目录 buffer 的文件操作键位
 ---@param args { buf: integer }
@@ -197,13 +195,13 @@ map({ "n" }, "<leader>r", "<CMD>Rerun<CR>", { desc = "code run last command" })
 vim.cmd([[cnoreabbrev <expr> run (getcmdtype() ==# ':' && getcmdline() ==# 'run') ? 'Run' : 'run']])
 
 -- AI
-map({ "n", "t" }, "<C-;>", function()
-    require("pi-agent.chatbox").toggle()
-end, { desc = "Toggle chatbox" })
+map("n", "<C-;>", function()
+    require("pi-agent").paste_cursor_location()
+end, { desc = "Paste cursor location to maki" })
 
 map("x", "<C-;>", function()
-    require("pi-agent.chatbox").add_visual_context()
-end, { desc = "Add selection to chatbox" })
+    require("pi-agent").paste_selection_location()
+end, { desc = "Paste selection location to maki" })
 
 map({ "n", "t" }, "<leader>ac", function()
     require("agent").toggle()
